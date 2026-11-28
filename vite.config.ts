@@ -33,7 +33,7 @@ function pwaOfflinePlugin(): Plugin {
       const assetsDir = path.join(distDir, "assets");
       if (fs.existsSync(assetsDir)) {
         for (const f of fs.readdirSync(assetsDir)) {
-          if (f.endsWith(".js") || f.endsWith(".css")) {
+          if (f.endsWith(".js") || f.endsWith(".mjs") || f.endsWith(".css")) {
             urls.add(`./assets/${f}`);
           }
         }

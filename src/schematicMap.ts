@@ -32,6 +32,7 @@ export class RapidKLMapController {
   private db: TransitMallsDataset;
   private vb: [number, number, number, number] = [...RAPIDKL_DEFAULT_VB];
   private callbacks: RapidKLCallbacks;
+  private suppressClick = false;
   private lastRenderArgs: [
     AppState,
     Map<string, StationMallLink[]>,
@@ -69,6 +70,20 @@ export class RapidKLMapController {
     return Math.max(this.vb[2] / w, this.vb[3] / h);
   }
 
+  /** Convert screen coordinates (clientX, clientY) to exact SVG coordinates, accounting for preserveAspectRatio. */
+  private clientToSvg(clientX: number, clientY: number, vbOverride?: [number, number, number, number]): [number, number] {
+    const rect = this.svg.getBoundingClientRect();
+    const vb = vbOverride || this.vb;
+    const scale = Math.min(rect.width / vb[2], rect.height / vb[3]);
+    const renderedW = vb[2] * scale;
+    const renderedH = vb[3] * scale;
+    const padX = (rect.width - renderedW) / 2;
+    const padY = (rect.height - renderedH) / 2;
+    const sx = vb[0] + (clientX - rect.left - padX) / scale;
+    const sy = vb[1] + (clientY - rect.top - padY) / scale;
+    return [sx, sy];
+  }
+
   public setViewBox(vb: [number, number, number, number], redraw = true) {
     this.vb = vb;
     this.svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" "));
@@ -77,7 +92,7 @@ export class RapidKLMapController {
 
   public zoomBy(factor: number, cx?: number, cy?: number) {
     const [x, y, w, h] = this.vb;
-    const nw = Math.max(520, Math.min(4400, w * factor));
+    const nw = Math.max(480, Math.min(4500, w * factor));
     const nh = nw * (h / w);
     const mx = cx ?? x + w / 2;
     const my = cy ?? y + h / 2;
@@ -109,44 +124,138 @@ export class RapidKLMapController {
   }
 
   private bindPanZoom() {
-    let dragging = false;
+    const pointers = new Map<number, { x: number; y: number }>();
     let moved = false;
-    let start: [number, number] = [0, 0];
+    let panStart: [number, number] = [0, 0];
     let vb0: [number, number, number, number] = [...this.vb];
 
+    // Two-finger pinch-to-zoom state
+    let pinchDist0 = 0;
+    let pinchSvgAnchor: [number, number] = [0, 0];
+    let pinchVb0: [number, number, number, number] = [...this.vb];
+
+    // Double-tap zoom state
+    let lastTapTime = 0;
+    let lastTapPos: [number, number] = [0, 0];
+
+    const startPinch = () => {
+      const [p1, p2] = Array.from(pointers.values());
+      pinchDist0 = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      pinchVb0 = [...this.vb];
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      pinchSvgAnchor = this.clientToSvg(midX, midY, pinchVb0);
+      moved = true;
+      this.suppressClick = true;
+    };
+
     this.svg.addEventListener("pointerdown", (e) => {
-      if ((e.target as Element).closest(".node-hit")) return;
-      dragging = true;
-      moved = false;
-      start = [e.clientX, e.clientY];
-      vb0 = [...this.vb];
-      this.svg.setPointerCapture(e.pointerId);
-    });
-    this.svg.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const rect = this.svg.getBoundingClientRect();
-      const dx = (e.clientX - start[0]) * (vb0[2] / rect.width);
-      const dy = (e.clientY - start[1]) * (vb0[3] / rect.height);
-      if (Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 4) moved = true;
-      this.setViewBox([vb0[0] - dx, vb0[1] - dy, vb0[2], vb0[3]], false);
-    });
-    this.svg.addEventListener("pointerup", () => {
-      if (dragging) {
-        dragging = false;
-        this.redraw();
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 1) {
+        moved = false;
+        this.suppressClick = false;
+        panStart = [e.clientX, e.clientY];
+        vb0 = [...this.vb];
+      } else if (pointers.size === 2) {
+        startPinch();
       }
     });
-    this.svg.addEventListener("click", () => {
-      if (!moved) this.callbacks.onClear();
+
+    this.svg.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 2) {
+        const [p1, p2] = Array.from(pointers.values());
+        const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+        const ratio = pinchDist0 / dist;
+        const nw = Math.max(480, Math.min(4500, pinchVb0[2] * ratio));
+        const nh = nw * (pinchVb0[3] / pinchVb0[2]);
+
+        // Pin exact SVG point under the user's moving two-finger midpoint (simultaneous zoom + pan)
+        const rect = this.svg.getBoundingClientRect();
+        const midX = (p1.x + p2.x) / 2;
+        const midY = (p1.y + p2.y) / 2;
+        const newScale = Math.min(rect.width / nw, rect.height / nh);
+        const padX = (rect.width - nw * newScale) / 2;
+        const padY = (rect.height - nh * newScale) / 2;
+        const nx = pinchSvgAnchor[0] - (midX - rect.left - padX) / newScale;
+        const ny = pinchSvgAnchor[1] - (midY - rect.top - padY) / newScale;
+
+        this.setViewBox([nx, ny, nw, nh], false);
+        return;
+      }
+
+      if (pointers.size === 1) {
+        const distPx = Math.hypot(e.clientX - panStart[0], e.clientY - panStart[1]);
+        if (distPx > 6) {
+          moved = true;
+          this.suppressClick = true;
+          if (!this.svg.hasPointerCapture(e.pointerId)) {
+            try { this.svg.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+          }
+        }
+        if (moved) {
+          const rect = this.svg.getBoundingClientRect();
+          const scale = Math.min(rect.width / vb0[2], rect.height / vb0[3]);
+          const dx = (e.clientX - panStart[0]) / scale;
+          const dy = (e.clientY - panStart[1]) / scale;
+          this.setViewBox([vb0[0] - dx, vb0[1] - dy, vb0[2], vb0[3]], false);
+        }
+      }
     });
+
+    const endPointer = (e: PointerEvent) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.delete(e.pointerId);
+
+      if (pointers.size === 1) {
+        // Seamlessly continue panning with the remaining finger without jumping
+        const [rem] = Array.from(pointers.values());
+        panStart = [rem.x, rem.y];
+        vb0 = [...this.vb];
+      } else if (pointers.size === 0) {
+        if (moved) {
+          this.redraw();
+          // Reset suppressClick right after browser dispatches any synthetic click
+          setTimeout(() => { this.suppressClick = false; }, 40);
+        } else if (e.pointerType === "touch" && !(e.target as Element).closest(".node-hit")) {
+          // Double-tap empty map to zoom in smoothly on mobile
+          const now = Date.now();
+          const tapDist = Math.hypot(e.clientX - lastTapPos[0], e.clientY - lastTapPos[1]);
+          if (now - lastTapTime < 300 && tapDist < 36) {
+            const [sx, sy] = this.clientToSvg(e.clientX, e.clientY);
+            this.zoomBy(0.62, sx, sy);
+            lastTapTime = 0;
+            this.suppressClick = true;
+            setTimeout(() => { this.suppressClick = false; }, 40);
+          } else {
+            lastTapTime = now;
+            lastTapPos = [e.clientX, e.clientY];
+          }
+        }
+      }
+    };
+
+    this.svg.addEventListener("pointerup", endPointer);
+    this.svg.addEventListener("pointercancel", endPointer);
+
+    // Prevent iOS Safari native pinch-zoom on the page when pinching the SVG map
+    this.svg.addEventListener("gesturestart", (e) => e.preventDefault());
+    this.svg.addEventListener("gesturechange", (e) => e.preventDefault());
+
+    this.svg.addEventListener("click", () => {
+      if (!this.suppressClick && !moved) this.callbacks.onClear();
+    });
+
     this.svg.addEventListener(
       "wheel",
       (e) => {
         e.preventDefault();
         const factor = e.deltaY > 0 ? 1.16 : 0.86;
-        const rect = this.svg.getBoundingClientRect();
-        const mx = this.vb[0] + ((e.clientX - rect.left) / rect.width) * this.vb[2];
-        const my = this.vb[1] + ((e.clientY - rect.top) / rect.height) * this.vb[3];
+        const [mx, my] = this.clientToSvg(e.clientX, e.clientY);
         this.zoomBy(factor, mx, my);
       },
       { passive: false }
@@ -224,7 +333,6 @@ export class RapidKLMapController {
           })
         );
       } else if (!isSel && sLinks.length > 0) {
-        // Subtle interactive hover indicator ring (styled via CSS on hover)
         g.appendChild(
           svgEl("circle", {
             class: "rkl-hover-ring",
@@ -239,7 +347,6 @@ export class RapidKLMapController {
       }
 
       if (isSel) {
-        // Animated pulse ring + bold highlight right on the selected official RapidKL station
         g.appendChild(
           svgEl("circle", {
             class: "rkl-pulse",
@@ -285,6 +392,7 @@ export class RapidKLMapController {
       g.addEventListener("mouseleave", () => this.tooltip.classList.add("hidden"));
       g.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (this.suppressClick) return;
         this.callbacks.onSelectStation(s.id);
       });
 

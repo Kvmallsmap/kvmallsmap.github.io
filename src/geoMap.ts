@@ -1,6 +1,7 @@
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, Popup } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { classifyLink } from "./types";
 import type {
   AppState,
@@ -9,6 +10,9 @@ import type {
   StationMallLink,
   TransitMallsDataset,
 } from "./types";
+
+// MapLibre GL v6 requires an explicit worker URL when bundled by Vite/Rolldown
+maplibregl.setWorkerUrl(new URL(maplibreWorkerUrl, window.location.href).href);
 
 export interface GeoFeature {
   type: "Feature";
@@ -212,6 +216,7 @@ export class GeoMapController {
       layout: {
         "symbol-placement": "line-center",
         "text-field": ["get", "label"],
+        "text-font": ["Noto Sans Bold"],
         "text-size": 11,
         "text-allow-overlap": true,
       },
@@ -263,7 +268,7 @@ export class GeoMapController {
       },
     });
 
-    // Station labels on zoom >= 11.6 or when selected
+    // Station labels on zoom >= 11.4 or when selected
     this.map.addLayer({
       id: "stations-labels",
       type: "symbol",
@@ -271,6 +276,7 @@ export class GeoMapController {
       minzoom: 11.4,
       layout: {
         "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Regular"],
         "text-size": ["case", ["get", "selected"], 13, 10.5],
         "text-offset": [0, 1.25],
         "text-anchor": "top",
@@ -303,6 +309,7 @@ export class GeoMapController {
       source: "active-malls",
       layout: {
         "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Bold"],
         "text-size": ["case", ["get", "highlighted"], 13, 11.5],
         "text-offset": [0, -1.2],
         "text-anchor": "bottom",
