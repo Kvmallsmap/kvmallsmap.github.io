@@ -14,7 +14,7 @@
     "counts": {
       "lines": 13,
       "stations": 153,
-      "malls": 230,
+      "malls": 231,
       "station_mall_links": 340
     },
     "geocoding": {
@@ -25,12 +25,14 @@
       "malls_total": 219
     },
     "routing": {
-      "engine": "Valhalla OpenStreetMap footpath + road routing calibrated to Google Maps KL speeds",
+      "engine": "Valhalla OpenStreetMap footpath (pedestrian) + road (auto) calibrated to Google Maps KL speeds",
       "walk_threshold_m": 750,
-      "valhalla_foot_routed": 193,
-      "valhalla_auto_routed": 323,
-      "skywalk_verified": 53,
-      "foot_detour_sanitized": 11
+      "valhalla_foot_routed": 188,
+      "valhalla_auto_routed": 325,
+      "skywalk_verified": 59,
+      "foot_detour_sanitized": 11,
+      "osm_building_pins_verified": 46,
+      "osm_station_pins_verified": 15
     }
   },
   "lines": [
@@ -2655,9 +2657,9 @@
         0.18544,
         0.49155
       ],
-      "lat": 3.106111,
-      "lng": 101.591111,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.106236,
+      "lng": 101.591241,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-bu-11-bandar-utama-11",
@@ -2707,9 +2709,9 @@
         0.18544,
         0.59218
       ],
-      "lat": 3.095278,
-      "lng": 101.588611,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.095334,
+      "lng": 101.588802,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-stadium-shah-alam",
@@ -2759,9 +2761,9 @@
         0.09392,
         0.60899
       ],
-      "lat": 3.0717,
-      "lng": 101.52,
-      "geo_source": "official_verified"
+      "lat": 3.069989,
+      "lng": 101.521176,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-uitm-shah-alam",
@@ -2785,9 +2787,9 @@
         0.0939,
         0.62451
       ],
-      "lat": 3.0625,
-      "lng": 101.501111,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.062792,
+      "lng": 101.501169,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-seksyen-7-shah-alam",
@@ -2811,9 +2813,9 @@
         0.09373,
         0.64278
       ],
-      "lat": 3.0666,
-      "lng": 101.4864,
-      "geo_source": "official_verified"
+      "lat": 3.067461,
+      "lng": 101.486968,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-bandar-baru-klang",
@@ -2837,9 +2839,9 @@
         0.09378,
         0.65969
       ],
-      "lat": 3.0625,
-      "lng": 101.465556,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.06268,
+      "lng": 101.46593,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-pasar-klang",
@@ -2863,9 +2865,9 @@
         0.09373,
         0.67756
       ],
-      "lat": 3.067778,
-      "lng": 101.450833,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.067869,
+      "lng": 101.45087,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-jalan-meru",
@@ -2889,9 +2891,9 @@
         0.09401,
         0.69606
       ],
-      "lat": 3.058889,
-      "lng": 101.451944,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.059056,
+      "lng": 101.452059,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-jambatan-kota",
@@ -2915,9 +2917,9 @@
         0.1341,
         0.70639
       ],
-      "lat": 3.047222,
-      "lng": 101.4475,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.047536,
+      "lng": 101.447622,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-klang-jaya",
@@ -2941,9 +2943,9 @@
         0.20185,
         0.75789
       ],
-      "lat": 3.005278,
-      "lng": 101.441667,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.005514,
+      "lng": 101.44184,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-bandar-bukit-tinggi",
@@ -2967,9 +2969,9 @@
         0.20185,
         0.77494
       ],
-      "lat": 2.993056,
-      "lng": 101.445833,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 2.993305,
+      "lng": 101.445905,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-johan-setia",
@@ -2993,9 +2995,9 @@
         0.20185,
         0.7913
       ],
-      "lat": 2.976111,
-      "lng": 101.459167,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 2.976473,
+      "lng": 101.459309,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-batu-tiga",
@@ -3594,9 +3596,9 @@
         0.72872,
         0.69018
       ],
-      "lat": 2.98942,
-      "lng": 101.67244,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 2.98922,
+      "lng": 101.67249,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-putra-permai",
@@ -3620,9 +3622,9 @@
         0.72872,
         0.7041
       ],
-      "lat": 2.98339,
-      "lng": 101.66099,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 2.98299,
+      "lng": 101.66043,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-cyberjaya-utara",
@@ -3725,9 +3727,9 @@
         0.77212,
         0.78542
       ],
-      "lat": 2.8178,
-      "lng": 101.7372,
-      "geo_source": "official_verified"
+      "lat": 2.82545,
+      "lng": 101.71313,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-klia-t1",
@@ -4220,11 +4222,11 @@
         0.19341
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=KIPMall+Desa+Coalfields+Malaysia",
-      "lat": 3.236409,
-      "lng": 101.48989,
-      "address": "KIPMall Desa Coalfields (Opp), Jalan Kepong - Kuala Selangor, Kuala Selangor, Selangor, 48020, Malaysia",
+      "lat": 3.235454,
+      "lng": 101.489161,
+      "address": "KIPMall Desa Coalfields, Jalan DC 4/5, Desa Coalfields, 47000 Sungai Buloh, Selangor",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.236409,101.48989"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.235454,101.489161"
     },
     {
       "id": "mall-sb-mall-sungai-buloh-mall",
@@ -4370,11 +4372,11 @@
         0.11103
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Selayang+Mall+Malaysia",
-      "lat": 3.236374,
-      "lng": 101.644606,
-      "address": "Selayang Mall (Opp), Jalan SU 11, Taman Selayang Utama, Majlis Perbandaran Selayang, Gombak, Selangor, 52100, Malaysia",
+      "lat": 3.237442,
+      "lng": 101.644431,
+      "address": "Selayang Mall, Jalan SU 9, Taman Selayang Utama, 68100 Batu Caves, Selangor",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.236374,101.644606"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.237442,101.644431"
     },
     {
       "id": "mall-united-point-mall",
@@ -4420,11 +4422,11 @@
         0.18532
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=AEON+Mall+Metro+Prima+Malaysia",
-      "lat": 3.214306,
-      "lng": 101.639389,
-      "address": "MRT Metro Prima Pintu A, Jalan Kepong, Kepong, Kuala Lumpur, 52100, Malaysia",
+      "lat": 3.213197,
+      "lng": 101.63888,
+      "address": "AEON Mall Metro Prima, 1 Jalan Metro Prima, 52100 Kepong, Kuala Lumpur",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.214306,101.639389"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.213197,101.63888"
     },
     {
       "id": "mall-brem-mall-kepong",
@@ -4520,11 +4522,11 @@
         0.29982
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Bamboo+Hills+Malaysia",
-      "lat": 3.194415,
-      "lng": 101.679242,
-      "address": "Bamboo Hills Residences Pedestrian Bridge (U/C), Taman Bamboo, Batu, Kuala Lumpur, 51200, Malaysia",
+      "lat": 3.19375,
+      "lng": 101.67426,
+      "address": "Bamboo Hills, Jalan Bukit Bamboo, Taman Bamboo, 51200 Kuala Lumpur",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.194415,101.679242"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.19375,101.67426"
     },
     {
       "id": "mall-lotus-s-selayang",
@@ -4545,11 +4547,11 @@
         0.18547
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Lotus's+Selayang+Malaysia",
-      "lat": 3.2266,
-      "lng": 101.6708,
-      "address": "Lotus's Selayang, No.1081 Jalan Ipoh, 68100 Batu Caves, Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.2266,101.6708"
+      "lat": 3.22113,
+      "lng": 101.67078,
+      "address": "Lotus's Selayang, No. 1081 Jalan Ipoh, Sri Utara Kipark, 51200 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.22113,101.67078"
     },
     {
       "id": "mall-168-park-mall-selayang",
@@ -4695,11 +4697,11 @@
         0.19116
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=M3+Shopping+Mall+Malaysia",
-      "lat": 3.2229,
-      "lng": 101.7259,
-      "address": "M3 Shopping Mall, Taman Melati, 53100 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.2229,101.7259"
+      "lat": 3.217916,
+      "lng": 101.718569,
+      "address": "M3 Shopping Mall, Jalan Madrasah, Taman Melati, 53100 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.217916,101.718569"
     },
     {
       "id": "mall-setapak-central-mall",
@@ -4845,11 +4847,11 @@
         0.2403
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Zoo+Negara+Malaysia+Malaysia",
-      "lat": 3.2098,
-      "lng": 101.7582,
-      "address": "Zoo Negara Malaysia, Hulu Kelang, 68000 Ampang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.2098,101.7582"
+      "lat": 3.21066,
+      "lng": 101.75776,
+      "address": "Zoo Negara Malaysia, Jalan Taman Zooview, Hulu Kelang, 68000 Ampang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.21066,101.75776"
     },
     {
       "id": "mall-aeon-mall-au2-setiawangsa",
@@ -5020,11 +5022,11 @@
         0.30199
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=The+Grange+@+Ampwalk+Malaysia",
-      "lat": 3.1597,
-      "lng": 101.7294,
+      "lat": 3.16104,
+      "lng": 101.72826,
       "address": "The Grange @ Ampwalk, 218 Jalan Ampang, 50450 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1597,101.7294"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.16104,101.72826"
     },
     {
       "id": "mall-great-eastern-mall",
@@ -5070,11 +5072,11 @@
         0.16909
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Ampang+Point+Shopping+Centre+Malaysia",
-      "lat": 3.1578,
-      "lng": 101.7517,
-      "address": "Ampang Point Shopping Centre, Jalan Memanda 3, 68000 Ampang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1578,101.7517"
+      "lat": 3.157807,
+      "lng": 101.750952,
+      "address": "Ampang Point Shopping Centre, Jalan Mamanda 3, 68000 Ampang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.157807,101.750952"
     },
     {
       "id": "mall-spectrum-shopping-mall",
@@ -5095,11 +5097,11 @@
         0.199
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Spectrum+Shopping+Mall+Malaysia",
-      "lat": 3.1494,
-      "lng": 101.7623,
-      "address": "Spectrum Shopping Mall, Bandar Baru Ampang, 68000 Ampang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1494,101.7623"
+      "lat": 3.146167,
+      "lng": 101.764653,
+      "address": "Spectrum Shopping Mall, Jalan Wawasan Ampang 4/2, Bandar Baru Ampang, 68000 Ampang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.146167,101.764653"
     },
     {
       "id": "mall-galaxy-ampang-mall-gam",
@@ -5145,11 +5147,11 @@
         0.25173
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=MidPoint+Shopping+Complex+Malaysia",
-      "lat": 3.1338,
-      "lng": 101.7554,
-      "address": "MidPoint Shopping Complex, Jalan Pandan Indah 1/25, 55100 Ampang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1338,101.7554"
+      "lat": 3.132331,
+      "lng": 101.752211,
+      "address": "MidPoint Shopping Complex, Jalan Pandan Indah 1/25, Pandan Indah, 55100 Ampang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.132331,101.752211"
     },
     {
       "id": "mall-pusat-beli-belah-pandan-kapital",
@@ -5170,11 +5172,11 @@
         0.26773
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Pusat+Beli-Belah+Pandan+Kapital+Malaysia",
-      "lat": 3.1322,
-      "lng": 101.7556,
-      "address": "Pandan Kapital, Persiaran MPAJ, Pandan Indah, 55100 Ampang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1322,101.7556"
+      "lat": 3.1287,
+      "lng": 101.75387,
+      "address": "Pandan Kapital Shopping Centre, Jalan Pandan Utama, Pandan Indah, 55100 Ampang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1287,101.75387"
     },
     {
       "id": "mall-paragon-point-shopping-centre",
@@ -5195,11 +5197,11 @@
         0.35935
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Paragon+Point+Shopping+Centre+Malaysia",
-      "lat": 3.1286,
-      "lng": 101.7669,
-      "address": "Paragon Point, Taman Putra, 68000 Ampang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1286,101.7669"
+      "lat": 3.120146,
+      "lng": 101.761854,
+      "address": "Paragon Point Shopping Centre, Jalan Bunga Tanjung 8, Taman Muda, 56100 Ampang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.120146,101.761854"
     },
     {
       "id": "mall-fiesta-mall-axis-atrium",
@@ -5645,11 +5647,11 @@
         0.38142
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Fahrenheit88+Malaysia",
-      "lat": 3.1476,
-      "lng": 101.7124,
+      "lat": 3.14705,
+      "lng": 101.71291,
       "address": "Fahrenheit88, 179 Jalan Bukit Bintang, 55100 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1476,101.7124"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.14705,101.71291"
     },
     {
       "id": "mall-the-starhill",
@@ -5695,11 +5697,11 @@
         0.38474
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Lot+10+Shopping+Centre+Malaysia",
-      "lat": 3.1466,
-      "lng": 101.7118,
-      "address": "Lot 10, 50 Jalan Sultan Ismail, Bukit Bintang, 55100 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1466,101.7118"
+      "lat": 3.14635,
+      "lng": 101.71198,
+      "address": "Lot 10 Shopping Centre, 50 Jalan Sultan Ismail, 50250 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.14635,101.71198"
     },
     {
       "id": "mall-sungei-wang-plaza",
@@ -5745,11 +5747,11 @@
         0.41232
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Plaza+Low+Yat+Malaysia",
-      "lat": 3.144013,
-      "lng": 101.709849,
-      "address": "Mi Authorized Service Center, 7, Jalan Bintang, Low Yat Bukit Bintang, Bukit Bintang, Kuala Lumpur, 50200, Malaysia",
+      "lat": 3.14403,
+      "lng": 101.71,
+      "address": "Plaza Low Yat, 7 Jalan Bintang, Bukit Bintang, 55100 Kuala Lumpur",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.144013,101.709849"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.14403,101.71"
     },
     {
       "id": "mall-gmbb",
@@ -5970,11 +5972,11 @@
         0.39786
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=MyTOWN+Shopping+Centre+Malaysia",
-      "lat": 3.1342,
-      "lng": 101.7226,
-      "address": "MyTOWN Shopping Centre, No.6 Jalan Cochrane, 55100 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1342,101.7226"
+      "lat": 3.13476,
+      "lng": 101.723002,
+      "address": "MyTOWN Shopping Centre, 6 Jalan Cochrane, 55100 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.13476,101.723002"
     },
     {
       "id": "mall-ikea-cheras",
@@ -6020,11 +6022,11 @@
         0.41478
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Kota+Raya+Complex+Malaysia",
-      "lat": 3.1453,
-      "lng": 101.6975,
+      "lat": 3.14584,
+      "lng": 101.69801,
       "address": "Kota Raya Complex, Jalan Tun Tan Cheng Lock, 50000 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1453,101.6975"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.14584,101.69801"
     },
     {
       "id": "mall-rexkl",
@@ -6070,11 +6072,11 @@
         0.46061
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Central+Market+Kuala+Lumpur+Malaysia",
-      "lat": 3.144082,
-      "lng": 101.695448,
-      "address": "Central Market (Opp), Jalan Tun Sambanthan, Bukit Bintang, Kuala Lumpur, 50000, Malaysia",
+      "lat": 3.14584,
+      "lng": 101.69551,
+      "address": "Central Market (Pasar Seni), Jalan Hang Kasturi, 50050 Kuala Lumpur",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.144082,101.695448"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.14584,101.69551"
     },
     {
       "id": "mall-plaza-city-one",
@@ -6370,11 +6372,11 @@
         0.40103
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=IKEA+Damansara+Malaysia",
-      "lat": 3.154968,
-      "lng": 101.610759,
-      "address": "Ikea (Barat), Persiaran Surian, PJU 6, Mutiara Damansara, Petaling Jaya, Petaling, Selangor, 47800, Malaysia",
+      "lat": 3.15692,
+      "lng": 101.61286,
+      "address": "IKEA Damansara, 2 Jalan PJU 7/2, Mutiara Damansara, 47800 Petaling Jaya, Selangor",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.154968,101.610759"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.15692,101.61286"
     },
     {
       "id": "mall-1-utama-shopping-centre",
@@ -6395,11 +6397,11 @@
         0.41432
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=1+Utama+Shopping+Centre+Malaysia",
-      "lat": 3.1502,
-      "lng": 101.6156,
+      "lat": 3.14948,
+      "lng": 101.61571,
       "address": "1 Utama Shopping Centre, 1 Lebuh Bandar Utama, 47800 Petaling Jaya, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1502,101.6156"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.14948,101.61571"
     },
     {
       "id": "mall-centrepoint-bandar-utama",
@@ -6445,11 +6447,11 @@
         0.43474
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Glo+Damansara+Mall+Malaysia",
-      "lat": 3.1334,
-      "lng": 101.63,
-      "address": "Glo Damansara, 699 Jalan Damansara, Taman Tun Dr Ismail, 60000 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1334,101.63"
+      "lat": 3.13266,
+      "lng": 101.62988,
+      "address": "Glo Damansara Mall, 699 Jalan Damansara, Taman Tun Dr Ismail, 60000 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.13266,101.62988"
     },
     {
       "id": "mall-3-damansara",
@@ -6595,11 +6597,11 @@
         0.34575
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=MATRADE+Exhibition+&+Convention+Centre+Malaysia",
-      "lat": 3.1763,
-      "lng": 101.6672,
+      "lat": 3.17765,
+      "lng": 101.66672,
       "address": "MATRADE Exhibition & Convention Centre, Jalan Sultan Haji Ahmad Shah, 50480 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1763,101.6672"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.17765,101.66672"
     },
     {
       "id": "mall-sunway-163-mall",
@@ -6720,11 +6722,11 @@
         0.43715
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Pusat+Sains+Negara+Malaysia",
-      "lat": 3.147468,
-      "lng": 101.645122,
-      "address": "Pusat Sains Negara (Timur), Persiaran Bukit Kiara, Bukit Kiara, Kuala Lumpur, 50490, Malaysia",
+      "lat": 3.14949,
+      "lng": 101.64485,
+      "address": "Pusat Sains Negara, Persiaran Bukit Kiara, Bukit Kiara, 50490 Kuala Lumpur",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.147468,101.645122"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.14949,101.64485"
     },
     {
       "id": "mall-bangsar-shopping-centre-bsc",
@@ -6995,11 +6997,11 @@
         0.55299
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Jaya+33+(PJ+33)+Malaysia",
-      "lat": 3.1098,
-      "lng": 101.6376,
-      "address": "Jaya 33, No.3 Jalan Prof Khoo Kay Kim, Seksyen 13, 46200 Petaling Jaya, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1098,101.6376"
+      "lat": 3.110183,
+      "lng": 101.637183,
+      "address": "Jaya 33 (PJ 33), 3 Jalan Professor Khoo Kay Kim, Seksyen 13, 46200 Petaling Jaya, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.110183,101.637183"
     },
     {
       "id": "mall-jaya-shopping-centre",
@@ -7670,11 +7672,11 @@
         0.57245
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Giant+Hypermarket+Shah+Alam+Stadium+Malaysia",
-      "lat": 3.0819,
-      "lng": 101.5472,
-      "address": "Giant Hypermarket Shah Alam Stadium, Lot 2 Persiaran Sukan, Seksyen 13, 40100 Shah Alam",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.0819,101.5472"
+      "lat": 3.08415,
+      "lng": 101.54919,
+      "address": "Giant Hypermarket Shah Alam Stadium, Lot 2 Persiaran Sukan, Seksyen 13, 40100 Shah Alam, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.08415,101.54919"
     },
     {
       "id": "mall-aeon-mall-shah-alam",
@@ -7953,7 +7955,7 @@
     },
     {
       "id": "mall-klang-city-square-harbour-place",
-      "name": "Klang City Square / Harbour Place",
+      "name": "Klang City Square",
       "brand_chain": null,
       "category": "mall",
       "district": "Klang",
@@ -7969,7 +7971,7 @@
         0.12242,
         0.73252
       ],
-      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Klang+City+Square+/+Harbour+Place+Malaysia",
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Klang+City+Square+Malaysia",
       "lat": 3.048144,
       "lng": 101.446844,
       "address": "Klang City Square, Jalan Nangka, Kampung Atap, Bandaraya Klang, Klang, Selangor, 41400, Malaysia",
@@ -8020,11 +8022,11 @@
         0.76419
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=AEON+Mall+Bukit+Tinggi+Malaysia",
-      "lat": 2.9999,
-      "lng": 101.4426,
-      "address": "AEON Mall Bukit Tinggi, No.1 Persiaran Batu Nilam 1/KS6, 41200 Klang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.9999,101.4426"
+      "lat": 2.99396,
+      "lng": 101.44457,
+      "address": "AEON Mall Bukit Tinggi, 1 Persiaran Batu Nilam 1/KS 6, Bandar Bukit Tinggi 2, 41200 Klang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.99396,101.44457"
     },
     {
       "id": "mall-gm-klang-wholesale-city",
@@ -8045,11 +8047,11 @@
         0.79071
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=GM+Klang+Wholesale+City+Malaysia",
-      "lat": 2.9958,
-      "lng": 101.4455,
+      "lat": 2.99075,
+      "lng": 101.44928,
       "address": "GM Klang Wholesale City, Jalan Kasuarina 1, Bandar Botanic, 41200 Klang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.9958,101.4455"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.99075,101.44928"
     },
     {
       "id": "mall-ksl-esplanade-mall",
@@ -8120,11 +8122,11 @@
         0.59334
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Pearl+Point+Shopping+Mall+Malaysia",
-      "lat": 3.0818,
-      "lng": 101.6725,
+      "lat": 3.084583,
+      "lng": 101.673439,
       "address": "Pearl Point Shopping Mall, Batu 5 Jalan Klang Lama, 58000 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.0818,101.6725"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.084583,101.673439"
     },
     {
       "id": "mall-aurora-place-bukit-jalil",
@@ -8220,11 +8222,11 @@
         0.6645
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Endah+Parade+Malaysia",
-      "lat": 3.061961,
-      "lng": 101.692752,
-      "address": "Endah Parade (Selatan), Lebuhraya Shah Alam, Taman Sri Endah, Sri Petaling, Kuala Lumpur, 57000, Malaysia",
+      "lat": 3.06331,
+      "lng": 101.69499,
+      "address": "Endah Parade, 1 Jalan 1/149E, Taman Sri Endah, 57000 Kuala Lumpur",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.061961,101.692752"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.06331,101.69499"
     },
     {
       "id": "mall-pinnacle-sri-petaling-mall",
@@ -8245,11 +8247,11 @@
         0.68001
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Pinnacle+Sri+Petaling+Mall+Malaysia",
-      "lat": 3.0695,
-      "lng": 101.6901,
-      "address": "Pinnacle Sri Petaling, Jalan Radin Anum 1, Bandar Baru Sri Petaling, 57000 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.0695,101.6901"
+      "lat": 3.067904,
+      "lng": 101.694181,
+      "address": "Pinnacle Sri Petaling Mall, Jalan Radin Anum 1, Bandar Baru Sri Petaling, 57000 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.067904,101.694181"
     },
     {
       "id": "mall-giant-hypermarket-bandar-kinrara",
@@ -8395,11 +8397,11 @@
         0.63582
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=South+City+Plaza+Malaysia",
-      "lat": 3.027541,
-      "lng": 101.71045,
-      "address": "South City Plaza (Selatan), Jalan Besar, Seri Kembangan, Majlis Bandaraya Subang Jaya, Petaling, Selangor, 43300, Malaysia",
+      "lat": 3.02858,
+      "lng": 101.70936,
+      "address": "South City Plaza, Persiaran Serdang Perdana, Taman Serdang Perdana, 43300 Seri Kembangan, Selangor",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.027541,101.71045"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.02858,101.70936"
     },
     {
       "id": "mall-farm-fresh-upm",
@@ -8445,11 +8447,11 @@
         0.6828
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=G2G+Animal+Garden+/+MAEPS+Malaysia",
-      "lat": 2.9806,
-      "lng": 101.6962,
-      "address": "G2G Animal Garden, MAEPS Serdang, 43400 Seri Kembangan, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.9806,101.6962"
+      "lat": 2.97877,
+      "lng": 101.69601,
+      "address": "G2G Animal Garden @ MAEPS, Persiaran MARDI-UPM, 43400 Serdang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.97877,101.69601"
     },
     {
       "id": "mall-aeon-mall-taman-equine",
@@ -8495,11 +8497,11 @@
         0.70402
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Giant+Hypermarket+Seri+Kembangan+Malaysia",
-      "lat": 2.9903,
-      "lng": 101.6694,
-      "address": "Giant Hypermarket Seri Kembangan, Jalan Putra Permai, 43300 Seri Kembangan, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.9903,101.6694"
+      "lat": 2.983578,
+      "lng": 101.663309,
+      "address": "Giant Hypermarket Seri Kembangan, Jalan Atmosphere Utama 1, Pusat Bandar Putra Permai, 43300 Seri Kembangan, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.983578,101.663309"
     },
     {
       "id": "mall-farm-in-the-city",
@@ -8720,11 +8722,11 @@
         0.38963
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=AEON+Taman+Maluri+Malaysia",
-      "lat": 3.124395,
-      "lng": 101.727128,
-      "address": "MRT Maluri Pintu B / AEON Maluri (Opp), Jalan Cheras, Pudu Ulu, Cheras, Kuala Lumpur, 56100, Malaysia",
+      "lat": 3.12582,
+      "lng": 101.72818,
+      "address": "AEON Taman Maluri Shopping Centre, Jalan Jejaka, Taman Maluri, 55100 Kuala Lumpur",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.124395,101.727128"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.12582,101.72818"
     },
     {
       "id": "mall-sunway-velocity-mall",
@@ -8770,11 +8772,11 @@
         0.41311
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=1+Shamelin+Mall+Malaysia",
-      "lat": 3.1243,
-      "lng": 101.7374,
+      "lat": 3.122296,
+      "lng": 101.739197,
       "address": "1 Shamelin Mall, 100 Jalan 4/91, Taman Shamelin Perkasa, 56100 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1243,101.7374"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.122296,101.739197"
     },
     {
       "id": "mall-viva-shopping-mall",
@@ -8795,11 +8797,11 @@
         0.43186
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Viva+Shopping+Mall+Malaysia",
-      "lat": 3.1223,
-      "lng": 101.7192,
-      "address": "Viva Shopping Mall, 85 Jalan Loke Yew, 55200 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.1223,101.7192"
+      "lat": 3.12299,
+      "lng": 101.7195,
+      "address": "Viva Shopping Mall, 85 Jalan Loke Yew, Taman Miharja, 55200 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.12299,101.7195"
     },
     {
       "id": "mall-lotus-s-cheras",
@@ -8870,11 +8872,11 @@
         0.4724
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Cheras+LeisureMall+Malaysia",
-      "lat": 3.0906,
-      "lng": 101.743,
+      "lat": 3.09087,
+      "lng": 101.74231,
       "address": "Cheras LeisureMall, Jalan Manis 6, Taman Segar, 56100 Kuala Lumpur",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.0906,101.743"
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.09087,101.74231"
     },
     {
       "id": "mall-cheras-sentral-mall",
@@ -8920,11 +8922,11 @@
         0.52288
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=IKON+Connaught+Malaysia",
-      "lat": 3.082165,
-      "lng": 101.732364,
-      "address": "Ikon Connaught (Opp), Lebuhraya Salak, Bandar Tun Razak, Cheras, Kuala Lumpur, 56000, Malaysia",
+      "lat": 3.08132,
+      "lng": 101.73133,
+      "address": "IKON Connaught, Lot 160 Jalan Cerdas, Taman Connaught, 56000 Kuala Lumpur",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.082165,101.732364"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.08132,101.73133"
     },
     {
       "id": "mall-you-city-retail",
@@ -8970,11 +8972,11 @@
         0.53133
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=BMC+Mall+(Bandar+Mahkota+Cheras)+Malaysia",
-      "lat": 3.055109,
-      "lng": 101.786081,
-      "address": "BMC Mall (Opp), Persiaran Mahkota Cheras 1, Cheras, Majlis Perbandaran Kajang, Hulu Langat, Selangor, 43200, Malaysia",
+      "lat": 3.05521,
+      "lng": 101.78727,
+      "address": "BMC Mall, Jalan Temenggung 21/9, Bandar Mahkota Cheras, 43200 Cheras, Selangor",
       "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.055109,101.786081"
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.05521,101.78727"
     },
     {
       "id": "mall-aeon-mall-cheras-selatan",
@@ -9120,11 +9122,11 @@
         0.60347
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Metro+Point+Complex+Kajang+Malaysia",
-      "lat": 2.9917,
-      "lng": 101.7905,
-      "address": "Metro Point Complex, Jalan Jelok 8, 43000 Kajang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.9917,101.7905"
+      "lat": 2.991669,
+      "lng": 101.793863,
+      "address": "Metro Point Complex, Jalan Jelok 8, Pekan Kajang, 43000 Kajang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.991669,101.793863"
     },
     {
       "id": "mall-lotus-s-semenyih",
@@ -9295,11 +9297,11 @@
         0.63668
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Bangi+Gateway+Shopping+Complex+Malaysia",
-      "lat": 2.9333,
-      "lng": 101.7662,
-      "address": "Bangi Gateway, Persiaran Pekeliling, Seksyen 15, 43650 Bandar Baru Bangi, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.9333,101.7662"
+      "lat": 2.93291,
+      "lng": 101.76541,
+      "address": "Bangi Gateway Shopping Complex, Persiaran Pekeliling, Seksyen 15, 43650 Bandar Baru Bangi, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.93291,101.76541"
     },
     {
       "id": "mall-lotus-s-bandar-puteri-bangi",
@@ -9320,11 +9322,11 @@
         0.65555
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Lotus's+Bandar+Puteri+Bangi+Malaysia",
-      "lat": 2.8851,
-      "lng": 101.7931,
-      "address": "Lotus's Bandar Puteri Bangi, 43000 Kajang, Selangor",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.8851,101.7931"
+      "lat": 2.882147,
+      "lng": 101.79049,
+      "address": "Lotus's Bandar Puteri Bangi, Jalan Seri Putra 1/2, Bandar Bukit Mahkota, 43000 Kajang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.882147,101.79049"
     },
     {
       "id": "mall-lotus-s-putra-nilai",
@@ -9345,11 +9347,11 @@
         0.67632
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Lotus's+Putra+Nilai+Malaysia",
-      "lat": 2.8152,
-      "lng": 101.79,
-      "address": "Lotus's Putra Nilai, PT 7448 Jalan BBN 1/1, 71800 Nilai, Negeri Sembilan",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.8152,101.79"
+      "lat": 2.815499,
+      "lng": 101.790017,
+      "address": "Lotus's Putra Nilai, 1 Jalan BBN 1/3, Putra Nilai, 71800 Nilai, Negeri Sembilan",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.815499,101.790017"
     },
     {
       "id": "mall-aeon-mall-nilai",
@@ -9470,11 +9472,11 @@
         0.69484
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Center+Point+Seremban+Malaysia",
-      "lat": 2.7198,
-      "lng": 101.9547,
-      "address": "Center Point Seremban, Jalan Dato Siamang Gagap, 70100 Seremban, Negeri Sembilan",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.7198,101.9547"
+      "lat": 2.72278,
+      "lng": 101.95518,
+      "address": "Centerpoint Seremban, Jalan Dato Siamang Gagap, 70100 Seremban, Negeri Sembilan",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.72278,101.95518"
     },
     {
       "id": "mall-aeon-mall-seremban-2",
@@ -9595,11 +9597,11 @@
         0.74299
       ],
       "google_maps_search": "https://www.google.com/maps/search/?api=1&query=KIPMall+Senawang+Malaysia",
-      "lat": 2.7044,
-      "lng": 101.983,
-      "address": "KIPMall Senawang, Persiaran Senawang 1, 70450 Seremban, Negeri Sembilan",
-      "geo_source": "verified_malaysia_gps",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.7044,101.983"
+      "lat": 2.714111,
+      "lng": 102.002496,
+      "address": "KIPMall Senawang, Jalan KLS 4, Taman Seri Paroi, 70400 Seremban, Negeri Sembilan",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.714111,102.002496"
     },
     {
       "id": "mall-kipmall-kota-warisan",
@@ -9925,6 +9927,31 @@
       "address": "51, Persiaran Putra Bayu, Kiara Bay, 52100 Kepong, Kuala Lumpur",
       "geo_source": "osm_nominatim",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.225575,101.650583"
+    },
+    {
+      "id": "mall-harbour-place-klang",
+      "name": "Harbour Place Mall Klang",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Klang",
+      "hd_xy": [
+        475,
+        3295
+      ],
+      "plain_xy": [
+        370.9,
+        3754.2
+      ],
+      "plain_norm": [
+        0.10384,
+        0.73568
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Harbour+Place+Mall+Klang+Malaysia",
+      "lat": 3.025254,
+      "lng": 101.424152,
+      "address": "Harbour Place Mall, Persiaran Raja Muda Musa, 41200 Klang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.025254,101.424152"
     }
   ],
   "station_mall_links": [
@@ -9957,12 +9984,12 @@
         "T155"
       ],
       "notes": "Bas pengantara MRT T155",
-      "est_distance_m": 14062,
+      "est_distance_m": 14392,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 14062,
-      "est_grab_minutes": 19,
-      "est_bus_minutes": 28
+      "drive_distance_m": 14392,
+      "est_grab_minutes": 20,
+      "est_bus_minutes": 30
     },
     {
       "id": "lnk-003",
@@ -10066,12 +10093,12 @@
         "T114"
       ],
       "notes": "Bas pengantara MRT T114",
-      "est_distance_m": 3613,
+      "est_distance_m": 3712,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 3613,
-      "est_grab_minutes": 7,
-      "est_bus_minutes": 13
+      "drive_distance_m": 3712,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-009",
@@ -10084,12 +10111,12 @@
         "MPS1"
       ],
       "notes": "Smart Selangor MPS1",
-      "est_distance_m": 13424,
+      "est_distance_m": 13523,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 13424,
-      "est_grab_minutes": 22,
-      "est_bus_minutes": 32
+      "drive_distance_m": 13523,
+      "est_grab_minutes": 23,
+      "est_bus_minutes": 34
     },
     {
       "id": "lnk-010",
@@ -10118,10 +10145,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Akses jalan kaki terus",
-      "est_distance_m": 120,
+      "est_distance_m": 160,
       "est_walk_minutes": 2,
-      "walk_distance_m": 120,
-      "drive_distance_m": 1137,
+      "walk_distance_m": 160,
+      "drive_distance_m": 373,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -10216,11 +10243,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Akses pejalan kaki MRT Kentonmen",
-      "est_distance_m": 250,
-      "est_walk_minutes": 3,
-      "walk_distance_m": 250,
-      "drive_distance_m": 870,
-      "est_grab_minutes": 3,
+      "est_distance_m": 480,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 480,
+      "drive_distance_m": 2370,
+      "est_grab_minutes": 8,
       "est_bus_minutes": null
     },
     {
@@ -10235,12 +10262,12 @@
         "151"
       ],
       "notes": "Bas RapidKL 150 / 151",
-      "est_distance_m": 4323,
-      "est_walk_minutes": 19,
-      "walk_distance_m": 1516,
-      "drive_distance_m": 4323,
-      "est_grab_minutes": 8,
-      "est_bus_minutes": 13
+      "est_distance_m": 3713,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 1066,
+      "drive_distance_m": 3713,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-019",
@@ -10376,11 +10403,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Taman Melati",
-      "est_distance_m": 1620,
-      "est_walk_minutes": 10,
-      "walk_distance_m": 766,
-      "drive_distance_m": 1620,
-      "est_grab_minutes": 4,
+      "est_distance_m": 608,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 608,
+      "drive_distance_m": 689,
+      "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
     {
@@ -10534,12 +10561,12 @@
         "253"
       ],
       "notes": "Bas RapidKL 253",
-      "est_distance_m": 10878,
+      "est_distance_m": 11310,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 10878,
-      "est_grab_minutes": 24,
-      "est_bus_minutes": 36
+      "drive_distance_m": 11310,
+      "est_grab_minutes": 27,
+      "est_bus_minutes": 39
     },
     {
       "id": "lnk-036",
@@ -10552,12 +10579,12 @@
         "220"
       ],
       "notes": "Bas RapidKL 220",
-      "est_distance_m": 11436,
+      "est_distance_m": 11868,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 11436,
-      "est_grab_minutes": 26,
-      "est_bus_minutes": 38
+      "drive_distance_m": 11868,
+      "est_grab_minutes": 28,
+      "est_bus_minutes": 42
     },
     {
       "id": "lnk-037",
@@ -10672,12 +10699,12 @@
         "303"
       ],
       "notes": "Bas RapidKL 300 / 303",
-      "est_distance_m": 2271,
-      "est_walk_minutes": 19,
-      "walk_distance_m": 1481,
-      "drive_distance_m": 2271,
-      "est_grab_minutes": 7,
-      "est_bus_minutes": 12
+      "est_distance_m": 2072,
+      "est_walk_minutes": 16,
+      "walk_distance_m": 1282,
+      "drive_distance_m": 2072,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-044",
@@ -10710,10 +10737,10 @@
         "300"
       ],
       "notes": "Bas T301 / 300",
-      "est_distance_m": 1477,
-      "est_walk_minutes": 18,
-      "walk_distance_m": 1444,
-      "drive_distance_m": 1477,
+      "est_distance_m": 1509,
+      "est_walk_minutes": 19,
+      "walk_distance_m": 1505,
+      "drive_distance_m": 1509,
       "est_grab_minutes": 4,
       "est_bus_minutes": 8
     },
@@ -10728,10 +10755,10 @@
         "253"
       ],
       "notes": "Bas RapidKL 253",
-      "est_distance_m": 3892,
+      "est_distance_m": 3827,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 3892,
+      "drive_distance_m": 3827,
       "est_grab_minutes": 9,
       "est_bus_minutes": 14
     },
@@ -10747,10 +10774,10 @@
         "303"
       ],
       "notes": "Bas RapidKL 300 / 303",
-      "est_distance_m": 4925,
+      "est_distance_m": 4860,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 4925,
+      "drive_distance_m": 4860,
       "est_grab_minutes": 13,
       "est_bus_minutes": 20
     },
@@ -10765,12 +10792,12 @@
         "T301"
       ],
       "notes": "Bas RapidKL T301",
-      "est_distance_m": 346,
-      "est_walk_minutes": 4,
-      "walk_distance_m": 346,
-      "drive_distance_m": 405,
-      "est_grab_minutes": 3,
-      "est_bus_minutes": 6
+      "est_distance_m": 2391,
+      "est_walk_minutes": 16,
+      "walk_distance_m": 1272,
+      "drive_distance_m": 2391,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-049",
@@ -10801,12 +10828,12 @@
         "AJ03"
       ],
       "notes": "Bas Smart Selangor AJ03",
-      "est_distance_m": 2382,
-      "est_walk_minutes": 15,
-      "walk_distance_m": 1150,
-      "drive_distance_m": 2382,
-      "est_grab_minutes": 6,
-      "est_bus_minutes": 10
+      "est_distance_m": 1031,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 919,
+      "drive_distance_m": 1031,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 7
     },
     {
       "id": "lnk-051",
@@ -10819,10 +10846,10 @@
         "T351"
       ],
       "notes": "Bas RapidKL T351",
-      "est_distance_m": 2531,
-      "est_walk_minutes": 18,
-      "walk_distance_m": 1397,
-      "drive_distance_m": 2531,
+      "est_distance_m": 2703,
+      "est_walk_minutes": 20,
+      "walk_distance_m": 1511,
+      "drive_distance_m": 2703,
       "est_grab_minutes": 6,
       "est_bus_minutes": 11
     },
@@ -10837,12 +10864,12 @@
         "T350"
       ],
       "notes": "Bas RapidKL T350",
-      "est_distance_m": 2731,
-      "est_walk_minutes": 39,
-      "walk_distance_m": 3057,
-      "drive_distance_m": 2731,
-      "est_grab_minutes": 7,
-      "est_bus_minutes": 13
+      "est_distance_m": 3269,
+      "est_walk_minutes": 40,
+      "walk_distance_m": 3174,
+      "drive_distance_m": 3269,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-053",
@@ -10855,12 +10882,12 @@
         "T305"
       ],
       "notes": "Bas RapidKL T305",
-      "est_distance_m": 8032,
+      "est_distance_m": 8570,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 8032,
-      "est_grab_minutes": 15,
-      "est_bus_minutes": 23
+      "drive_distance_m": 8570,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": 25
     },
     {
       "id": "lnk-054",
@@ -11191,9 +11218,9 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Ampang Park",
-      "est_distance_m": 1867,
-      "est_walk_minutes": 14,
-      "walk_distance_m": 986,
+      "est_distance_m": 580,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 580,
       "drive_distance_m": 1867,
       "est_grab_minutes": 7,
       "est_bus_minutes": null
@@ -11290,8 +11317,8 @@
       "est_distance_m": 240,
       "est_walk_minutes": 3,
       "walk_distance_m": 240,
-      "drive_distance_m": 1379,
-      "est_grab_minutes": 3,
+      "drive_distance_m": 1508,
+      "est_grab_minutes": 4,
       "est_bus_minutes": null
     },
     {
@@ -11322,8 +11349,8 @@
       "est_distance_m": 120,
       "est_walk_minutes": 2,
       "walk_distance_m": 120,
-      "drive_distance_m": 1503,
-      "est_grab_minutes": 4,
+      "drive_distance_m": 1616,
+      "est_grab_minutes": 5,
       "est_bus_minutes": null
     },
     {
@@ -11351,10 +11378,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Bukit Bintang",
-      "est_distance_m": 492,
+      "est_distance_m": 475,
       "est_walk_minutes": 6,
-      "walk_distance_m": 492,
-      "drive_distance_m": 489,
+      "walk_distance_m": 475,
+      "drive_distance_m": 598,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -11367,10 +11394,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Monorel Imbi",
-      "est_distance_m": 159,
-      "est_walk_minutes": 2,
-      "walk_distance_m": 159,
-      "drive_distance_m": 526,
+      "est_distance_m": 249,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 249,
+      "drive_distance_m": 635,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -11546,7 +11573,7 @@
       "est_distance_m": 190,
       "est_walk_minutes": 3,
       "walk_distance_m": 190,
-      "drive_distance_m": 1853,
+      "drive_distance_m": 1841,
       "est_grab_minutes": 6,
       "est_bus_minutes": null
     },
@@ -11575,10 +11602,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Masjid Jamek",
-      "est_distance_m": 595,
+      "est_distance_m": 602,
       "est_walk_minutes": 8,
-      "walk_distance_m": 595,
-      "drive_distance_m": 799,
+      "walk_distance_m": 602,
+      "drive_distance_m": 1077,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -11591,10 +11618,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Pasar Seni",
-      "est_distance_m": 500,
-      "est_walk_minutes": 6,
-      "walk_distance_m": 500,
-      "drive_distance_m": 2004,
+      "est_distance_m": 684,
+      "est_walk_minutes": 9,
+      "walk_distance_m": 684,
+      "drive_distance_m": 1271,
       "est_grab_minutes": 5,
       "est_bus_minutes": null
     },
@@ -11609,12 +11636,12 @@
         "851"
       ],
       "notes": "Bas RapidKL 851",
-      "est_distance_m": 1832,
+      "est_distance_m": 2110,
       "est_walk_minutes": 19,
-      "walk_distance_m": 1522,
-      "drive_distance_m": 1832,
-      "est_grab_minutes": 4,
-      "est_bus_minutes": 9
+      "walk_distance_m": 1535,
+      "drive_distance_m": 2110,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-101",
@@ -11641,11 +11668,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terus bersebelahan LRT/MRT Pasar Seni",
-      "est_distance_m": 230,
+      "est_distance_m": 240,
       "est_walk_minutes": 3,
-      "walk_distance_m": 230,
-      "drive_distance_m": 847,
-      "est_grab_minutes": 3,
+      "walk_distance_m": 240,
+      "drive_distance_m": 1265,
+      "est_grab_minutes": 5,
       "est_bus_minutes": null
     },
     {
@@ -11910,7 +11937,7 @@
       "est_distance_m": 400,
       "est_walk_minutes": 5,
       "walk_distance_m": 400,
-      "drive_distance_m": 286,
+      "drive_distance_m": 1089,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -11926,8 +11953,8 @@
       "est_distance_m": 520,
       "est_walk_minutes": 7,
       "walk_distance_m": 520,
-      "drive_distance_m": 1514,
-      "est_grab_minutes": 4,
+      "drive_distance_m": 1013,
+      "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
     {
@@ -11957,11 +11984,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT TTDI",
-      "est_distance_m": 505,
-      "est_walk_minutes": 7,
-      "walk_distance_m": 505,
-      "drive_distance_m": 1019,
-      "est_grab_minutes": 4,
+      "est_distance_m": 587,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 587,
+      "drive_distance_m": 936,
+      "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
     {
@@ -12097,12 +12124,12 @@
         "T821"
       ],
       "notes": "Bas pengantara MRT T821",
-      "est_distance_m": 5828,
+      "est_distance_m": 6047,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 5828,
-      "est_grab_minutes": 15,
-      "est_bus_minutes": 23
+      "drive_distance_m": 6047,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": 25
     },
     {
       "id": "lnk-130",
@@ -12115,12 +12142,12 @@
         "T821"
       ],
       "notes": "Bas T821",
-      "est_distance_m": 3149,
-      "est_walk_minutes": 30,
-      "walk_distance_m": 2207,
-      "drive_distance_m": 3149,
-      "est_grab_minutes": 10,
-      "est_bus_minutes": 17
+      "est_distance_m": 3368,
+      "est_walk_minutes": 26,
+      "walk_distance_m": 1997,
+      "drive_distance_m": 3368,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-131",
@@ -12225,12 +12252,12 @@
         "T852"
       ],
       "notes": "Bas pengantara MRT T818 / T852",
-      "est_distance_m": 5144,
-      "est_walk_minutes": 43,
-      "walk_distance_m": 3259,
-      "drive_distance_m": 5144,
-      "est_grab_minutes": 9,
-      "est_bus_minutes": 15
+      "est_distance_m": 5587,
+      "est_walk_minutes": 47,
+      "walk_distance_m": 3502,
+      "drive_distance_m": 5587,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-137",
@@ -12347,9 +12374,9 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Laluan pejalan kaki dari MRT Muzium Negara",
-      "est_distance_m": 2799,
-      "est_walk_minutes": 10,
-      "walk_distance_m": 768,
+      "est_distance_m": 460,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 460,
       "drive_distance_m": 2799,
       "est_grab_minutes": 7,
       "est_bus_minutes": null
@@ -12518,9 +12545,9 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan pejalan kaki dari Mid Valley",
-      "est_distance_m": 2319,
-      "est_walk_minutes": 12,
-      "walk_distance_m": 979,
+      "est_distance_m": 620,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 620,
       "drive_distance_m": 2319,
       "est_grab_minutes": 6,
       "est_bus_minutes": null
@@ -12620,10 +12647,10 @@
         "T787"
       ],
       "notes": "Bas RapidKL T787",
-      "est_distance_m": 1708,
-      "est_walk_minutes": 12,
-      "walk_distance_m": 924,
-      "drive_distance_m": 1708,
+      "est_distance_m": 1774,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 985,
+      "drive_distance_m": 1774,
       "est_grab_minutes": 4,
       "est_bus_minutes": 8
     },
@@ -13187,12 +13214,12 @@
         "753"
       ],
       "notes": "Bas RapidKL 753",
-      "est_distance_m": 21742,
+      "est_distance_m": 21745,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 21742,
-      "est_grab_minutes": 32,
-      "est_bus_minutes": 46
+      "drive_distance_m": 21745,
+      "est_grab_minutes": 34,
+      "est_bus_minutes": 47
     },
     {
       "id": "lnk-193",
@@ -13239,12 +13266,12 @@
         "772"
       ],
       "notes": "Bas RapidKL 772",
-      "est_distance_m": 6981,
+      "est_distance_m": 7090,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 6981,
-      "est_grab_minutes": 12,
-      "est_bus_minutes": 19
+      "drive_distance_m": 7090,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-196",
@@ -13257,11 +13284,11 @@
         "DRT/GRAB"
       ],
       "notes": "DRT / Grab dari Glenmarie",
-      "est_distance_m": 4931,
+      "est_distance_m": 5271,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 4931,
-      "est_grab_minutes": 10,
+      "drive_distance_m": 5271,
+      "est_grab_minutes": 12,
       "est_bus_minutes": null
     },
     {
@@ -13291,10 +13318,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Stadium Shah Alam",
-      "est_distance_m": 490,
-      "est_walk_minutes": 6,
-      "walk_distance_m": 490,
-      "drive_distance_m": 832,
+      "est_distance_m": 1136,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 918,
+      "drive_distance_m": 1136,
       "est_grab_minutes": 4,
       "est_bus_minutes": null
     },
@@ -13309,12 +13336,12 @@
         "T774"
       ],
       "notes": "Bas RapidKL T774",
-      "est_distance_m": 6320,
+      "est_distance_m": 6513,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 6320,
-      "est_grab_minutes": 14,
-      "est_bus_minutes": 21
+      "drive_distance_m": 6513,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": 24
     },
     {
       "id": "lnk-200",
@@ -13379,12 +13406,12 @@
         "SA02"
       ],
       "notes": "Bas Smart Selangor SA02",
-      "est_distance_m": 2712,
-      "est_walk_minutes": 27,
-      "walk_distance_m": 2006,
-      "drive_distance_m": 2712,
+      "est_distance_m": 3245,
+      "est_walk_minutes": 29,
+      "walk_distance_m": 2205,
+      "drive_distance_m": 3245,
       "est_grab_minutes": 8,
-      "est_bus_minutes": 14
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-204",
@@ -13413,10 +13440,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT3 Dato' Menteri",
-      "est_distance_m": 186,
-      "est_walk_minutes": 2,
-      "walk_distance_m": 186,
-      "drive_distance_m": 824,
+      "est_distance_m": 450,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 450,
+      "drive_distance_m": 785,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -13429,10 +13456,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT3 Dato' Menteri",
-      "est_distance_m": 684,
+      "est_distance_m": 723,
       "est_walk_minutes": 9,
-      "walk_distance_m": 684,
-      "drive_distance_m": 864,
+      "walk_distance_m": 723,
+      "drive_distance_m": 1328,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -13445,10 +13472,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT3 Dato' Menteri",
-      "est_distance_m": 1350,
-      "est_walk_minutes": 10,
-      "walk_distance_m": 771,
-      "drive_distance_m": 1350,
+      "est_distance_m": 1814,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 985,
+      "drive_distance_m": 1814,
       "est_grab_minutes": 4,
       "est_bus_minutes": null
     },
@@ -13464,12 +13491,12 @@
         "750"
       ],
       "notes": "Bas RapidKL 753 / 750",
-      "est_distance_m": 2966,
+      "est_distance_m": 2969,
       "est_walk_minutes": 70,
-      "walk_distance_m": 5403,
-      "drive_distance_m": 2966,
-      "est_grab_minutes": 5,
-      "est_bus_minutes": 9
+      "walk_distance_m": 5410,
+      "drive_distance_m": 2969,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-209",
@@ -13480,11 +13507,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Seksyen 7",
-      "est_distance_m": 1095,
-      "est_walk_minutes": 24,
-      "walk_distance_m": 1935,
-      "drive_distance_m": 1095,
-      "est_grab_minutes": 4,
+      "est_distance_m": 2259,
+      "est_walk_minutes": 19,
+      "walk_distance_m": 1488,
+      "drive_distance_m": 2259,
+      "est_grab_minutes": 7,
       "est_bus_minutes": null
     },
     {
@@ -13550,10 +13577,10 @@
       "access_mode": "feeder_bus",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Pasar Klang",
-      "est_distance_m": 457,
+      "est_distance_m": 452,
       "est_walk_minutes": 6,
-      "walk_distance_m": 457,
-      "drive_distance_m": 982,
+      "walk_distance_m": 452,
+      "drive_distance_m": 453,
       "est_grab_minutes": 3,
       "est_bus_minutes": 6
     },
@@ -13566,10 +13593,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Jalan Meru",
-      "est_distance_m": 3377,
+      "est_distance_m": 3398,
       "est_walk_minutes": 31,
-      "walk_distance_m": 2472,
-      "drive_distance_m": 3377,
+      "walk_distance_m": 2494,
+      "drive_distance_m": 3398,
       "est_grab_minutes": 7,
       "est_bus_minutes": null
     },
@@ -13584,12 +13611,12 @@
         "708"
       ],
       "notes": "Bas RapidKL 708",
-      "est_distance_m": 2162,
+      "est_distance_m": 3780,
       "est_walk_minutes": 23,
-      "walk_distance_m": 1761,
-      "drive_distance_m": 2162,
-      "est_grab_minutes": 6,
-      "est_bus_minutes": 11
+      "walk_distance_m": 1731,
+      "drive_distance_m": 3780,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-216",
@@ -13603,10 +13630,10 @@
         "708"
       ],
       "notes": "Smart Selangor KLG2B / RapidKL 708",
-      "est_distance_m": 4603,
-      "est_walk_minutes": 43,
-      "walk_distance_m": 3396,
-      "drive_distance_m": 4603,
+      "est_distance_m": 4624,
+      "est_walk_minutes": 42,
+      "walk_distance_m": 3297,
+      "drive_distance_m": 4624,
       "est_grab_minutes": 9,
       "est_bus_minutes": 14
     },
@@ -13622,12 +13649,12 @@
         "708"
       ],
       "notes": "Smart Selangor KLG2B / RapidKL 708",
-      "est_distance_m": 2604,
-      "est_walk_minutes": 15,
-      "walk_distance_m": 1164,
-      "drive_distance_m": 2604,
-      "est_grab_minutes": 7,
-      "est_bus_minutes": 12
+      "est_distance_m": 1078,
+      "est_walk_minutes": 14,
+      "walk_distance_m": 1134,
+      "drive_distance_m": 1078,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": 8
     },
     {
       "id": "lnk-218",
@@ -13654,10 +13681,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT3 Jambatan Kota (Pasar Jawa)",
-      "est_distance_m": 319,
-      "est_walk_minutes": 5,
-      "walk_distance_m": 319,
-      "drive_distance_m": 983,
+      "est_distance_m": 294,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 294,
+      "drive_distance_m": 448,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -13666,14 +13693,14 @@
       "station_id": "stn-jambatan-kota",
       "station_name": "Jambatan Kota",
       "mall_id": "mall-klang-city-square-harbour-place",
-      "mall_name": "Klang City Square / Harbour Place",
+      "mall_name": "Klang City Square",
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Jambatan Kota (Pasar Jawa)",
-      "est_distance_m": 250,
+      "est_distance_m": 234,
       "est_walk_minutes": 3,
-      "walk_distance_m": 250,
-      "drive_distance_m": 1057,
+      "walk_distance_m": 234,
+      "drive_distance_m": 206,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -13681,16 +13708,16 @@
       "id": "lnk-221",
       "station_id": "stn-teluk-gadong",
       "station_name": "Teluk Gadong",
-      "mall_id": "mall-klang-city-square-harbour-place",
-      "mall_name": "Klang City Square / Harbour Place",
+      "mall_id": "mall-harbour-place-klang",
+      "mall_name": "Harbour Place Mall Klang",
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran KTM Teluk Gadong",
-      "est_distance_m": 5015,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 5015,
-      "est_grab_minutes": 8,
+      "est_distance_m": 1685,
+      "est_walk_minutes": 17,
+      "walk_distance_m": 1309,
+      "drive_distance_m": 1685,
+      "est_grab_minutes": 4,
       "est_bus_minutes": null
     },
     {
@@ -13702,10 +13729,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Klang Jaya",
-      "est_distance_m": 139,
+      "est_distance_m": 133,
       "est_walk_minutes": 2,
-      "walk_distance_m": 139,
-      "drive_distance_m": 140,
+      "walk_distance_m": 133,
+      "drive_distance_m": 987,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -13718,10 +13745,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Bandar Bukit Tinggi",
-      "est_distance_m": 1016,
-      "est_walk_minutes": 15,
-      "walk_distance_m": 1146,
-      "drive_distance_m": 1016,
+      "est_distance_m": 216,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 216,
+      "drive_distance_m": 238,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -13734,12 +13761,12 @@
       "access_mode": "feeder_bus",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Bandar Bukit Tinggi",
-      "est_distance_m": 425,
-      "est_walk_minutes": 5,
-      "walk_distance_m": 425,
-      "drive_distance_m": 461,
-      "est_grab_minutes": 3,
-      "est_bus_minutes": 6
+      "est_distance_m": 2537,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 1028,
+      "drive_distance_m": 2537,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-225",
@@ -13752,12 +13779,12 @@
         "730"
       ],
       "notes": "Bas RapidKL 730",
-      "est_distance_m": 4560,
-      "est_walk_minutes": 31,
-      "walk_distance_m": 2499,
-      "drive_distance_m": 4560,
-      "est_grab_minutes": 9,
-      "est_bus_minutes": 16
+      "est_distance_m": 3593,
+      "est_walk_minutes": 32,
+      "walk_distance_m": 2582,
+      "drive_distance_m": 3593,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-226",
@@ -13788,12 +13815,12 @@
         "641"
       ],
       "notes": "Bas RapidKL 641",
-      "est_distance_m": 4844,
-      "est_walk_minutes": 23,
-      "walk_distance_m": 1810,
-      "drive_distance_m": 4844,
+      "est_distance_m": 4614,
+      "est_walk_minutes": 27,
+      "walk_distance_m": 2098,
+      "drive_distance_m": 4614,
       "est_grab_minutes": 11,
-      "est_bus_minutes": 18
+      "est_bus_minutes": 17
     },
     {
       "id": "lnk-228",
@@ -13806,12 +13833,12 @@
         "651"
       ],
       "notes": "Bas RapidKL 651",
-      "est_distance_m": 5132,
-      "est_walk_minutes": 36,
-      "walk_distance_m": 2892,
-      "drive_distance_m": 5132,
+      "est_distance_m": 4902,
+      "est_walk_minutes": 35,
+      "walk_distance_m": 2780,
+      "drive_distance_m": 4902,
       "est_grab_minutes": 12,
-      "est_bus_minutes": 20
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-229",
@@ -13824,11 +13851,11 @@
         "T588"
       ],
       "notes": "Bas pengantara MRT T588",
-      "est_distance_m": 4221,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 4221,
-      "est_grab_minutes": 11,
+      "est_distance_m": 3991,
+      "est_walk_minutes": 41,
+      "walk_distance_m": 3177,
+      "drive_distance_m": 3991,
+      "est_grab_minutes": 10,
       "est_bus_minutes": 17
     },
     {
@@ -13842,12 +13869,12 @@
         "T589"
       ],
       "notes": "Bas pengantara MRT T589",
-      "est_distance_m": 5838,
+      "est_distance_m": 5644,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 5838,
-      "est_grab_minutes": 16,
-      "est_bus_minutes": 24
+      "drive_distance_m": 5644,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-231",
@@ -13860,12 +13887,12 @@
         "600"
       ],
       "notes": "Bas RapidKL 600",
-      "est_distance_m": 7797,
+      "est_distance_m": 7567,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 7797,
-      "est_grab_minutes": 18,
-      "est_bus_minutes": 27
+      "drive_distance_m": 7567,
+      "est_grab_minutes": 17,
+      "est_bus_minutes": 26
     },
     {
       "id": "lnk-232",
@@ -14022,12 +14049,12 @@
         "T582"
       ],
       "notes": "Bas RapidKL T582",
-      "est_distance_m": 526,
-      "est_walk_minutes": 7,
-      "walk_distance_m": 526,
-      "drive_distance_m": 1074,
-      "est_grab_minutes": 3,
-      "est_bus_minutes": 7
+      "est_distance_m": 3504,
+      "est_walk_minutes": 11,
+      "walk_distance_m": 855,
+      "drive_distance_m": 3504,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-241",
@@ -14038,11 +14065,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Sri Petaling",
-      "est_distance_m": 1352,
-      "est_walk_minutes": 17,
-      "walk_distance_m": 1262,
-      "drive_distance_m": 1352,
-      "est_grab_minutes": 4,
+      "est_distance_m": 2778,
+      "est_walk_minutes": 21,
+      "walk_distance_m": 1591,
+      "drive_distance_m": 2778,
+      "est_grab_minutes": 8,
       "est_bus_minutes": null
     },
     {
@@ -14054,11 +14081,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT Sri Petaling",
-      "est_distance_m": 2410,
-      "est_walk_minutes": 27,
-      "walk_distance_m": 2050,
-      "drive_distance_m": 2410,
-      "est_grab_minutes": 8,
+      "est_distance_m": 2663,
+      "est_walk_minutes": 28,
+      "walk_distance_m": 2167,
+      "drive_distance_m": 2663,
+      "est_grab_minutes": 7,
       "est_bus_minutes": null
     },
     {
@@ -14072,10 +14099,10 @@
         "T582"
       ],
       "notes": "Bas RapidKL T582",
-      "est_distance_m": 3136,
-      "est_walk_minutes": 22,
-      "walk_distance_m": 1763,
-      "drive_distance_m": 3136,
+      "est_distance_m": 3389,
+      "est_walk_minutes": 18,
+      "walk_distance_m": 1431,
+      "drive_distance_m": 3389,
       "est_grab_minutes": 9,
       "est_bus_minutes": 15
     },
@@ -14260,11 +14287,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Serdang Jaya",
-      "est_distance_m": 2488,
-      "est_walk_minutes": 11,
-      "walk_distance_m": 839,
-      "drive_distance_m": 2488,
-      "est_grab_minutes": 4,
+      "est_distance_m": 3183,
+      "est_walk_minutes": 14,
+      "walk_distance_m": 1086,
+      "drive_distance_m": 3183,
+      "est_grab_minutes": 7,
       "est_bus_minutes": null
     },
     {
@@ -14296,11 +14323,11 @@
         "DRT/GRAB"
       ],
       "notes": "DRT / Grab dari MRT UPM",
-      "est_distance_m": 6816,
+      "est_distance_m": 7375,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 6816,
-      "est_grab_minutes": 16,
+      "drive_distance_m": 7375,
+      "est_grab_minutes": 18,
       "est_bus_minutes": null
     },
     {
@@ -14314,12 +14341,12 @@
         "T543"
       ],
       "notes": "Jalan kaki dari MRT Taman Equine",
-      "est_distance_m": 2503,
+      "est_distance_m": 2496,
       "est_walk_minutes": 16,
-      "walk_distance_m": 1280,
-      "drive_distance_m": 2503,
-      "est_grab_minutes": 6,
-      "est_bus_minutes": 11
+      "walk_distance_m": 1310,
+      "drive_distance_m": 2496,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-258",
@@ -14329,12 +14356,12 @@
       "mall_name": "Giant Hypermarket Seri Kembangan",
       "access_mode": "walk",
       "route_codes": [],
-      "notes": "Jalan kaki dari MRT Putra Permai",
-      "est_distance_m": 7235,
-      "est_walk_minutes": 24,
-      "walk_distance_m": 1816,
-      "drive_distance_m": 7235,
-      "est_grab_minutes": 16,
+      "notes": "Jalan kaki dari MRT Putra Permai (Pintu A / The Atmosphere)",
+      "est_distance_m": 450,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 450,
+      "drive_distance_m": 489,
+      "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
     {
@@ -14346,10 +14373,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Putra Permai",
-      "est_distance_m": 495,
+      "est_distance_m": 434,
       "est_walk_minutes": 6,
-      "walk_distance_m": 495,
-      "drive_distance_m": 729,
+      "walk_distance_m": 434,
+      "drive_distance_m": 656,
       "est_grab_minutes": 3,
       "est_bus_minutes": null
     },
@@ -14579,8 +14606,8 @@
       "est_distance_m": 170,
       "est_walk_minutes": 2,
       "walk_distance_m": 170,
-      "drive_distance_m": 261,
-      "est_grab_minutes": 3,
+      "drive_distance_m": 1112,
+      "est_grab_minutes": 5,
       "est_bus_minutes": null
     },
     {
@@ -14626,12 +14653,12 @@
         "T352"
       ],
       "notes": "Bas RapidKL T352",
-      "est_distance_m": 2680,
-      "est_walk_minutes": 22,
-      "walk_distance_m": 1687,
-      "drive_distance_m": 2680,
-      "est_grab_minutes": 8,
-      "est_bus_minutes": 13
+      "est_distance_m": 2489,
+      "est_walk_minutes": 25,
+      "walk_distance_m": 1907,
+      "drive_distance_m": 2489,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-276",
@@ -14642,10 +14669,10 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus LRT Miharja",
-      "est_distance_m": 485,
+      "est_distance_m": 453,
       "est_walk_minutes": 6,
-      "walk_distance_m": 485,
-      "drive_distance_m": 1104,
+      "walk_distance_m": 453,
+      "drive_distance_m": 1072,
       "est_grab_minutes": 4,
       "est_bus_minutes": null
     },
@@ -14713,7 +14740,7 @@
       "est_distance_m": 360,
       "est_walk_minutes": 5,
       "walk_distance_m": 360,
-      "drive_distance_m": 2182,
+      "drive_distance_m": 2167,
       "est_grab_minutes": 4,
       "est_bus_minutes": null
     },
@@ -14744,12 +14771,12 @@
         "T410"
       ],
       "notes": "Bas pengantara MRT T410",
-      "est_distance_m": 7339,
-      "est_walk_minutes": 34,
-      "walk_distance_m": 2666,
-      "drive_distance_m": 7339,
-      "est_grab_minutes": 10,
-      "est_bus_minutes": 16
+      "est_distance_m": 4226,
+      "est_walk_minutes": 37,
+      "walk_distance_m": 2908,
+      "drive_distance_m": 4226,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-283",
@@ -14762,12 +14789,12 @@
         "T410"
       ],
       "notes": "Bas T410",
-      "est_distance_m": 2671,
+      "est_distance_m": 2560,
       "est_walk_minutes": 35,
-      "walk_distance_m": 2687,
-      "drive_distance_m": 2671,
-      "est_grab_minutes": 6,
-      "est_bus_minutes": 11
+      "walk_distance_m": 2659,
+      "drive_distance_m": 2560,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-284",
@@ -14796,12 +14823,12 @@
         "T415"
       ],
       "notes": "Bas pengantara MRT T415",
-      "est_distance_m": 2937,
-      "est_walk_minutes": 28,
-      "walk_distance_m": 2152,
-      "drive_distance_m": 2937,
-      "est_grab_minutes": 7,
-      "est_bus_minutes": 12
+      "est_distance_m": 4436,
+      "est_walk_minutes": 30,
+      "walk_distance_m": 2303,
+      "drive_distance_m": 4436,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-286",
@@ -14950,11 +14977,11 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Stadium Kajang",
-      "est_distance_m": 1533,
-      "est_walk_minutes": 11,
-      "walk_distance_m": 787,
-      "drive_distance_m": 1533,
-      "est_grab_minutes": 4,
+      "est_distance_m": 1981,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 1022,
+      "drive_distance_m": 1981,
+      "est_grab_minutes": 6,
       "est_bus_minutes": null
     },
     {
@@ -15094,12 +15121,12 @@
         "T464"
       ],
       "notes": "Bas pengantara MRT T464",
-      "est_distance_m": 10802,
+      "est_distance_m": 11176,
       "est_walk_minutes": null,
       "walk_distance_m": null,
-      "drive_distance_m": 10802,
-      "est_grab_minutes": 20,
-      "est_bus_minutes": 30
+      "drive_distance_m": 11176,
+      "est_grab_minutes": 22,
+      "est_bus_minutes": 33
     },
     {
       "id": "lnk-303",
@@ -15112,12 +15139,12 @@
         "KJ02"
       ],
       "notes": "Bas Smart Selangor KJ02",
-      "est_distance_m": 4517,
-      "est_walk_minutes": 53,
-      "walk_distance_m": 4143,
-      "drive_distance_m": 4517,
+      "est_distance_m": 4566,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4566,
       "est_grab_minutes": 11,
-      "est_bus_minutes": 18
+      "est_bus_minutes": 17
     },
     {
       "id": "lnk-304",
@@ -15130,12 +15157,12 @@
         "F513"
       ],
       "notes": "Bas MyBAS F513",
-      "est_distance_m": 3387,
-      "est_walk_minutes": 44,
-      "walk_distance_m": 3445,
-      "drive_distance_m": 3387,
-      "est_grab_minutes": 8,
-      "est_bus_minutes": 14
+      "est_distance_m": 3472,
+      "est_walk_minutes": 45,
+      "walk_distance_m": 3521,
+      "drive_distance_m": 3472,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
     },
     {
       "id": "lnk-305",
@@ -15216,12 +15243,12 @@
         "N70"
       ],
       "notes": "Bas BAS.MY Seremban N70",
-      "est_distance_m": 2696,
-      "est_walk_minutes": 27,
-      "walk_distance_m": 2189,
-      "drive_distance_m": 2696,
-      "est_grab_minutes": 5,
-      "est_bus_minutes": 9
+      "est_distance_m": 3679,
+      "est_walk_minutes": 36,
+      "walk_distance_m": 2923,
+      "drive_distance_m": 3679,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-310",
@@ -15309,11 +15336,11 @@
         "GRAB"
       ],
       "notes": "E-hailing dari KTM Senawang",
-      "est_distance_m": 2788,
-      "est_walk_minutes": 35,
-      "walk_distance_m": 2671,
-      "drive_distance_m": 2788,
-      "est_grab_minutes": 8,
+      "est_distance_m": 5258,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5258,
+      "est_grab_minutes": 12,
       "est_bus_minutes": null
     },
     {
@@ -15327,12 +15354,12 @@
         "SPG2"
       ],
       "notes": "Bas Smart Selangor SPG2",
-      "est_distance_m": 6763,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 6763,
-      "est_grab_minutes": 14,
-      "est_bus_minutes": 22
+      "est_distance_m": 2321,
+      "est_walk_minutes": 29,
+      "walk_distance_m": 2305,
+      "drive_distance_m": 2321,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-316",
@@ -15393,9 +15420,9 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT/MRT Ampang Park ke Ombak KLCC",
-      "est_distance_m": 2866,
-      "est_walk_minutes": 11,
-      "walk_distance_m": 770,
+      "est_distance_m": 600,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 600,
       "drive_distance_m": 2866,
       "est_grab_minutes": 11,
       "est_bus_minutes": null
