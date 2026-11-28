@@ -19,10 +19,14 @@
     },
     "geocoding": {
       "stations_geocoded": 153,
-      "malls_osm_nominatim": 189,
-      "malls_verified_gps": 30,
+      "stations_gtfs_rapidkl": 112,
+      "stations_gtfs_ktmb": 21,
+      "stations_osm_nominatim": 16,
+      "stations_official_verified": 4,
+      "malls_osm_nominatim": 231,
+      "malls_building_pins_verified": 46,
       "malls_fallback": 0,
-      "malls_total": 219
+      "malls_total": 231
     },
     "routing": {
       "engine": "Valhalla OpenStreetMap footpath (pedestrian) + road (auto) calibrated to Google Maps KL speeds",
@@ -33,7 +37,16 @@
       "foot_detour_sanitized": 11,
       "osm_building_pins_verified": 46,
       "osm_station_pins_verified": 15
-    }
+    },
+    "last_updated": "2026-11-28",
+    "data_sources": [
+      "RapidKL / APAD Integrated Transit Map V2 (schematic rail map background)",
+      "Transit Map Malls Edition 2025 HD (initial station-mall curation)",
+      "OpenStreetMap & Nominatim (mall and station building coordinates)",
+      "RapidKL & KTMB GTFS feeds (rail station coordinates)",
+      "Valhalla OpenStreetMap routing engine (estimated pedestrian and road distances)"
+    ],
+    "accuracy_note": "Walking distances, road distances, and travel times are approximate estimates derived from OpenStreetMap routing data. Actual pedestrian access may differ due to construction, access restrictions, crossings, or weather."
   },
   "lines": [
     {
