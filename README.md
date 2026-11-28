@@ -1,45 +1,108 @@
-# Peta Mall Berhampiran Stesen Transit Lembah Klang (RapidKL)
+# Klang Valley Malls Map
 
-Aplikasi web interaktif berasaskan **Peta Transit Berintegrasi Lembah Klang (RapidKL V2)** untuk menyemak pusat beli-belah berhampiran mana-mana stesen LRT, MRT, KTM, ERL, Monorel dan BRT.
+An independent interactive Progressive Web App (PWA) that helps everyday commuters discover shopping malls and nearby public transport stations (**LRT, MRT, KTM Komuter, ERL, Monorail & BRT**) across the Klang Valley, including estimated walking distances (`≤750m`) and bus/Grab alternatives.
 
-## Ciri Utama
-- **Antaramuka Peta Rasmi RapidKL V2 (`Peta Rasmi`)** dengan **153 hotspot stesen** interaktif yang diselaraskan tepat pada kedudukan lencana stesen rasmi, serta pilihan suis ke **Peta GPS (`Peta GPS`)** berasaskan MapLibre GL JS + OpenFreeMap.
-- **Popup Stesen Tanpa Serabut:** Tekan mana-mana stesen untuk melihat mall terdekat dikumpulkan mengikut jarak:
-  - **Ikon Jalan Kaki** (`<= 550m`, sekitar 500m) lengkap dengan jarak meter dan anggaran minit berjalan.
-  - **Ikon Bas** (`> 500m`) lengkap dengan kod laluan bas pengantara / utama / shuttle (contoh `Bas T804`, `GOKL-14`, `Free Shuttle`).
-  - **Ikon Grab / Kereta** (`> 500m` tanpa bas terus atau zon `Grab / DRT`).
-- **Arah Terus (`Maps ↗` & `Waze ↗`)** dari koordinat GPS stesen ke mall mengikut mod perjalanan.
-- **Lompat Stesen Sebelum / Seterusnya** sepanjang laluan, carian segera stesen & mall, togol **`Jalan Kaki (≤500m)`**, dan **`Stesen Terdekat`** (GPS).
+- **Live Website:** https://afnanhuzaifi.github.io/klang-valley-malls-map/
+- **Status:** Independent community project (not officially affiliated with Rapid KL, Prasarana, MRT Corp, KTMB, ERL, or shopping mall operators).
 
-## Cara Tambah / Buang / Kemas Kini Kandungan
+---
 
-### 1. Tambah atau Buang Mall / Laluan Bas
-Semua data berada dalam satu fail JSON: [`public/data/klang_valley_malls_transit.json`](public/data/klang_valley_malls_transit.json).
+## Features
 
-- **Buang mall:** Padam entri mall daripada senarai `malls` dan padam pautannya daripada `station_mall_links`.
-- **Tambah mall baharu:** Tambah objek baharu ke dalam `malls` (nama, daerah, `lat`, `lng`) dan tambah sambungannya ke dalam `station_mall_links` (`station_id`, `mall_id`, `access_mode`, `route_codes`, `est_distance_m`).
-- **Kemas kini laluan bas / jarak:** Sunting `route_codes` atau `est_distance_m` pada objek berkenaan dalam `station_mall_links`.
+- **Dual Map Modes:**
+  - **Peta Rasmi (Default):** Interactive schematic view layered on the RapidKL V2 transit map with 153 aligned station hotspots, pinch-to-zoom, pan, and double-tap zoom. Works **100% offline** after install.
+  - **Peta GPS (Lazy-Loaded):** Street-level geographic map powered by MapLibre GL JS + OpenFreeMap vector tiles, dynamically loaded only when selected (keeping initial load fast and lightweight).
+- **Station Popup & Access Grouping:** Click any station to view nearby malls grouped consistently by the `WALK_THRESHOLD_M = 750` threshold:
+  - **Walking (`≤750m`):** Estimated footpath distance and walking minutes.
+  - **Bus / Grab (`> 750m`):** Feeder/trunk/shuttle route codes (e.g., `Bas T804`, `GOKL`, `Shuttle`) and estimated bus/Grab travel times.
+  - **Direct Google Maps Directions (`Maps ↗`):** Launches Google Maps from the station's coordinates to the selected mall using the appropriate travel mode.
+  - **Prev / Next Station Hop:** Navigate sequentially along any transit line.
+- **Intuitive Search:** Search across 153 stations and 231 malls with spelling-variation handling (e.g., `one utama` / `1 utama`, `tesco` / `lotus's`, `klia2`), keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), clear reset button, and helpful empty-state hints.
+- **Honest GPS Nearest Station:** Finds the closest transit station locally in your browser without sending coordinates to analytics. Gracefully handles denied permissions, timeouts, and unsupported browsers without silently substituting unrelated locations.
+- **Share & Feedback:**
+  - Native Web Share API with automatic clipboard fallback and confirmation toast.
+  - Accessible Feedback modal with 7 structured categories, optional contact details, pre-filled station context from station popups, duplicate-submission guard, and transparent submission via pre-filled GitHub Issues + copy-report fallback (or an optional configured HTTPS endpoint).
+- **Bilingual Info & Legal Dialog (BM / EN):** Dedicated **About**, **Disclaimer**, and **Privacy Policy** tabs accessible from the footer, including live analytics consent controls.
+- **Privacy-First Google Analytics 4 (GA4):** Consent-gated opt-in banner; zero analytics scripts loaded or events transmitted before consent.
+- **Offline-Capable PWA:** Versioned Service Worker with Network-First dataset updates, offline indicator, install prompt, and non-intrusive "Update available" prompt when a new version is deployed.
 
-### 2. Ubah Ambang Jarak Jalan Kaki atau Logik Ikon
-Sunting `WALK_THRESHOLD_M` dan fungsi `classifyLink` dalam [`src/types.ts`](src/types.ts).
+---
 
-### 3. Ubah Paparan Popup / Gaya UI
-- Logik popup, carian & navigasi: [`src/main.ts`](src/main.ts)
-- Peta rasmi RapidKL & hotspot stesen: [`src/schematicMap.ts`](src/schematicMap.ts)
-- Peta GPS MapLibre: [`src/geoMap.ts`](src/geoMap.ts)
-- Warna, saiz & susun atur responsif: [`src/styles.css`](src/styles.css)
+## Tech Stack
 
-## Pembangunan Tempatan & Deploy
+- **Frontend:** TypeScript, Vite 8, Vanilla DOM/SVG (zero UI framework overhead)
+- **Geographic Map:** MapLibre GL JS (`^6.20.0`, lazy-loaded chunk) + OpenFreeMap vector tiles
+- **Deployment:** Static build on GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`)
+
+---
+
+## Local Development & Build
 
 ```bash
 npm install
-npm run dev      # Pratonton tempatan
-npm run build    # Binaan produksi ke folder dist/
+npm run dev      # Start local Vite dev server
+npm run build    # Type-check (tsc) and build production bundle to dist/
+npm run preview  # Preview production dist/ bundle locally
 ```
 
-### Deploy Percuma & Sokongan PWA (Offline)
-- Aplikasi ini ialah **Progressive Web App (PWA)** — selepas dilancarkan melalui HTTPS (GitHub Pages / Vercel / Netlify), pengguna boleh tekan **"Pasang App"** (Android / Desktop) atau **Share → Add to Home Screen** (iOS Safari).
-- Peta rasmi RapidKL V2 dan keseluruhan pangkalan data 153 stesen & 219 mall di-cache secara automatik melalui Service Worker (`sw.js`) supaya tetap boleh dibuka **tanpa sambungan internet** (termasuk di stesen MRT bawah tanah).
-- **GitHub Pages:** Pergi ke **Settings → Pages → Source: GitHub Actions**. Setiap `push` ke `main` akan dibina dan diterbitkan secara automatik melalui `.github/workflows/deploy.yml`.
-- **Vercel / Netlify / Cloudflare Pages:** Import terus repositori ini (Build command: `npm run build`, Output directory: `dist`).
-- **Tukar ke APK Android (pilihan):** Masukkan URL laman PWA yang sudah *live* ke [PWABuilder](https://www.pwabuilder.com/) untuk menjana pakej `.apk` / `.aab` tanpa mengubah kod.
+---
+
+## Configuration (Environment Variables)
+
+Create a `.env.local` file for local testing (gitignored), or configure repository **Variables** / **Secrets** in GitHub (**Settings → Secrets and variables → Actions**):
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `VITE_GA_MEASUREMENT_ID` | Optional | Your GA4 Measurement ID (e.g. `G-XXXXXXXXXX`). Never hardcoded. The site works normally if omitted. |
+| `VITE_FEEDBACK_ENDPOINT` | Optional | An HTTPS JSON POST endpoint (e.g., Formspree or Cloudflare Worker) for direct feedback submission. If omitted, the feedback form transparently opens a pre-filled GitHub Issue and offers a one-click copy-report fallback. |
+
+### Google Analytics 4 Setup & Reporting
+See [`docs/GA4_ANALYTICS.md`](docs/GA4_ANALYTICS.md) for:
+- Exact GA4 setup steps for local dev and GitHub Pages.
+- The complete list of 14 tracked events and privacy-safe categorical parameters.
+- Custom dimensions to register and how to build reports in GA4 Explore.
+
+> **Privacy Guarantees:** GA4 never loads before explicit user consent. Precise GPS coordinates, raw search queries, feedback descriptions, and contact information are **never** transmitted to GA4. Consent preferences (`kv_malls_analytics_consent`) and theme preferences (`kv_malls_theme`) are stored locally in `localStorage`.
+
+---
+
+## Dataset Coverage, Sources & Maintenance
+
+Current coverage (`public/data/klang_valley_malls_transit.json`):
+- **13** rail & BRT lines
+- **153** transit stations
+- **231** shopping malls, hypermarkets & hubs
+- **340** station–mall access links
+
+### Data Sources
+- RapidKL / APAD Integrated Transit Map V2 (schematic rail map background)
+- Transit Map Malls Edition 2025 HD (initial station–mall curation)
+- OpenStreetMap & Nominatim (mall and station building coordinates)
+- RapidKL & KTMB GTFS feeds (rail station coordinates)
+- Valhalla OpenStreetMap routing engine (estimated pedestrian and road distances)
+
+### Updating Malls, Stations, or Thresholds
+1. **Add / Edit / Remove Malls or Links:** Edit `public/data/klang_valley_malls_transit.json` (`malls` and `station_mall_links`), update `meta.last_updated`, and keep `public/data/malls.geojson` & `public/data/stations.geojson` in sync.
+2. **Walking Distance Threshold:** Defined once in `WALK_THRESHOLD_M` (`750` meters) inside `src/types.ts` and reflected dynamically in popup labels.
+3. **Key Source Modules:**
+   - `src/main.ts` — App orchestration, search, GPS, station popup, lazy map loading, PWA lifecycle
+   - `src/schematicMap.ts` — Interactive RapidKL SVG pan/zoom & station hotspots
+   - `src/geoMap.ts` — Lazy-loaded MapLibre GL street map controller
+   - `src/analytics.ts` — Opt-in consent manager & GA4 event tracking
+   - `src/modals.ts` — Accessible Feedback form & bilingual (BM/EN) About, Disclaimer, Privacy modal
+   - `src/share.ts` — Web Share API + clipboard fallback
+   - `src/toast.ts` — Non-blocking status & update notifications
+   - `public/sw.js` & `vite.config.ts` — Offline-capable Service Worker & build precache manifest
+
+> **Accuracy Disclaimer:** Walking distances and travel times are approximate estimates derived from OpenStreetMap routing data. Actual pedestrian access may differ due to construction, road crossings, gates, or weather. Always verify critical transit details with official operator sources.
+
+---
+
+## Deployment (GitHub Pages)
+
+The repository includes `.github/workflows/deploy.yml`, which automatically builds and deploys `dist/` to GitHub Pages whenever changes are pushed to `main` (or triggered manually via **Actions → Deploy to GitHub Pages → Run workflow**).
+
+To enable GitHub Pages on a fork or new repo:
+1. Go to **Settings → Pages** and select **Source: GitHub Actions**.
+2. (Optional) Add `VITE_GA_MEASUREMENT_ID` under **Settings → Secrets and variables → Actions → Variables**.
+3. Push to `main` or run the workflow manually.
