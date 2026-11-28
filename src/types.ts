@@ -3,8 +3,8 @@ export type MallCategory = "mall" | "hypermarket" | "attraction" | "hub";
 export type AccessBucket = "walk" | "bus" | "grab";
 
 /**
- * Threshold (~700m real footpath distance, padded slightly to 750m to include
- * nearby ~9-10 min walkable malls along covered walkways & crossings).
+ * Walking-distance threshold (750m estimated footpath distance, ~9–10 min walk).
+ * All UI filters and group headings display this exact threshold (≤750m).
  */
 export const WALK_THRESHOLD_M = 750;
 
@@ -71,11 +71,14 @@ export interface StationMallLink {
 export interface TransitMallsDataset {
   meta: {
     title: string;
+    last_updated?: string;
     hd_size: [number, number];
     plain_size: [number, number];
     counts: Record<string, unknown>;
     geocoding?: Record<string, number>;
     routing?: Record<string, unknown>;
+    data_sources?: string[];
+    accuracy_note?: string;
   };
   lines: TransitLine[];
   stations: Station[];
@@ -89,7 +92,12 @@ export interface AppState {
   walkOnly: boolean;
   selectedStationId: string | null;
   highlightMallId: string | null;
+  /** Actual GPS location from navigator.geolocation — never fabricated. */
   userLoc: { lat: number; lng: number } | null;
+  /** Station matched via actual GPS lookup (distinguishes GPS vs manual selection). */
+  gpsMatchedStationId: string | null;
+  /** Estimated straight-line distance (m) from actual GPS location to gpsMatchedStationId. */
+  gpsDistanceM: number | null;
 }
 
 export interface AccessClassification {

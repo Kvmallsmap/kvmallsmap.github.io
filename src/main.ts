@@ -1,7 +1,21 @@
 import "./styles.css";
-import { GeoMapController } from "./geoMap";
-import type { GeoFeatureCollection } from "./geoMap";
+import {
+  bucketGpsDistance,
+  bucketMallCount,
+  bucketQueryLength,
+  bucketResultCount,
+  getStoredConsent,
+  initAnalyticsIfConsented,
+  onConsentChange,
+  setAnalyticsConsent,
+  trackEvent,
+} from "./analytics";
+import type { GeoFeatureCollection, GeoMapController } from "./geoMap";
+import { ModalManager } from "./modals";
+import type { InfoTab } from "./modals";
 import { RAPIDKL_DEFAULT_VB, RapidKLMapController } from "./schematicMap";
+import { shareWebsite } from "./share";
+import { hideToast, showToast } from "./toast";
 import { LINE_SEQS, WALK_THRESHOLD_M, classifyLink, fmtDist } from "./types";
 import type {
   AccessBucket,
@@ -11,6 +25,8 @@ import type {
   StationMallLink,
   TransitMallsDataset,
 } from "./types";
+
+const THEME_STORAGE_KEY = "kv_malls_theme";
 
 function haversineM(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371000;
@@ -26,6 +42,11 @@ function normSearch(s: string): string {
   return s
     .toLowerCase()
     .replace(/['’`]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/\bone\s+utama\b/g, "1 utama")
+    .replace(/\btesco\b/g, "lotuss")
+    .replace(/\bklia\s*2\b/g, "klia t2")
+    .replace(/\bklia\s*1\b/g, "klia t1")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
@@ -37,16 +58,54 @@ const ICONS: Record<AccessBucket, string> = {
 };
 
 function escHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+  return s.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!)
+  );
+}
+
+function getSavedTheme(): "light" | "dark" {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  return "light";
+}
+
+function saveTheme(theme: "light" | "dark"): void {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Ignore storage access errors
+  }
 }
 
 async function boot() {
-  const [dbRes, linesRes] = await Promise.all([
-    fetch("./data/klang_valley_malls_transit.json"),
-    fetch("./data/transit_lines.geojson"),
-  ]);
-  const db: TransitMallsDataset = await dbRes.json();
-  const linesGeo: GeoFeatureCollection = await linesRes.json();
+  // Initialize GA4 ONLY if user previously accepted consent
+  initAnalyticsIfConsented();
+
+  // Apply persisted theme immediately
+  const initialTheme = getSavedTheme();
+  document.documentElement.setAttribute("data-theme", initialTheme);
+
+  let db: TransitMallsDataset;
+  try {
+    const dbRes = await fetch("./data/klang_valley_malls_transit.json");
+    if (!dbRes.ok) throw new Error(`HTTP ${dbRes.status}`);
+    db = (await dbRes.json()) as TransitMallsDataset;
+  } catch {
+    showToast({
+      message:
+        "Gagal memuatkan data stesen & mall. Sila semak sambungan internet dan muat semula halaman.",
+      tone: "error",
+      actionLabel: "Muat semula",
+      onAction: () => window.location.reload(),
+      persistent: true,
+    });
+    return;
+  }
 
   const stationsMap = new Map<string, Station>(db.stations.map((s) => [s.id, s]));
   const stationByName = new Map<string, Station>(db.stations.map((s) => [s.name, s]));
@@ -79,11 +138,13 @@ async function boot() {
 
   const state: AppState = {
     viewMode: "rapidkl",
-    theme: "light",
+    theme: initialTheme,
     walkOnly: false,
     selectedStationId: null,
     highlightMallId: null,
     userLoc: null,
+    gpsMatchedStationId: null,
+    gpsDistanceM: null,
   };
 
   // DOM refs
@@ -92,6 +153,7 @@ async function boot() {
   const rapidklSvg = document.getElementById("rapidkl-svg") as unknown as SVGSVGElement;
   const rklControls = document.getElementById("rkl-controls")!;
   const geoContainer = document.getElementById("geo-container")!;
+  const geoLoadingEl = document.getElementById("geo-loading")!;
   const tooltipEl = document.getElementById("map-tooltip")!;
   const hintPill = document.getElementById("hint-pill")!;
   const popupEl = document.getElementById("station-popup")!;
@@ -100,25 +162,118 @@ async function boot() {
   const searchResultsEl = document.getElementById("search-results")!;
   const btnWalkOnly = document.getElementById("btn-walk-only")!;
   const btnNearMe = document.getElementById("btn-near-me")!;
+  const nearMeLabel = document.getElementById("near-me-label")!;
   const btnRapidkl = document.getElementById("view-rapidkl")!;
   const btnGeo = document.getElementById("view-geo")!;
   const btnTheme = document.getElementById("btn-theme")!;
+  const btnShare = document.getElementById("btn-share")!;
+  const btnFeedback = document.getElementById("btn-feedback")!;
+  const footerShareBtn = document.getElementById("footer-share-btn")!;
+  const footerFeedbackBtn = document.getElementById("footer-feedback-btn")!;
+  const consentBanner = document.getElementById("consent-banner")!;
+  const btnConsentAccept = document.getElementById("btn-consent-accept")!;
+  const btnConsentReject = document.getElementById("btn-consent-reject")!;
+  const btnConsentPrivacy = document.getElementById("consent-open-privacy")!;
+  const modalBackdrop = document.getElementById("modal-backdrop")!;
+  const modalDialog = document.getElementById("modal-dialog")!;
 
+  const modals = new ModalManager(modalBackdrop, modalDialog, db);
+
+  // Consent Banner management (only shown when user hasn't decided yet)
+  const syncConsentBanner = () => {
+    const decided = getStoredConsent() !== null;
+    consentBanner.classList.toggle("hidden", decided);
+  };
+  syncConsentBanner();
+  onConsentChange(syncConsentBanner);
+
+  btnConsentAccept.addEventListener("click", () => {
+    setAnalyticsConsent("accepted", "banner");
+    showToast({
+      message: "Terima kasih! Pilihan analitik anda disimpan (boleh ditukar di Privasi).",
+      tone: "success",
+    });
+  });
+  btnConsentReject.addEventListener("click", () => {
+    setAnalyticsConsent("rejected", "banner");
+    showToast({
+      message: "Analitik dimatikan. Laman web berfungsi seperti biasa.",
+      tone: "info",
+    });
+  });
+  btnConsentPrivacy.addEventListener("click", () => {
+    modals.openInfo("privacy");
+  });
+
+  // Footer & Utility modal/action links
+  document.querySelectorAll<HTMLButtonElement>("[data-open-info]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      modals.openInfo(btn.dataset.openInfo as InfoTab);
+    });
+  });
+  btnShare.addEventListener("click", () => void shareWebsite());
+  footerShareBtn.addEventListener("click", () => void shareWebsite());
+  btnFeedback.addEventListener("click", () => {
+    const sel = state.selectedStationId ? stationsMap.get(state.selectedStationId) : undefined;
+    modals.openFeedback({
+      source: "header",
+      stationName: sel?.name,
+      stationId: sel?.id,
+    });
+  });
+  footerFeedbackBtn.addEventListener("click", () => {
+    const sel = state.selectedStationId ? stationsMap.get(state.selectedStationId) : undefined;
+    modals.openFeedback({
+      source: "footer",
+      stationName: sel?.name,
+      stationId: sel?.id,
+    });
+  });
+
+  // Lazy-loaded GeoMapController (MapLibre GL is ONLY fetched when user opens Peta GPS)
   let geoCtrl: GeoMapController | null = null;
-  const ensureGeoCtrl = () => {
-    if (!geoCtrl) {
-      geoCtrl = new GeoMapController(geoContainer, db, linesGeo, {
-        onSelectStation: (id) => selectStation(id, null, true),
-        onHighlightMall: (id) => highlightMall(id),
-        onClear: clearSelection,
-      });
-      if (state.theme === "dark") geoCtrl.setTheme("dark", render);
-    }
-    return geoCtrl;
+  let geoInitPromise: Promise<GeoMapController | null> | null = null;
+
+  const ensureGeoCtrlAsync = async (): Promise<GeoMapController | null> => {
+    if (geoCtrl) return geoCtrl;
+    if (geoInitPromise) return geoInitPromise;
+
+    geoLoadingEl.classList.remove("hidden");
+    geoInitPromise = (async () => {
+      try {
+        const [{ GeoMapController: GeoCtor }, linesRes] = await Promise.all([
+          import("./geoMap"),
+          fetch("./data/transit_lines.geojson"),
+        ]);
+        if (!linesRes.ok) throw new Error(`HTTP ${linesRes.status}`);
+        const linesGeo: GeoFeatureCollection = await linesRes.json();
+
+        geoCtrl = new GeoCtor(geoContainer, db, linesGeo, {
+          onSelectStation: (id) => selectStation(id, null, true, "map"),
+          onHighlightMall: (id) => highlightMall(id, "map"),
+          onClear: clearSelection,
+        });
+        if (state.theme === "dark") geoCtrl.setTheme("dark", render);
+        return geoCtrl;
+      } catch {
+        showToast({
+          message:
+            "Peta GPS tidak dapat dimuatkan (mungkin luar talian). Peta Rasmi masih berfungsi penuh.",
+          tone: "warn",
+          durationMs: 6000,
+        });
+        return null;
+      } finally {
+        geoLoadingEl.classList.add("hidden");
+        geoInitPromise = null;
+      }
+    })();
+
+    return geoInitPromise;
   };
 
   const rklCtrl = new RapidKLMapController(rapidklSvg, tooltipEl, canvasStage, db, {
-    onSelectStation: (id) => selectStation(id, null, true),
+    onSelectStation: (id) => selectStation(id, null, true, "map"),
     onClear: clearSelection,
   });
 
@@ -127,14 +282,26 @@ async function boot() {
     geoCtrl?.hideTooltip();
   }
 
-  function selectStation(stationId: string, highlightMallId: string | null = null, focusMap = true) {
+  function closeSearchDropdown() {
+    searchResultsEl.classList.add("hidden");
+    searchInput.setAttribute("aria-expanded", "false");
+    activeSearchIdx = -1;
+  }
+
+  function selectStation(
+    stationId: string,
+    highlightMallId: string | null = null,
+    focusMap = true,
+    source: "map" | "search" | "hop" | "gps" = "map"
+  ) {
     const s = stationsMap.get(stationId);
     if (!s) return;
     hideAllTooltips();
 
+    const stnLinks = linksByStation.get(stationId) || [];
+
     // If user picked a specific non-walkable mall from search while Walk-Only filter is ON, turn off filter so mall is visible
     if (highlightMallId && state.walkOnly) {
-      const stnLinks = linksByStation.get(stationId) || [];
       const targetLink = stnLinks.find((l) => l.mall_id === highlightMallId);
       if (targetLink && classifyLink(targetLink).bucket !== "walk") {
         state.walkOnly = false;
@@ -146,34 +313,69 @@ async function boot() {
     state.selectedStationId = stationId;
     state.highlightMallId = highlightMallId;
     hintPill.classList.add("hidden");
-    searchResultsEl.classList.add("hidden");
+    closeSearchDropdown();
+
+    trackEvent("station_select", {
+      station_id: s.id,
+      primary_line: s.line_codes[0] || "unknown",
+      mall_count_bucket: bucketMallCount(stnLinks.length),
+      source,
+    });
+
+    if (highlightMallId) {
+      const m = mallsMap.get(highlightMallId);
+      const link = stnLinks.find((l) => l.mall_id === highlightMallId);
+      if (m) {
+        trackEvent("mall_select", {
+          mall_id: m.id,
+          district: m.district,
+          access_bucket: link ? classifyLink(link).bucket : "unknown",
+          source: source === "search" ? "search" : "map",
+        });
+      }
+    }
 
     render();
 
     if (focusMap) {
       if (state.viewMode === "rapidkl") {
         rklCtrl.focusStation(s);
-      } else {
-        const rawLinks = linksByStation.get(stationId) || [];
+      } else if (geoCtrl) {
         const activeLinks = state.walkOnly
-          ? rawLinks.filter((l) => classifyLink(l).bucket === "walk")
-          : rawLinks;
+          ? stnLinks.filter((l) => classifyLink(l).bucket === "walk")
+          : stnLinks;
         const connectedMalls = activeLinks
           .map((l) => mallsMap.get(l.mall_id))
           .filter((m): m is Mall => !!m);
-        ensureGeoCtrl().fitStationAndMalls(s, connectedMalls);
+        geoCtrl.fitStationAndMalls(s, connectedMalls);
       }
     }
   }
 
-  function highlightMall(mallId: string) {
+  function highlightMall(mallId: string, source: "popup" | "map" = "popup") {
     hideAllTooltips();
-    state.highlightMallId = state.highlightMallId === mallId ? null : mallId;
+    const nextHi = state.highlightMallId === mallId ? null : mallId;
+    state.highlightMallId = nextHi;
+    if (nextHi) {
+      const m = mallsMap.get(mallId);
+      const stnLinks = state.selectedStationId
+        ? linksByStation.get(state.selectedStationId) || []
+        : [];
+      const link = stnLinks.find((l) => l.mall_id === mallId);
+      if (m) {
+        trackEvent("mall_select", {
+          mall_id: m.id,
+          district: m.district,
+          access_bucket: link ? classifyLink(link).bucket : "unknown",
+          source,
+        });
+      }
+    }
     render();
     if (state.highlightMallId) {
       const m = mallsMap.get(mallId);
-      if (m && state.viewMode === "geo") {
-        ensureGeoCtrl().flyToPoint(m.lng, m.lat, 15.2);
+      if (m && state.viewMode === "geo" && geoCtrl) {
+        geoCtrl.flyToPoint(m.lng, m.lat, 15.2);
       }
       const row = popupEl.querySelector<HTMLElement>(`[data-mall-id="${mallId}"]`);
       row?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -221,7 +423,9 @@ async function boot() {
           </div>
         </div>
         <div class="mall-nav">
-          <a href="${gmapsDir}" target="_blank" rel="noopener" class="nav-link" title="Arah Google Maps dari stesen ke mall">Maps ↗</a>
+          <a href="${gmapsDir}" target="_blank" rel="noopener noreferrer" class="nav-link"
+            data-dir-mall="${mall.id}" data-dir-bucket="${cls.bucket}" data-dir-mode="${cls.travelMode}"
+            title="Buka arah Google Maps dari Stesen ${escHtml(station.name)} ke ${escHtml(mall.name)}">Maps ↗</a>
         </div>
       </div>
     `;
@@ -251,7 +455,13 @@ async function boot() {
       })
       .join("");
 
+    const isGpsMatched =
+      state.userLoc !== null && state.gpsMatchedStationId === s.id && state.gpsDistanceM !== null;
+
     const facilityBadges = [
+      isGpsMatched
+        ? `<span class="meta-badge meta-badge-gps" title="Dipadankan berdasarkan koordinat GPS sebenar peranti anda">📍 Berhampiran GPS anda (~${escHtml(fmtDist(state.gpsDistanceM))})</span>`
+        : "",
       s.has_park_and_ride ? `<span class="meta-badge">🅿 Park &amp; Ride</span>` : "",
       s.is_airport ? `<span class="meta-badge">✈ Airport</span>` : "",
     ]
@@ -264,7 +474,7 @@ async function boot() {
         <div>
           <div class="group-heading group-walk">
             ${ICONS.walk.replace(/19/g, "14")}
-            <span>Jalan Kaki (sekitar 700m) · ${walkLinks.length}</span>
+            <span>Jalan Kaki (anggaran ≤${WALK_THRESHOLD_M}m) · ${walkLinks.length}</span>
           </div>
           <div class="mall-stack">
             ${walkLinks
@@ -282,7 +492,7 @@ async function boot() {
         <div>
           <div class="group-heading group-far">
             ${ICONS.bus.replace(/19/g, "14")}
-            <span>Bas / Grab (&gt; 700m) · ${farLinks.length}</span>
+            <span>Bas / Grab (&gt; ${WALK_THRESHOLD_M}m) · ${farLinks.length}</span>
           </div>
           <div class="mall-stack">
             ${farLinks
@@ -301,11 +511,11 @@ async function boot() {
         .sort((a, b) => a.d - b.d)
         .slice(0, 2);
       bodyHtml = `
-        <div style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;">
+        <div class="popup-empty-note">
           ${
             state.walkOnly && allLinks.length > 0
-              ? `Tiada mall jarak jalan kaki (≤700m) di stesen ini. Matikan penapis <strong>Jalan Kaki</strong> untuk melihat ${allLinks.length} mall dengan bas/Grab.`
-              : `Tiada mall tersenarai terus di stesen ini. Mall paling hampir mengikut GPS:`
+              ? `Tiada mall dalam anggaran jarak jalan kaki (≤${WALK_THRESHOLD_M}m) di stesen ini. Matikan penapis <strong>Jalan Kaki (≤${WALK_THRESHOLD_M}m)</strong> untuk melihat ${allLinks.length} mall dengan bas/Grab.`
+              : `Tiada mall tersenarai terus di stesen ini. Anggaran mall paling hampir mengikut jarak GPS:`
           }
         </div>
         ${
@@ -340,6 +550,14 @@ async function boot() {
       `;
     }
 
+    // Transparent accuracy note + quick report button
+    bodyHtml += `
+      <div class="popup-disclaimer-row">
+        <span>Anggaran jarak &amp; masa (OSM) · Akses pejalan kaki sebenar mungkin berbeza.</span>
+        <button type="button" id="popup-report-btn" class="popup-report-link">Laporkan ralat</button>
+      </div>
+    `;
+
     const { prev, next } = getAdjacentStations(s);
     const totalShown = walkLinks.length + farLinks.length;
     const subLine =
@@ -358,14 +576,14 @@ async function boot() {
           <h2 class="popup-title">Stesen ${escHtml(s.name)}</h2>
           <p class="popup-sub">${escHtml(subLine)}</p>
         </div>
-        <button id="popup-close" class="popup-close" aria-label="Tutup popup">✕</button>
+        <button id="popup-close" type="button" class="popup-close" aria-label="Tutup popup stesen">✕</button>
       </div>
       <div class="popup-body">${bodyHtml}</div>
       <div class="popup-foot">
-        <button class="hop-btn" id="hop-prev" ${prev ? `data-stn-id="${prev.id}"` : "disabled"} title="${prev ? `Stesen sebelum: ${escHtml(prev.name)}` : ""}">
+        <button type="button" class="hop-btn" id="hop-prev" ${prev ? `data-stn-id="${prev.id}"` : "disabled"} title="${prev ? `Stesen sebelum: ${escHtml(prev.name)}` : ""}">
           ← ${prev ? escHtml(prev.name) : "Tamat"}
         </button>
-        <button class="hop-btn" id="hop-next" ${next ? `data-stn-id="${next.id}"` : "disabled"} title="${next ? `Stesen seterusnya: ${escHtml(next.name)}` : ""}">
+        <button type="button" class="hop-btn" id="hop-next" ${next ? `data-stn-id="${next.id}"` : "disabled"} title="${next ? `Stesen seterusnya: ${escHtml(next.name)}` : ""}">
           ${next ? escHtml(next.name) : "Tamat"} →
         </button>
       </div>
@@ -377,24 +595,42 @@ async function boot() {
     }
 
     popupEl.querySelector("#popup-close")?.addEventListener("click", clearSelection);
+    popupEl.querySelector("#popup-report-btn")?.addEventListener("click", () => {
+      modals.openFeedback({
+        source: "popup",
+        stationName: s.name,
+        stationId: s.id,
+      });
+    });
     popupEl.querySelector<HTMLButtonElement>("#hop-prev")?.addEventListener("click", (e) => {
       const id = (e.currentTarget as HTMLElement).dataset.stnId;
-      if (id) selectStation(id, null, true);
+      if (id) selectStation(id, null, true, "hop");
     });
     popupEl.querySelector<HTMLButtonElement>("#hop-next")?.addEventListener("click", (e) => {
       const id = (e.currentTarget as HTMLElement).dataset.stnId;
-      if (id) selectStation(id, null, true);
+      if (id) selectStation(id, null, true, "hop");
+    });
+
+    popupEl.querySelectorAll<HTMLAnchorElement>("a.nav-link[data-dir-mall]").forEach((a) => {
+      a.addEventListener("click", () => {
+        trackEvent("directions_click", {
+          mall_id: a.dataset.dirMall || "unknown",
+          access_bucket: (a.dataset.dirBucket as AccessBucket) || "walk",
+          travel_mode:
+            (a.dataset.dirMode as "walking" | "transit" | "driving") || "walking",
+        });
+      });
     });
 
     popupEl.querySelectorAll<HTMLElement>(".mall-row[data-mall-id]").forEach((row) => {
       row.addEventListener("click", (e) => {
         if ((e.target as Element).closest("a")) return;
-        highlightMall(row.dataset.mallId!);
+        highlightMall(row.dataset.mallId!, "popup");
       });
       row.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          highlightMall(row.dataset.mallId!);
+          highlightMall(row.dataset.mallId!, "popup");
         }
       });
     });
@@ -405,10 +641,65 @@ async function boot() {
     }
   }
 
+  // Search Dropdown with Keyboard Navigation & Debounced Privacy-Safe Analytics
+  let activeSearchIdx = -1;
+  let searchTrackTimer: number | null = null;
+  let lastTrackedSearchSig = "";
+
+  function updateActiveSearchOption(idx: number) {
+    const options = Array.from(searchResultsEl.querySelectorAll<HTMLButtonElement>(".search-item"));
+    if (!options.length) {
+      activeSearchIdx = -1;
+      return;
+    }
+    activeSearchIdx = ((idx % options.length) + options.length) % options.length;
+    options.forEach((btn, i) => {
+      const active = i === activeSearchIdx;
+      btn.classList.toggle("active-option", active);
+      btn.setAttribute("aria-selected", String(active));
+      if (active) btn.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function scheduleSearchAnalytics(
+    qLen: number,
+    hasDigits: boolean,
+    stnCount: number,
+    mallCount: number
+  ) {
+    if (searchTrackTimer !== null) {
+      window.clearTimeout(searchTrackTimer);
+    }
+    const total = stnCount + mallCount;
+    const lenBucket = bucketQueryLength(qLen);
+    const sig = `${lenBucket}|${total === 0 ? "0" : bucketResultCount(total)}|${stnCount > 0}|${mallCount > 0}`;
+
+    searchTrackTimer = window.setTimeout(() => {
+      searchTrackTimer = null;
+      if (getStoredConsent()?.status !== "accepted") return;
+      if (sig === lastTrackedSearchSig) return;
+      lastTrackedSearchSig = sig;
+      if (total === 0) {
+        trackEvent("search_no_result", {
+          query_length_bucket: lenBucket,
+          has_digits: hasDigits ? "yes" : "no",
+        });
+      } else {
+        trackEvent("mall_search", {
+          result_count_bucket: bucketResultCount(total),
+          query_length_bucket: lenBucket,
+          has_station_hits: stnCount > 0 ? "yes" : "no",
+          has_mall_hits: mallCount > 0 ? "yes" : "no",
+        });
+      }
+    }, 700);
+  }
+
   function renderSearchDropdown(query: string) {
     const qNorm = normSearch(query);
+    activeSearchIdx = -1;
     if (!qNorm) {
-      searchResultsEl.classList.add("hidden");
+      closeSearchDropdown();
       searchResultsEl.innerHTML = "";
       return;
     }
@@ -423,58 +714,84 @@ async function boot() {
       const pNorm = normSearch(primary);
       const eNorm = normSearch(extra);
       const allNorm = `${pNorm} ${eNorm}`.trim();
-      const allCompact = pNorm.replace(/\s+/g, "");
+      const pCompact = pNorm.replace(/\s+/g, "");
+      const allCompact = allNorm.replace(/\s+/g, "");
 
       if (pNorm.startsWith(qNorm)) return 0;
+      if (qCompact.length >= 3 && pCompact.startsWith(qCompact)) return 0;
       if (tokens.every((t) => wordStartMatch(pNorm, t))) return 1;
-      if (pNorm.includes(qNorm) || tokens.every((t) => pNorm.includes(t))) return 2;
-      if (qCompact.length >= 2 && allCompact.includes(qCompact)) return 2;
-      if (tokens.every((t) => wordStartMatch(allNorm, t))) return 3;
+      if (tokens.every((t) => wordStartMatch(allNorm, t))) return 2;
+      if (pNorm.includes(qNorm) || tokens.every((t) => pNorm.includes(t))) return 3;
+      if (qCompact.length >= 3 && allCompact.includes(qCompact)) return 3;
       return -1;
     };
 
-    const stnHits = db.stations
+    const rawStnHits = db.stations
       .map((s) => ({ s, score: scoreMatch(s.name, s.alias_2025 || "") }))
       .filter((x) => x.score >= 0)
-      .sort((a, b) => a.score - b.score || a.s.name.localeCompare(b.s.name))
-      .map((x) => x.s);
+      .sort((a, b) => a.score - b.score || a.s.name.localeCompare(b.s.name));
 
-    const mallHits = db.malls
+    const rawMallHits = db.malls
       .map((m) => ({
         m,
         score: scoreMatch(m.name, `${m.brand_chain || ""} ${m.district}`),
       }))
       .filter((x) => x.score >= 0)
-      .sort((a, b) => a.score - b.score || a.m.name.localeCompare(b.m.name))
-      .map((x) => x.m);
+      .sort((a, b) => a.score - b.score || a.m.name.localeCompare(b.m.name));
+
+    const bestStnScore = rawStnHits.length ? rawStnHits[0].score : 99;
+    const bestMallScore = rawMallHits.length ? rawMallHits[0].score : 99;
+    const hasStrongMatch = Math.min(bestStnScore, bestMallScore) <= 1;
+
+    // Suppress noisy mid-word substring matches (e.g. "Gombak" when searching "Ombak") if strong word-start matches exist
+    const stnHits = (hasStrongMatch ? rawStnHits.filter((x) => x.score <= 2) : rawStnHits).map(
+      (x) => x.s
+    );
+    const mallHits = (hasStrongMatch ? rawMallHits.filter((x) => x.score <= 2) : rawMallHits).map(
+      (x) => x.m
+    );
+
+    scheduleSearchAnalytics(qNorm.length, /\d/.test(qNorm), stnHits.length, mallHits.length);
 
     if (!stnHits.length && !mallHits.length) {
-      searchResultsEl.innerHTML = `<div style="padding:12px;font-size:12.5px;color:var(--ink-muted);text-align:center;">Tiada stesen atau mall sepadan.</div>`;
+      searchResultsEl.innerHTML = `
+        <div class="search-empty">
+          <div class="search-empty-title">Tiada stesen atau mall sepadan.</div>
+          <div class="search-empty-hint">Cuba cari <strong>KLCC</strong>, <strong>AEON</strong>, <strong>1 Utama</strong>, <strong>TRX</strong>, atau nama stesen LRT/MRT.</div>
+          <button type="button" id="search-empty-reset" class="search-empty-reset">Padam carian</button>
+        </div>
+      `;
       searchResultsEl.classList.remove("hidden");
+      searchInput.setAttribute("aria-expanded", "true");
+      searchResultsEl.querySelector("#search-empty-reset")?.addEventListener("click", () => {
+        resetSearch();
+        searchInput.focus();
+      });
       return;
     }
 
-    const parts: string[] = [];
-    if (stnHits.length) {
-      parts.push(`<div class="search-group-label">Stesen (${stnHits.length})</div>`);
-      parts.push(
+    const renderStationGroup = (): string[] => {
+      if (!stnHits.length) return [];
+      return [
+        `<div class="search-group-label">Stesen (${stnHits.length})</div>`,
         ...stnHits.map((s) => {
           const cnt = (linksByStation.get(s.id) || []).length;
           return `
-            <button class="search-item" role="option" data-pick-stn="${s.id}">
+            <button type="button" class="search-item" role="option" aria-selected="false" data-pick-stn="${s.id}">
               <div style="min-width:0;">
                 <div class="search-item-title">${escHtml(s.name)}</div>
                 <div class="search-item-sub">Laluan ${s.line_codes.join(", ")} · ${cnt} mall terdekat</div>
               </div>
               <span class="search-kind">Stesen</span>
             </button>`;
-        })
-      );
-    }
+        }),
+      ];
+    };
 
-    if (mallHits.length) {
-      parts.push(`<div class="search-group-label">Mall (${mallHits.length})</div>`);
-      parts.push(
+    const renderMallGroup = (): string[] => {
+      if (!mallHits.length) return [];
+      return [
+        `<div class="search-group-label">Mall (${mallHits.length})</div>`,
         ...mallHits.map((m) => {
           const bestLink = (linksByMall.get(m.id) || [])[0];
           const cls = bestLink ? classifyLink(bestLink) : null;
@@ -482,34 +799,41 @@ async function boot() {
             ? `Stesen ${bestLink.station_name} · ${cls!.mapLabel}`
             : m.district;
           return `
-            <button class="search-item" role="option" data-pick-mall="${m.id}" data-pick-stn="${bestLink?.station_id || ""}">
+            <button type="button" class="search-item" role="option" aria-selected="false" data-pick-mall="${m.id}" data-pick-stn="${bestLink?.station_id || ""}">
               <div style="min-width:0;">
                 <div class="search-item-title">${escHtml(m.name)}</div>
                 <div class="search-item-sub">${escHtml(sub)}</div>
               </div>
               <span class="search-kind">Mall</span>
             </button>`;
-        })
-      );
-    }
+        }),
+      ];
+    };
+
+    // Show whichever category has the stronger match first (e.g. Malls first for "Ombak" or "AEON")
+    const parts: string[] =
+      bestMallScore < bestStnScore
+        ? [...renderMallGroup(), ...renderStationGroup()]
+        : [...renderStationGroup(), ...renderMallGroup()];
 
     searchResultsEl.innerHTML = parts.join("");
     searchResultsEl.scrollTop = 0;
     searchResultsEl.classList.remove("hidden");
+    searchInput.setAttribute("aria-expanded", "true");
 
     searchResultsEl.querySelectorAll<HTMLElement>("[data-pick-stn]").forEach((btn) => {
       btn.onclick = () => {
         const stnId = btn.dataset.pickStn;
         const mallId = btn.dataset.pickMall || null;
         if (stnId) {
-          selectStation(stnId, mallId, true);
+          selectStation(stnId, mallId, true, "search");
         } else if (mallId) {
           const m = mallsMap.get(mallId);
           if (m) {
             const nearest = db.stations
               .map((s) => ({ s, d: haversineM(m.lat, m.lng, s.lat, s.lng) }))
               .sort((a, b) => a.d - b.d)[0];
-            if (nearest) selectStation(nearest.s.id, mallId, true);
+            if (nearest) selectStation(nearest.s.id, mallId, true, "search");
           }
         }
         searchInput.blur();
@@ -517,16 +841,24 @@ async function boot() {
     });
   }
 
+  function resetSearch() {
+    searchInput.value = "";
+    clearSearchBtn.classList.add("hidden");
+    closeSearchDropdown();
+    searchResultsEl.innerHTML = "";
+    lastTrackedSearchSig = "";
+  }
+
   function render() {
     renderPopup();
     if (state.viewMode === "rapidkl") {
       rklCtrl.update(state, linksByStation, walkableStationIds, stationsMap, lineColorMap);
-    } else {
-      ensureGeoCtrl().update(state, linksByStation, walkableStationIds, stationsMap, mallsMap, lineColorMap);
+    } else if (geoCtrl) {
+      geoCtrl.update(state, linksByStation, walkableStationIds, stationsMap, mallsMap, lineColorMap);
     }
   }
 
-  // Search
+  // Search events & keyboard navigation
   searchInput.addEventListener("input", () => {
     clearSearchBtn.classList.toggle("hidden", !searchInput.value);
     renderSearchDropdown(searchInput.value);
@@ -535,19 +867,38 @@ async function boot() {
     hideAllTooltips();
     if (searchInput.value.trim()) renderSearchDropdown(searchInput.value);
   });
+  searchInput.addEventListener("keydown", (e) => {
+    if (searchResultsEl.classList.contains("hidden")) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      updateActiveSearchOption(activeSearchIdx + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      updateActiveSearchOption(activeSearchIdx <= 0 ? -1 : activeSearchIdx - 1);
+    } else if (e.key === "Enter") {
+      const options = searchResultsEl.querySelectorAll<HTMLButtonElement>(".search-item");
+      const target = activeSearchIdx >= 0 ? options[activeSearchIdx] : options[0];
+      if (target) {
+        e.preventDefault();
+        target.click();
+      }
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeSearchDropdown();
+    }
+  });
   clearSearchBtn.onclick = () => {
-    searchInput.value = "";
-    clearSearchBtn.classList.add("hidden");
-    searchResultsEl.classList.add("hidden");
+    resetSearch();
+    searchInput.focus();
   };
   document.addEventListener("click", (e) => {
     if (!(e.target as Element).closest(".float-top-left")) {
-      searchResultsEl.classList.add("hidden");
+      closeSearchDropdown();
     }
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      searchResultsEl.classList.add("hidden");
+    if (e.key === "Escape" && !modals.isOpen()) {
+      closeSearchDropdown();
       clearSelection();
     }
   });
@@ -557,42 +908,108 @@ async function boot() {
     state.walkOnly = !state.walkOnly;
     btnWalkOnly.classList.toggle("active", state.walkOnly);
     btnWalkOnly.setAttribute("aria-pressed", String(state.walkOnly));
+    trackEvent("walk_filter_toggle", { enabled: state.walkOnly ? "on" : "off" });
     render();
   };
 
-  // Nearest Station GPS Finder
-  const jumpToNearestStation = (lat: number, lng: number) => {
-    state.userLoc = { lat, lng };
-    const candidates = state.walkOnly
-      ? db.stations.filter((s) => walkableStationIds.has(s.id))
-      : db.stations;
-    const nearest = candidates
-      .map((s) => ({ s, d: haversineM(lat, lng, s.lat, s.lng) }))
-      .sort((a, b) => a.d - b.d)[0];
-    if (nearest) selectStation(nearest.s.id, null, true);
-  };
-
+  // Honest Nearest Station GPS Finder (NEVER substitutes fake coordinates!)
   btnNearMe.onclick = () => {
+    trackEvent("gps_request", { trigger: "button" });
+
     if (!navigator.geolocation) {
-      jumpToNearestStation(3.1466, 101.7112);
+      trackEvent("gps_result", { status: "unsupported" });
+      showToast({
+        message:
+          "Pelayar ini tidak menyokong GPS. Sila guna carian atau tekan mana-mana stesen pada peta.",
+        tone: "warn",
+      });
       return;
     }
+
     btnNearMe.setAttribute("disabled", "true");
+    nearMeLabel.textContent = "Mencari GPS…";
+    showToast({
+      message:
+        "Meminta kebenaran lokasi untuk mencari stesen terdekat (koordinat kekal pada peranti anda).",
+      tone: "info",
+      durationMs: 3500,
+    });
+
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         btnNearMe.removeAttribute("disabled");
-        jumpToNearestStation(pos.coords.latitude, pos.coords.longitude);
+        nearMeLabel.textContent = "Stesen Terdekat";
+
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        state.userLoc = { lat, lng };
+
+        const candidates = state.walkOnly
+          ? db.stations.filter((s) => walkableStationIds.has(s.id))
+          : db.stations;
+        const nearest = candidates
+          .map((s) => ({ s, d: haversineM(lat, lng, s.lat, s.lng) }))
+          .sort((a, b) => a.d - b.d)[0];
+
+        if (!nearest) return;
+
+        state.gpsMatchedStationId = nearest.s.id;
+        state.gpsDistanceM = Math.round(nearest.d);
+
+        trackEvent("gps_result", {
+          status: "success",
+          distance_bucket: bucketGpsDistance(nearest.d),
+        });
+
+        selectStation(nearest.s.id, null, true, "gps");
+
+        if (nearest.d > 30000) {
+          showToast({
+            message: `Lokasi GPS anda di luar Lembah Klang (~${fmtDist(nearest.d)} dari Stesen ${nearest.s.name}).`,
+            tone: "info",
+            durationMs: 5500,
+          });
+        } else {
+          showToast({
+            message: `Stesen terdekat dari GPS anda: Stesen ${nearest.s.name} (~${fmtDist(nearest.d)}).`,
+            tone: "success",
+          });
+        }
       },
-      () => {
+      (err) => {
         btnNearMe.removeAttribute("disabled");
-        jumpToNearestStation(3.1342, 101.6861);
+        nearMeLabel.textContent = "Stesen Terdekat";
+
+        if (err.code === err.PERMISSION_DENIED) {
+          trackEvent("gps_result", { status: "denied" });
+          showToast({
+            message:
+              "Akses lokasi ditolak. Sila pilih stesen secara manual pada peta atau gunakan kotak carian.",
+            tone: "warn",
+          });
+        } else if (err.code === err.TIMEOUT) {
+          trackEvent("gps_result", { status: "timeout" });
+          showToast({
+            message:
+              "Permintaan GPS tamat masa. Cuba semula atau pilih stesen secara manual pada peta.",
+            tone: "warn",
+          });
+        } else {
+          trackEvent("gps_result", { status: "unavailable" });
+          showToast({
+            message:
+              "Lokasi GPS tidak dapat dikesan buat masa ini. Sila pilih stesen secara manual pada peta.",
+            tone: "warn",
+          });
+        }
       },
-      { timeout: 6000 }
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
     );
   };
 
-  // View Switcher (Peta Rasmi RapidKL <-> Peta GPS)
-  const setViewMode = (mode: "rapidkl" | "geo") => {
+  // View Switcher (Peta Rasmi RapidKL <-> Lazy-Loaded Peta GPS)
+  const setViewMode = async (mode: "rapidkl" | "geo") => {
+    if (state.viewMode === mode && (mode === "rapidkl" || geoCtrl)) return;
     hideAllTooltips();
     state.viewMode = mode;
     btnRapidkl.classList.toggle("active", mode === "rapidkl");
@@ -602,11 +1019,22 @@ async function boot() {
     rapidklContainer.classList.toggle("hidden", mode !== "rapidkl");
     rklControls.classList.toggle("hidden", mode !== "rapidkl");
     geoContainer.classList.toggle("hidden", mode !== "geo");
-    render();
+
+    trackEvent("map_view_change", { view_mode: mode });
 
     const sel = state.selectedStationId ? stationsMap.get(state.selectedStationId) : undefined;
     if (mode === "geo") {
-      const ctrl = ensureGeoCtrl();
+      if (!navigator.onLine) {
+        showToast({
+          message:
+            "Anda sedang luar talian. Jubin jalan Peta GPS memerlukan internet — Peta Rasmi boleh digunakan sepenuhnya luar talian.",
+          tone: "warn",
+          durationMs: 6000,
+        });
+      }
+      const ctrl = await ensureGeoCtrlAsync();
+      if (!ctrl || state.viewMode !== "geo") return;
+      render();
       const activeMalls = sel
         ? (linksByStation.get(sel.id) || [])
             .filter((l) => !state.walkOnly || classifyLink(l).bucket === "walk")
@@ -617,22 +1045,25 @@ async function boot() {
         ctrl.resize();
         if (sel) ctrl.fitStationAndMalls(sel, activeMalls);
       });
-    } else if (sel) {
-      rklCtrl.focusStation(sel);
+    } else {
+      render();
+      if (sel) rklCtrl.focusStation(sel);
     }
   };
-  btnRapidkl.onclick = () => setViewMode("rapidkl");
-  btnGeo.onclick = () => setViewMode("geo");
+  btnRapidkl.onclick = () => void setViewMode("rapidkl");
+  btnGeo.onclick = () => void setViewMode("geo");
 
   // RapidKL Map Zoom Buttons
   document.getElementById("rkl-zoom-in")!.onclick = () => rklCtrl.zoomBy(0.75);
   document.getElementById("rkl-zoom-out")!.onclick = () => rklCtrl.zoomBy(1.33);
-  document.getElementById("rkl-zoom-reset")!.onclick = () => rklCtrl.setViewBox([...RAPIDKL_DEFAULT_VB]);
+  document.getElementById("rkl-zoom-reset")!.onclick = () =>
+    rklCtrl.setViewBox([...RAPIDKL_DEFAULT_VB]);
 
-  // Theme Toggle
+  // Theme Toggle (persisted cleanly in localStorage)
   btnTheme.onclick = () => {
     state.theme = state.theme === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", state.theme);
+    saveTheme(state.theme);
     if (geoCtrl) geoCtrl.setTheme(state.theme, render);
     render();
   };
@@ -645,12 +1076,80 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
+function initConnectivityStatus() {
+  const offlineBadge = document.getElementById("offline-badge");
+  const sync = (announce: boolean) => {
+    const offline = !navigator.onLine;
+    offlineBadge?.classList.toggle("hidden", !offline);
+    if (announce) {
+      if (offline) {
+        showToast({
+          message: "Tiada sambungan internet. Peta Rasmi & senarai mall masih berfungsi luar talian.",
+          tone: "warn",
+          durationMs: 5500,
+        });
+      } else {
+        showToast({
+          message: "Sambungan internet pulih semula.",
+          tone: "success",
+          durationMs: 3000,
+        });
+      }
+    }
+  };
+
+  sync(false);
+  window.addEventListener("offline", () => sync(true));
+  window.addEventListener("online", () => sync(true));
+}
+
 function initPwa() {
+  initConnectivityStatus();
+
   if ("serviceWorker" in navigator && import.meta.env.PROD) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {
-        // Ignore registration errors in restricted contexts
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+
+    const promptSwUpdate = (waitingWorker: ServiceWorker) => {
+      showToast({
+        message: "Versi baharu Klang Valley Malls Map tersedia.",
+        tone: "info",
+        actionLabel: "Kemas kini",
+        onAction: () => {
+          hideToast();
+          waitingWorker.postMessage({ type: "SKIP_WAITING" });
+        },
+        persistent: true,
       });
+    };
+
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./sw.js", { scope: "./" })
+        .then((reg) => {
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            promptSwUpdate(reg.waiting);
+          }
+          reg.addEventListener("updatefound", () => {
+            const installing = reg.installing;
+            if (!installing) return;
+            installing.addEventListener("statechange", () => {
+              if (
+                installing.state === "installed" &&
+                navigator.serviceWorker.controller
+              ) {
+                promptSwUpdate(installing);
+              }
+            });
+          });
+        })
+        .catch(() => {
+          // Ignore registration errors in restricted contexts
+        });
     });
   }
 
@@ -668,6 +1167,7 @@ function initPwa() {
     if (!deferredPrompt) return;
     await deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
+    trackEvent("pwa_install", { outcome });
     if (outcome === "accepted") {
       installBtn.classList.add("hidden");
     }
@@ -675,10 +1175,11 @@ function initPwa() {
   });
 
   window.addEventListener("appinstalled", () => {
+    trackEvent("pwa_install", { outcome: "installed" });
     installBtn.classList.add("hidden");
     deferredPrompt = null;
   });
 }
 
-boot();
+void boot();
 initPwa();
