@@ -1,17 +1,23 @@
-/* Offline-first Service Worker for Klang Valley RapidKL Malls PWA
- * Note: During `vite build`, vite.config.ts injects the exact hashed bundle list & version hash into dist/sw.js.
+/* Offline-capable Service Worker for Klang Valley Malls Map PWA
+ * - During `vite build`, vite.config.ts stamps the versioned precache name & core asset URLs.
+ * - Uses Network-First for transit JSON/GeoJSON datasets so updates are never stuck stale.
+ * - Waits for explicit SKIP_WAITING message from the page so users see an update prompt cleanly.
+ * - Explicitly bypasses analytics and external API endpoints.
  */
 const CACHE_NAME = "__PWA_CACHE_NAME__";
 const PRECACHE_URLS = [/* __PWA_PRECACHE_URLS__ */];
-const RUNTIME_CACHE = "kv-malls-runtime-v1";
+const RUNTIME_CACHE = "kv-malls-runtime-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
@@ -29,46 +35,78 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function isBypassHost(hostname) {
+  return (
+    hostname.includes("googletagmanager.com") ||
+    hostname.includes("google-analytics.com") ||
+    hostname.includes("analytics.google.com") ||
+    hostname.includes("doubleclick.net")
+  );
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
 
+  // Never intercept or cache analytics / tracking endpoints
+  if (isBypassHost(url.hostname)) return;
+
   // 1. Navigation requests: Network-first, fallback to cached ./index.html offline
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put("./index.html", clone));
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put("./index.html", clone));
+          }
           return res;
         })
-        .catch(() => caches.match("./index.html") || caches.match("./"))
+        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
     );
     return;
   }
 
-  // 2. Same-origin app shell, RapidKL HD map & JSON dataset: Cache-first with background refresh
+  // 2. Same-origin JSON / GeoJSON datasets: Network-first with offline cache fallback
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.endsWith(".json") || url.pathname.endsWith(".geojson"))
+  ) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // 3. Same-origin app shell, hashed lazy chunks (e.g. MapLibre), and RapidKL HD map:
+  //    Cache-first with background refresh into runtime/precache
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) => {
-        const net = fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const clone = res.clone();
-              caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || net;
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(RUNTIME_CACHE).then((c) => c.put(req, clone));
+          }
+          return res;
+        });
       })
     );
     return;
   }
 
-  // 3. External fonts & OpenFreeMap vector tiles: Runtime cache-first (optional when online)
+  // 4. External fonts & OpenFreeMap vector tiles: Runtime cache-first (optional when online)
   if (
     url.hostname.includes("fonts.googleapis.com") ||
     url.hostname.includes("fonts.gstatic.com") ||
