@@ -1,0 +1,207 @@
+export type AccessMode = "walk" | "feeder_bus" | "trunk_bus" | "shuttle" | "grab_drt";
+export type MallCategory = "mall" | "hypermarket" | "attraction" | "hub";
+export type AccessBucket = "walk" | "bus" | "grab";
+
+/**
+ * Threshold (~500m, padded to 550m to include major covered skywalks like
+ * Mid Valley 509m, Sunway Pyramid 506m, Summit USJ 518m, Sunway Velocity 537m).
+ */
+export const WALK_THRESHOLD_M = 550;
+
+export interface TransitLine {
+  id: string;
+  code: string;
+  name_ms: string;
+  name_en: string;
+  operator: string;
+  color_hex: string;
+  status: "operational" | "upcoming";
+}
+
+export interface Station {
+  id: string;
+  name: string;
+  alias_2025: string | null;
+  line_codes: string[];
+  is_interchange: boolean;
+  has_park_and_ride: boolean;
+  is_airport: boolean;
+  hd_xy: [number, number];
+  plain_xy: [number, number];
+  plain_norm: [number, number];
+  lat: number;
+  lng: number;
+  geo_source?: string;
+}
+
+export interface Mall {
+  id: string;
+  name: string;
+  brand_chain: string | null;
+  category: MallCategory;
+  district: string;
+  hd_xy: [number, number];
+  plain_xy: [number, number];
+  plain_norm: [number, number];
+  lat: number;
+  lng: number;
+  address?: string;
+  geo_source?: string;
+  google_maps_url?: string;
+  google_maps_search: string;
+}
+
+export interface StationMallLink {
+  id: string;
+  station_id: string;
+  station_name: string;
+  mall_id: string;
+  mall_name: string;
+  access_mode: AccessMode;
+  route_codes: string[];
+  notes: string;
+  est_distance_m?: number;
+  est_walk_minutes?: number | null;
+}
+
+export interface TransitMallsDataset {
+  meta: {
+    title: string;
+    hd_size: [number, number];
+    plain_size: [number, number];
+    counts: Record<string, unknown>;
+    geocoding?: Record<string, number>;
+  };
+  lines: TransitLine[];
+  stations: Station[];
+  malls: Mall[];
+  station_mall_links: StationMallLink[];
+}
+
+export interface AppState {
+  viewMode: "rapidkl" | "geo";
+  theme: "light" | "dark";
+  walkOnly: boolean;
+  selectedStationId: string | null;
+  highlightMallId: string | null;
+  userLoc: { lat: number; lng: number } | null;
+}
+
+export interface AccessClassification {
+  bucket: AccessBucket;
+  color: string;
+  dash: string;
+  shortBadge: string;
+  subNote: string;
+  mapLabel: string;
+  travelMode: "walking" | "transit" | "driving";
+}
+
+export const BUCKET_COLOR: Record<AccessBucket, string> = {
+  walk: "#059669",
+  bus: "#2563eb",
+  grab: "#d97706",
+};
+
+export function fmtDist(m?: number): string {
+  if (m == null) return "";
+  return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
+}
+
+function formatBusCodes(codes: string[]): string {
+  if (!codes.length) return "Bas";
+  const shown = codes.slice(0, 2);
+  const first = shown[0];
+  const needsPrefix = !/^(GOKL|Free|Go |Shuttle|Bas )/i.test(first);
+  const joined = shown.join(" / ") + (codes.length > 2 ? ` +${codes.length - 2}` : "");
+  return needsPrefix ? `Bas ${joined}` : joined;
+}
+
+export function classifyLink(link: StationMallLink): AccessClassification {
+  const dist = link.est_distance_m ?? 9999;
+  const distStr = link.est_distance_m != null ? fmtDist(link.est_distance_m) : "";
+
+  if (link.access_mode === "grab_drt") {
+    const hasDrt = link.route_codes.some((c) => c.toUpperCase().includes("DRT"));
+    const badge = hasDrt ? "Grab / DRT" : "Grab";
+    return {
+      bucket: "grab",
+      color: BUCKET_COLOR.grab,
+      dash: "5,3",
+      shortBadge: badge,
+      subNote: "E-hailing / DRT",
+      mapLabel: distStr ? `${badge} · ${distStr}` : badge,
+      travelMode: "driving",
+    };
+  }
+
+  if (dist <= WALK_THRESHOLD_M) {
+    const walkMin = link.est_walk_minutes ?? Math.max(1, Math.round(dist / 78));
+    const busExtra = link.route_codes.length ? ` · atau ${formatBusCodes(link.route_codes)}` : "";
+    return {
+      bucket: "walk",
+      color: BUCKET_COLOR.walk,
+      dash: "",
+      shortBadge: `~${walkMin} min jalan`,
+      subNote: `Jalan kaki${busExtra}`,
+      mapLabel: distStr ? `Jalan ${distStr}` : "Jalan kaki",
+      travelMode: "walking",
+    };
+  }
+
+  if (
+    link.access_mode === "shuttle" ||
+    link.access_mode === "feeder_bus" ||
+    link.access_mode === "trunk_bus" ||
+    link.route_codes.length > 0
+  ) {
+    const isShuttle = link.access_mode === "shuttle";
+    const badge = isShuttle
+      ? link.route_codes.length
+        ? link.route_codes.join(" / ")
+        : "Shuttle"
+      : formatBusCodes(link.route_codes);
+    const sub = isShuttle
+      ? "Bas Shuttle"
+      : link.access_mode === "trunk_bus"
+      ? "Bas Utama"
+      : "Bas Pengantara";
+    return {
+      bucket: "bus",
+      color: BUCKET_COLOR.bus,
+      dash: "5,3",
+      shortBadge: badge,
+      subNote: sub,
+      mapLabel: distStr ? `${badge} · ${distStr}` : badge,
+      travelMode: "transit",
+    };
+  }
+
+  const walkMin = Math.max(7, Math.round(dist / 78));
+  return {
+    bucket: "grab",
+    color: BUCKET_COLOR.grab,
+    dash: "4,3",
+    shortBadge: "Grab",
+    subNote: dist <= 900 ? `atau ~${walkMin} min jalan` : "Bas / Grab disyorkan",
+    mapLabel: distStr ? `Grab · ${distStr}` : "Grab",
+    travelMode: "driving",
+  };
+}
+
+/** Ordered station names per transit line (shared by Schematic view & Prev/Next station hop). */
+export const LINE_SEQS: Record<string, string[]> = {
+  "1": ["Batu Caves","Taman Wahyu","Kampung Batu","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Mid Valley","Bandar Tasik Selatan","Serdang","Kajang","Bangi","Nilai","Seremban","Senawang","Pulau Sebang"],
+  "2": ["Rawang","Sungai Buloh","Segambut","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Abdullah Hukum","Pantai Dalam","Petaling","Setia Jaya","Subang Jaya","Batu Tiga","Shah Alam","Padang Jawa","Klang","Teluk Gadong"],
+  "3": ["Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Miharja","Maluri","Pandan Indah","Cempaka","Cahaya","Ampang"],
+  "4": ["Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Salak Selatan","Bandar Tasik Selatan","Sungai Besi","Bukit Jalil","Sri Petaling","Awan Besar","Muhibbah","Alam Sutera","Kinrara BK 5","IOI Puchong Jaya","Pusat Bandar Puchong","Bandar Puteri","Puchong Perdana","Putra Heights"],
+  "5": ["Gombak","Taman Melati","Wangsa Maju","Sri Rampai","Setiawangsa","Jelatek","Dato' Keramat","Damai","Ampang Park","KLCC","Dang Wangi","Masjid Jamek","Pasar Seni","KL Sentral","Bangsar","Abdullah Hukum","Kerinchi","Universiti","Taman Jaya","Asia Jaya","Taman Paramount","Taman Bahagia","Kelana Jaya","Lembah Subang","Ara Damansara","Glenmarie","Subang Jaya","SS 15","SS 18","USJ 7","Wawasan","USJ 21","Alam Megah","Putra Heights"],
+  "6": ["KL Sentral","KLIA T1","KLIA T2"],
+  "7": ["KL Sentral","Bandar Tasik Selatan","Putrajaya Sentral","Salak Tinggi","KLIA T1","KLIA T2"],
+  "8": ["Titiwangsa","Chow Kit","Medan Tuanku","Bukit Nanas","Raja Chulan","Bukit Bintang","Imbi","Hang Tuah","KL Sentral"],
+  "9": ["Kwasa Sentral","Kota Damansara","Surian","Mutiara Damansara","Bandar Utama","Taman Tun Dr Ismail","Phileo Damansara","Pusat Bandar Damansara","Semantan","Muzium Negara","Pasar Seni","Merdeka","Bukit Bintang","Tun Razak Exchange (TRX)","Cochrane","Maluri","Taman Midah","Taman Mutiara","Taman Connaught","Taman Suntex","Bandar Tun Hussein Onn","Batu 11 Cheras","Sungai Jernih","Stadium Kajang","Kajang"],
+  "10": ["KL Sentral","Subang Jaya","Skypark Terminal"],
+  "11": ["Bandar Utama","BU 11 (Bandar Utama 11)","Subang","Glenmarie 2","Stadium Shah Alam","Dato' Menteri","UiTM Shah Alam","Seksyen 7 Shah Alam","Bandar Baru Klang","Pasar Klang","Jalan Meru","Jambatan Kota","Klang Jaya","Bandar Bukit Tinggi","Johan Setia"],
+  "12": ["Sungai Buloh","Sri Damansara Sentral","Sri Damansara Timur","Metro Prima","Kepong Baru","Jinjang","Sri Delima","Kampung Batu","Kentonmen","Jalan Ipoh","Titiwangsa","Hospital Kuala Lumpur","Ampang Park","Persiaran KLCC","Conlay","Tun Razak Exchange (TRX)","Kuchai","Taman Naga Emas","Sungai Besi","Serdang Jaya","UPM","Taman Equine","Putra Permai","Cyberjaya Utara","Cyberjaya City Centre","Putrajaya Sentral"],
+  "B1": ["Setia Jaya","Sunway Lagoon","SunMed","South Quay - USJ 1","USJ 7"],
+};
