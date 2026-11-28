@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Peta Transit RapidKL — Mall Berhampiran Stesen</title>
-  <meta name="description" content="Peta interaktif berasaskan Peta Transit Berintegrasi Lembah Klang rasmi RapidKL: klik mana-mana stesen untuk melihat pusat beli-belah terdekat beserta ikon jalan kaki (≤500m) atau bas/Grab (>500m)." />
+  <meta name="description" content="Peta interaktif berasaskan Peta Transit Berintegrasi Lembah Klang rasmi RapidKL: klik mana-mana stesen untuk melihat pusat beli-belah terdekat beserta ikon jalan kaki (≤700m) atau bas/Grab (>700m)." />
   <meta name="theme-color" content="#0c2340" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -40,15 +40,15 @@
       <div class="search-card">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="search-input" type="search" autocomplete="off"
-          placeholder="Cari stesen atau mall (cth. KLCC, 1 Utama, Bukit Bintang)..." />
+          placeholder="Cari stesen atau mall (cth. AEON, Ombak KLCC, 1 Utama)..." />
         <button id="btn-clear-search" class="icon-clear hidden" aria-label="Padam carian">✕</button>
       </div>
       <div id="search-results" class="search-dropdown hidden" role="listbox"></div>
 
       <div class="quick-row">
-        <button id="btn-walk-only" class="pill-toggle" aria-pressed="false" title="Serlahkan stesen yang ada mall jarak jalan kaki sekitar 500m">
+        <button id="btn-walk-only" class="pill-toggle" aria-pressed="false" title="Serlahkan stesen yang ada mall jarak jalan kaki sekitar 700m">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m10 22 2-7 3 3v4"/><path d="m7 17 3-6 2-2 4 2 2-2"/></svg>
-          <span>Jalan Kaki (≤500m)</span>
+          <span>Jalan Kaki (≤700m)</span>
         </button>
         <button id="btn-near-me" class="pill-toggle" title="Cari stesen transit terdekat dari lokasi GPS anda">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>

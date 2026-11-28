@@ -82,7 +82,17 @@ export class GeoMapController {
       }
     });
 
+    let lastTouchTime = 0;
+    const markTouch = () => {
+      lastTouchTime = Date.now();
+      this.popup.remove();
+    };
+    this.map.getContainer().addEventListener("touchstart", markTouch, { passive: true });
+    this.map.on("dragstart", () => this.popup.remove());
+    this.map.on("zoomstart", () => this.popup.remove());
+
     this.map.on("click", (e) => {
+      this.popup.remove();
       const hits = this.map.queryRenderedFeatures(e.point, {
         layers: ["active-malls-layer", "stations-layer"],
       });
@@ -99,7 +109,10 @@ export class GeoMapController {
       }
     });
 
+    const isTouchHover = () => Date.now() - lastTouchTime < 800;
+
     this.map.on("mousemove", "stations-layer", (e) => {
+      if (isTouchHover()) return;
       this.map.getCanvas().style.cursor = "pointer";
       const feat = e.features?.[0];
       if (!feat || feat.geometry.type !== "Point") return;
@@ -120,6 +133,7 @@ export class GeoMapController {
     });
 
     this.map.on("mousemove", "active-malls-layer", (e) => {
+      if (isTouchHover()) return;
       this.map.getCanvas().style.cursor = "pointer";
       const feat = e.features?.[0];
       if (!feat || feat.geometry.type !== "Point") return;
@@ -139,6 +153,10 @@ export class GeoMapController {
     };
     this.map.on("mouseleave", "stations-layer", hideHover);
     this.map.on("mouseleave", "active-malls-layer", hideHover);
+  }
+
+  public hideTooltip() {
+    this.popup.remove();
   }
 
   private installLayers() {
@@ -403,6 +421,7 @@ export class GeoMapController {
     mallsMap: Map<string, Mall>,
     lineColorMap: Map<string, string>
   ) {
+    this.popup.remove();
     if (!this.ready) {
       this.pendingRender = () =>
         this.update(state, linksByStation, walkableStationIds, stationsMap, mallsMap, lineColorMap);

@@ -14,21 +14,8 @@
     "counts": {
       "lines": 13,
       "stations": 153,
-      "destinations_total": 219,
-      "by_category": {
-        "mall": 185,
-        "attraction": 7,
-        "hypermarket": 22,
-        "hub": 5
-      },
-      "station_mall_links": 317,
-      "links_by_mode": {
-        "grab_drt": 10,
-        "feeder_bus": 119,
-        "walk": 143,
-        "trunk_bus": 37,
-        "shuttle": 8
-      }
+      "malls": 230,
+      "station_mall_links": 340
     },
     "geocoding": {
       "stations_geocoded": 153,
@@ -36,6 +23,14 @@
       "malls_verified_gps": 30,
       "malls_fallback": 0,
       "malls_total": 219
+    },
+    "routing": {
+      "engine": "Valhalla OpenStreetMap footpath + road routing calibrated to Google Maps KL speeds",
+      "walk_threshold_m": 750,
+      "valhalla_foot_routed": 193,
+      "valhalla_auto_routed": 323,
+      "skywalk_verified": 53,
+      "foot_detour_sanitized": 11
     }
   },
   "lines": [
@@ -2686,9 +2681,9 @@
         0.18544,
         0.44976
       ],
-      "lat": 3.1355,
-      "lng": 101.6085,
-      "geo_source": "official_verified"
+      "lat": 3.133337,
+      "lng": 101.604748,
+      "geo_source": "osm_nominatim"
     },
     {
       "id": "stn-glenmarie-2",
@@ -9655,6 +9650,281 @@
       "address": "Mydin, Jalan Besar, Bandar Satelit Sebang, Pulau Sebang, Alor Gajah, Melaka, 73000, Malaysia",
       "geo_source": "osm_nominatim",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.46293,102.231393"
+    },
+    {
+      "id": "mall-ombak-klcc",
+      "name": "Ombak KLCC",
+      "brand_chain": "KLCC",
+      "category": "mall",
+      "district": "KLCC",
+      "hd_xy": [
+        2450,
+        1565
+      ],
+      "plain_xy": [
+        2882.1,
+        1680.6
+      ],
+      "plain_norm": [
+        0.80686,
+        0.32934
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Ombak+KLCC+Malaysia",
+      "lat": 3.156354,
+      "lng": 101.717792,
+      "address": "Plaza Ombak KLCC, 20 Persiaran KLCC, Kuala Lumpur City Centre, 50088 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.156354,101.717792"
+    },
+    {
+      "id": "mall-aeon-mall-kl-midtown",
+      "name": "AEON Mall KL Midtown",
+      "brand_chain": "AEON",
+      "category": "mall",
+      "district": "Dutamas / KL Metropolis",
+      "hd_xy": [
+        1246,
+        1295
+      ],
+      "plain_xy": [
+        1363.3,
+        1427.0
+      ],
+      "plain_norm": [
+        0.38166,
+        0.27964
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=AEON+Mall+KL+Midtown+Malaysia",
+      "lat": 3.181562,
+      "lng": 101.66788,
+      "address": "KL Metropolis, 7 Jalan Dutamas 2, Dutamas, 50480 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.181562,101.66788"
+    },
+    {
+      "id": "mall-destina-putrajaya",
+      "name": "Destina Putrajaya",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Putrajaya",
+      "hd_xy": [
+        2320,
+        3445
+      ],
+      "plain_xy": [
+        2758.0,
+        3859.0
+      ],
+      "plain_norm": [
+        0.77212,
+        0.75622
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Destina+Putrajaya+Malaysia",
+      "lat": 2.930372,
+      "lng": 101.67193,
+      "address": "No. 1, Jalan P7, Presint 7, 62250 Putrajaya",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.930372,101.67193"
+    },
+    {
+      "id": "mall-the-capitol-bandar-utama",
+      "name": "The Capitol (Bandar Utama)",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Bandar Utama",
+      "hd_xy": [
+        710,
+        2060
+      ],
+      "plain_xy": [
+        662.4,
+        2295.1
+      ],
+      "plain_norm": [
+        0.18544,
+        0.44976
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=The+Capitol+(Bandar+Utama)+Malaysia",
+      "lat": 3.132621,
+      "lng": 101.606048,
+      "address": "18, Lebuh Bandar Utama, Bandar Utama, 47800 Petaling Jaya, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.132621,101.606048"
+    },
+    {
+      "id": "mall-sunway-square-mall",
+      "name": "Sunway Square Mall",
+      "brand_chain": "Sunway",
+      "category": "mall",
+      "district": "Bandar Sunway",
+      "hd_xy": [
+        1280,
+        3095
+      ],
+      "plain_xy": [
+        1409.1,
+        3514.3
+      ],
+      "plain_norm": [
+        0.39448,
+        0.68867
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Sunway+Square+Mall+Malaysia",
+      "lat": 3.064595,
+      "lng": 101.605791,
+      "address": "L1-40, Jalan Lagoon Selatan, Bandar Sunway, 46150 Petaling Jaya, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.064595,101.605791"
+    },
+    {
+      "id": "mall-klgcc-mall",
+      "name": "KLGCC Mall",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Bukit Kiara",
+      "hd_xy": [
+        1275,
+        2155
+      ],
+      "plain_xy": [
+        1401.5,
+        2418.3
+      ],
+      "plain_norm": [
+        0.39236,
+        0.4739
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=KLGCC+Mall+Malaysia",
+      "lat": 3.138129,
+      "lng": 101.649085,
+      "address": "2A, Jalan Bukit Kiara 1, Bukit Kiara, 60000 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.138129,101.649085"
+    },
+    {
+      "id": "mall-hextar-world-empire-city",
+      "name": "Hextar World at Empire City",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Damansara Perdana",
+      "hd_xy": [
+        916,
+        1795
+      ],
+      "plain_xy": [
+        929.5,
+        1995.9
+      ],
+      "plain_norm": [
+        0.26022,
+        0.39112
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Hextar+World+at+Empire+City+Malaysia",
+      "lat": 3.167995,
+      "lng": 101.61553,
+      "address": "8, Jalan Damansara, Empire City, Damansara Perdana PJU 8, 47820 Petaling Jaya, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.167995,101.61553"
+    },
+    {
+      "id": "mall-coalfields-retail-park",
+      "name": "Coalfields Retail Park",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Sungai Buloh",
+      "hd_xy": [
+        916,
+        1298
+      ],
+      "plain_xy": [
+        930.1,
+        1423.6
+      ],
+      "plain_norm": [
+        0.26039,
+        0.27897
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Coalfields+Retail+Park+Malaysia",
+      "lat": 3.244783,
+      "lng": 101.475412,
+      "address": "No. 1, Lengkok BSC 2/3, Presint 2, Bandar Seri Coalfields, 47000 Sungai Buloh, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.244783,101.475412"
+    },
+    {
+      "id": "mall-steppes-mont-kiara",
+      "name": "Steppes @ Mont Kiara",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Mont Kiara",
+      "hd_xy": [
+        1275,
+        2155
+      ],
+      "plain_xy": [
+        1401.5,
+        2418.3
+      ],
+      "plain_norm": [
+        0.39236,
+        0.4739
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Steppes+@+Mont+Kiara+Malaysia",
+      "lat": 3.172542,
+      "lng": 101.648612,
+      "address": "32, Jalan Kiara 3, Mont Kiara, 51200 Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.172542,101.648612"
+    },
+    {
+      "id": "mall-the-campus-ampang",
+      "name": "The Campus Ampang",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Ampang",
+      "hd_xy": [
+        2639,
+        825
+      ],
+      "plain_xy": [
+        3124.1,
+        865.8
+      ],
+      "plain_norm": [
+        0.87461,
+        0.16966
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=The+Campus+Ampang+Malaysia",
+      "lat": 3.162185,
+      "lng": 101.755678,
+      "address": "Lot 7706, Jalan Kolam Air Lama, Hulu Kelang, 68000 Ampang, Selangor",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.162185,101.755678"
+    },
+    {
+      "id": "mall-the-beat-kiara-bay",
+      "name": "The Beat at Kiara Bay",
+      "brand_chain": null,
+      "category": "mall",
+      "district": "Kepong",
+      "hd_xy": [
+        1296,
+        922
+      ],
+      "plain_xy": [
+        1413.7,
+        993.5
+      ],
+      "plain_norm": [
+        0.39577,
+        0.19469
+      ],
+      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=The+Beat+at+Kiara+Bay+Malaysia",
+      "lat": 3.225575,
+      "lng": 101.650583,
+      "address": "51, Persiaran Putra Bayu, Kiara Bay, 52100 Kepong, Kuala Lumpur",
+      "geo_source": "osm_nominatim",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.225575,101.650583"
     }
   ],
   "station_mall_links": [
@@ -9669,8 +9939,12 @@
         "GRAB"
       ],
       "notes": "E-hailing dari KTM Rawang",
-      "est_distance_m": 4259,
-      "est_walk_minutes": null
+      "est_distance_m": 7927,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7927,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-002",
@@ -9683,8 +9957,12 @@
         "T155"
       ],
       "notes": "Bas pengantara MRT T155",
-      "est_distance_m": 10646,
-      "est_walk_minutes": null
+      "est_distance_m": 14062,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 14062,
+      "est_grab_minutes": 19,
+      "est_bus_minutes": 28
     },
     {
       "id": "lnk-003",
@@ -9698,8 +9976,12 @@
         "T155"
       ],
       "notes": "Bas pengantara MRT T102/T155",
-      "est_distance_m": 1935,
-      "est_walk_minutes": null
+      "est_distance_m": 3124,
+      "est_walk_minutes": 31,
+      "walk_distance_m": 2473,
+      "drive_distance_m": 3124,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-004",
@@ -9712,8 +9994,12 @@
         "T154"
       ],
       "notes": "Bas pengantara MRT T154",
-      "est_distance_m": 8269,
-      "est_walk_minutes": null
+      "est_distance_m": 13336,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 13336,
+      "est_grab_minutes": 20,
+      "est_bus_minutes": 31
     },
     {
       "id": "lnk-005",
@@ -9726,8 +10012,12 @@
         "T108"
       ],
       "notes": "Bas pengantara MRT T108",
-      "est_distance_m": 1450,
-      "est_walk_minutes": null
+      "est_distance_m": 3794,
+      "est_walk_minutes": 32,
+      "walk_distance_m": 2501,
+      "drive_distance_m": 3794,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-006",
@@ -9740,8 +10030,12 @@
         "T109"
       ],
       "notes": "Bas pengantara MRT T109",
-      "est_distance_m": 1475,
-      "est_walk_minutes": null
+      "est_distance_m": 3347,
+      "est_walk_minutes": 48,
+      "walk_distance_m": 3610,
+      "drive_distance_m": 3347,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-007",
@@ -9754,8 +10048,12 @@
         "T109"
       ],
       "notes": "Bas pengantara MRT T109",
-      "est_distance_m": 2026,
-      "est_walk_minutes": null
+      "est_distance_m": 4574,
+      "est_walk_minutes": 49,
+      "walk_distance_m": 3794,
+      "drive_distance_m": 4574,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-008",
@@ -9768,8 +10066,12 @@
         "T114"
       ],
       "notes": "Bas pengantara MRT T114",
-      "est_distance_m": 2507,
-      "est_walk_minutes": null
+      "est_distance_m": 3613,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 3613,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-009",
@@ -9782,8 +10084,12 @@
         "MPS1"
       ],
       "notes": "Smart Selangor MPS1",
-      "est_distance_m": 8876,
-      "est_walk_minutes": null
+      "est_distance_m": 13424,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 13424,
+      "est_grab_minutes": 22,
+      "est_bus_minutes": 32
     },
     {
       "id": "lnk-010",
@@ -9796,8 +10102,12 @@
         "T115"
       ],
       "notes": "Bas pengantara MRT T115",
-      "est_distance_m": 2402,
-      "est_walk_minutes": null
+      "est_distance_m": 6754,
+      "est_walk_minutes": 60,
+      "walk_distance_m": 4790,
+      "drive_distance_m": 6754,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 22
     },
     {
       "id": "lnk-011",
@@ -9808,8 +10118,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Akses jalan kaki terus",
-      "est_distance_m": 15,
-      "est_walk_minutes": 1
+      "est_distance_m": 120,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 120,
+      "drive_distance_m": 1137,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-012",
@@ -9820,8 +10134,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Sri Delima",
-      "est_distance_m": 345,
-      "est_walk_minutes": 6
+      "est_distance_m": 521,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 521,
+      "drive_distance_m": 1477,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-013",
@@ -9834,8 +10152,12 @@
         "GOKL-MAGENTA"
       ],
       "notes": "Laluan GoKL Magenta",
-      "est_distance_m": 1406,
-      "est_walk_minutes": null
+      "est_distance_m": 2859,
+      "est_walk_minutes": 20,
+      "walk_distance_m": 1606,
+      "drive_distance_m": 2859,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-014",
@@ -9846,8 +10168,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Kentonmen",
-      "est_distance_m": 1145,
-      "est_walk_minutes": 20
+      "est_distance_m": 1900,
+      "est_walk_minutes": 19,
+      "walk_distance_m": 1480,
+      "drive_distance_m": 1900,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-015",
@@ -9858,8 +10184,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran Kampung Batu",
-      "est_distance_m": 516,
-      "est_walk_minutes": 9
+      "est_distance_m": 3851,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 1007,
+      "drive_distance_m": 3851,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-016",
@@ -9870,8 +10200,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Jalan Ipoh",
-      "est_distance_m": 31,
-      "est_walk_minutes": 1
+      "est_distance_m": 120,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 120,
+      "drive_distance_m": 1961,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-017",
@@ -9882,8 +10216,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Akses pejalan kaki MRT Kentonmen",
-      "est_distance_m": 144,
-      "est_walk_minutes": 2
+      "est_distance_m": 250,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 250,
+      "drive_distance_m": 870,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-018",
@@ -9897,8 +10235,12 @@
         "151"
       ],
       "notes": "Bas RapidKL 150 / 151",
-      "est_distance_m": 1353,
-      "est_walk_minutes": null
+      "est_distance_m": 4323,
+      "est_walk_minutes": 19,
+      "walk_distance_m": 1516,
+      "drive_distance_m": 4323,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-019",
@@ -9912,8 +10254,12 @@
         "151"
       ],
       "notes": "Bas RapidKL 150 / 151",
-      "est_distance_m": 4567,
-      "est_walk_minutes": null
+      "est_distance_m": 8353,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8353,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 21
     },
     {
       "id": "lnk-020",
@@ -9926,8 +10272,12 @@
         "Go Genting"
       ],
       "notes": "Bas ekspres Go Genting",
-      "est_distance_m": 20136,
-      "est_walk_minutes": null
+      "est_distance_m": 31839,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 31839,
+      "est_grab_minutes": 36,
+      "est_bus_minutes": 50
     },
     {
       "id": "lnk-021",
@@ -9940,8 +10290,12 @@
         "Go Genting"
       ],
       "notes": "Bas ekspres Go Genting",
-      "est_distance_m": 31825,
-      "est_walk_minutes": null
+      "est_distance_m": 46792,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 46792,
+      "est_grab_minutes": 57,
+      "est_bus_minutes": 77
     },
     {
       "id": "lnk-022",
@@ -9954,8 +10308,12 @@
         "Go Genting"
       ],
       "notes": "Bas ekspres Go Genting + Awana SkyWay",
-      "est_distance_m": 22847,
-      "est_walk_minutes": null
+      "est_distance_m": 39561,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 39561,
+      "est_grab_minutes": 49,
+      "est_bus_minutes": 67
     },
     {
       "id": "lnk-023",
@@ -9968,8 +10326,12 @@
         "Go Genting"
       ],
       "notes": "Bas ekspres Go Genting",
-      "est_distance_m": 34540,
-      "est_walk_minutes": null
+      "est_distance_m": 54514,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 54514,
+      "est_grab_minutes": 70,
+      "est_bus_minutes": 93
     },
     {
       "id": "lnk-024",
@@ -9980,8 +10342,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Integrasi terus LRT Gombak",
-      "est_distance_m": 212,
-      "est_walk_minutes": 4
+      "est_distance_m": 220,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 220,
+      "drive_distance_m": 318,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-025",
@@ -9994,8 +10360,12 @@
         "Free Shuttle"
       ],
       "notes": "Shuttle/jalan kaki dari LRT Gombak",
-      "est_distance_m": 1011,
-      "est_walk_minutes": 17
+      "est_distance_m": 1312,
+      "est_walk_minutes": 19,
+      "walk_distance_m": 1435,
+      "drive_distance_m": 1312,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": 8
     },
     {
       "id": "lnk-026",
@@ -10006,8 +10376,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Taman Melati",
-      "est_distance_m": 573,
-      "est_walk_minutes": 10
+      "est_distance_m": 1620,
+      "est_walk_minutes": 10,
+      "walk_distance_m": 766,
+      "drive_distance_m": 1620,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-027",
@@ -10020,8 +10394,12 @@
         "T203"
       ],
       "notes": "Bas RapidKL T203",
-      "est_distance_m": 1643,
-      "est_walk_minutes": null
+      "est_distance_m": 3469,
+      "est_walk_minutes": 25,
+      "walk_distance_m": 1997,
+      "drive_distance_m": 3469,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-028",
@@ -10035,8 +10413,12 @@
         "250"
       ],
       "notes": "Bas T250 / 250",
-      "est_distance_m": 1280,
-      "est_walk_minutes": null
+      "est_distance_m": 2817,
+      "est_walk_minutes": 22,
+      "walk_distance_m": 1724,
+      "drive_distance_m": 2817,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-029",
@@ -10049,8 +10431,12 @@
         "250"
       ],
       "notes": "Bas RapidKL 250",
-      "est_distance_m": 4429,
-      "est_walk_minutes": null
+      "est_distance_m": 4938,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4938,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-030",
@@ -10061,8 +10447,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Wangsa Maju",
-      "est_distance_m": 474,
-      "est_walk_minutes": 8
+      "est_distance_m": 627,
+      "est_walk_minutes": 9,
+      "walk_distance_m": 627,
+      "drive_distance_m": 1710,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-031",
@@ -10075,8 +10465,12 @@
         "253"
       ],
       "notes": "Bas RapidKL 253",
-      "est_distance_m": 1918,
-      "est_walk_minutes": null
+      "est_distance_m": 3041,
+      "est_walk_minutes": 33,
+      "walk_distance_m": 2539,
+      "drive_distance_m": 3041,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-032",
@@ -10090,8 +10484,12 @@
         "T222"
       ],
       "notes": "Bas RapidKL T221 / T222",
-      "est_distance_m": 1660,
-      "est_walk_minutes": null
+      "est_distance_m": 3388,
+      "est_walk_minutes": 35,
+      "walk_distance_m": 2850,
+      "drive_distance_m": 3388,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-033",
@@ -10102,8 +10500,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Sri Rampai",
-      "est_distance_m": 444,
-      "est_walk_minutes": 8
+      "est_distance_m": 562,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 562,
+      "drive_distance_m": 702,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-034",
@@ -10114,8 +10516,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Sri Rampai",
-      "est_distance_m": 684,
-      "est_walk_minutes": 12
+      "est_distance_m": 973,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 895,
+      "drive_distance_m": 973,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-035",
@@ -10128,8 +10534,12 @@
         "253"
       ],
       "notes": "Bas RapidKL 253",
-      "est_distance_m": 4527,
-      "est_walk_minutes": null
+      "est_distance_m": 10878,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 10878,
+      "est_grab_minutes": 24,
+      "est_bus_minutes": 36
     },
     {
       "id": "lnk-036",
@@ -10142,8 +10552,12 @@
         "220"
       ],
       "notes": "Bas RapidKL 220",
-      "est_distance_m": 5373,
-      "est_walk_minutes": null
+      "est_distance_m": 11436,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 11436,
+      "est_grab_minutes": 26,
+      "est_bus_minutes": 38
     },
     {
       "id": "lnk-037",
@@ -10156,8 +10570,12 @@
         "T223"
       ],
       "notes": "Bas RapidKL T223",
-      "est_distance_m": 1641,
-      "est_walk_minutes": null
+      "est_distance_m": 4545,
+      "est_walk_minutes": 23,
+      "walk_distance_m": 1806,
+      "drive_distance_m": 4545,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
     },
     {
       "id": "lnk-038",
@@ -10171,8 +10589,12 @@
         "250"
       ],
       "notes": "Bas RapidKL 200 / 250",
-      "est_distance_m": 4855,
-      "est_walk_minutes": null
+      "est_distance_m": 5922,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5922,
+      "est_grab_minutes": 13,
+      "est_bus_minutes": 21
     },
     {
       "id": "lnk-039",
@@ -10183,8 +10605,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus LRT Jelatek",
-      "est_distance_m": 94,
-      "est_walk_minutes": 2
+      "est_distance_m": 130,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 130,
+      "drive_distance_m": 468,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-040",
@@ -10195,8 +10621,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT Damai",
-      "est_distance_m": 124,
-      "est_walk_minutes": 2
+      "est_distance_m": 249,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 249,
+      "drive_distance_m": 430,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-041",
@@ -10207,8 +10637,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan pejalan kaki berbumbung",
-      "est_distance_m": 154,
-      "est_walk_minutes": 3
+      "est_distance_m": 200,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 200,
+      "drive_distance_m": 947,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-042",
@@ -10219,8 +10653,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Ampang Park",
-      "est_distance_m": 347,
-      "est_walk_minutes": 6
+      "est_distance_m": 390,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 390,
+      "drive_distance_m": 1514,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-043",
@@ -10234,8 +10672,12 @@
         "303"
       ],
       "notes": "Bas RapidKL 300 / 303",
-      "est_distance_m": 1229,
-      "est_walk_minutes": null
+      "est_distance_m": 2271,
+      "est_walk_minutes": 19,
+      "walk_distance_m": 1481,
+      "drive_distance_m": 2271,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-044",
@@ -10249,8 +10691,12 @@
         "303"
       ],
       "notes": "Bas RapidKL 300 / 303",
-      "est_distance_m": 2055,
-      "est_walk_minutes": null
+      "est_distance_m": 3704,
+      "est_walk_minutes": 29,
+      "walk_distance_m": 2259,
+      "drive_distance_m": 3704,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-045",
@@ -10264,8 +10710,12 @@
         "300"
       ],
       "notes": "Bas T301 / 300",
-      "est_distance_m": 1246,
-      "est_walk_minutes": null
+      "est_distance_m": 1477,
+      "est_walk_minutes": 18,
+      "walk_distance_m": 1444,
+      "drive_distance_m": 1477,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": 8
     },
     {
       "id": "lnk-046",
@@ -10278,8 +10728,12 @@
         "253"
       ],
       "notes": "Bas RapidKL 253",
-      "est_distance_m": 2662,
-      "est_walk_minutes": null
+      "est_distance_m": 3892,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 3892,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-047",
@@ -10293,8 +10747,12 @@
         "303"
       ],
       "notes": "Bas RapidKL 300 / 303",
-      "est_distance_m": 3714,
-      "est_walk_minutes": null
+      "est_distance_m": 4925,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4925,
+      "est_grab_minutes": 13,
+      "est_bus_minutes": 20
     },
     {
       "id": "lnk-048",
@@ -10307,8 +10765,12 @@
         "T301"
       ],
       "notes": "Bas RapidKL T301",
-      "est_distance_m": 270,
-      "est_walk_minutes": 5
+      "est_distance_m": 346,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 346,
+      "drive_distance_m": 405,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 6
     },
     {
       "id": "lnk-049",
@@ -10321,8 +10783,12 @@
         "AJ2A"
       ],
       "notes": "Bas Smart Selangor AJ2A",
-      "est_distance_m": 708,
-      "est_walk_minutes": 12
+      "est_distance_m": 1857,
+      "est_walk_minutes": 14,
+      "walk_distance_m": 1046,
+      "drive_distance_m": 1857,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 10
     },
     {
       "id": "lnk-050",
@@ -10335,8 +10801,12 @@
         "AJ03"
       ],
       "notes": "Bas Smart Selangor AJ03",
-      "est_distance_m": 570,
-      "est_walk_minutes": 10
+      "est_distance_m": 2382,
+      "est_walk_minutes": 15,
+      "walk_distance_m": 1150,
+      "drive_distance_m": 2382,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 10
     },
     {
       "id": "lnk-051",
@@ -10349,8 +10819,12 @@
         "T351"
       ],
       "notes": "Bas RapidKL T351",
-      "est_distance_m": 741,
-      "est_walk_minutes": 13
+      "est_distance_m": 2531,
+      "est_walk_minutes": 18,
+      "walk_distance_m": 1397,
+      "drive_distance_m": 2531,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-052",
@@ -10363,8 +10837,12 @@
         "T350"
       ],
       "notes": "Bas RapidKL T350",
-      "est_distance_m": 1886,
-      "est_walk_minutes": null
+      "est_distance_m": 2731,
+      "est_walk_minutes": 39,
+      "walk_distance_m": 3057,
+      "drive_distance_m": 2731,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-053",
@@ -10377,8 +10855,12 @@
         "T305"
       ],
       "notes": "Bas RapidKL T305",
-      "est_distance_m": 4694,
-      "est_walk_minutes": null
+      "est_distance_m": 8032,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8032,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-054",
@@ -10389,8 +10871,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Pandan Indah",
-      "est_distance_m": 206,
-      "est_walk_minutes": 4
+      "est_distance_m": 255,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 255,
+      "drive_distance_m": 310,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-055",
@@ -10401,8 +10887,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terus sebelah LRT PWTC",
-      "est_distance_m": 133,
-      "est_walk_minutes": 2
+      "est_distance_m": 160,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 160,
+      "drive_distance_m": 182,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-056",
@@ -10413,8 +10903,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari KTM Putra",
-      "est_distance_m": 181,
-      "est_walk_minutes": 3
+      "est_distance_m": 231,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 231,
+      "drive_distance_m": 271,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-057",
@@ -10425,8 +10919,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Sultan Ismail",
-      "est_distance_m": 320,
-      "est_walk_minutes": 5
+      "est_distance_m": 508,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 508,
+      "drive_distance_m": 729,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-058",
@@ -10437,8 +10935,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Monorel Medan Tuanku",
-      "est_distance_m": 310,
-      "est_walk_minutes": 5
+      "est_distance_m": 369,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 369,
+      "drive_distance_m": 1714,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-059",
@@ -10449,8 +10951,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Bandaraya",
-      "est_distance_m": 216,
-      "est_walk_minutes": 4
+      "est_distance_m": 333,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 333,
+      "drive_distance_m": 306,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-060",
@@ -10461,8 +10967,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Sultan Ismail",
-      "est_distance_m": 448,
-      "est_walk_minutes": 8
+      "est_distance_m": 550,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 550,
+      "drive_distance_m": 3118,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-061",
@@ -10473,8 +10983,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari KTM Bank Negara",
-      "est_distance_m": 343,
-      "est_walk_minutes": 6
+      "est_distance_m": 618,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 618,
+      "drive_distance_m": 1502,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-062",
@@ -10485,8 +10999,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus LRT Bandaraya",
-      "est_distance_m": 120,
-      "est_walk_minutes": 2
+      "est_distance_m": 190,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 190,
+      "drive_distance_m": 633,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-063",
@@ -10497,8 +11015,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan pejalan kaki KTM Bank Negara",
-      "est_distance_m": 279,
-      "est_walk_minutes": 5
+      "est_distance_m": 396,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 396,
+      "drive_distance_m": 1387,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-064",
@@ -10509,8 +11031,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Bandaraya",
-      "est_distance_m": 540,
-      "est_walk_minutes": 9
+      "est_distance_m": 2023,
+      "est_walk_minutes": 11,
+      "walk_distance_m": 807,
+      "drive_distance_m": 2023,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-065",
@@ -10521,8 +11047,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Masjid Jamek",
-      "est_distance_m": 556,
-      "est_walk_minutes": 9
+      "est_distance_m": 614,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 614,
+      "drive_distance_m": 767,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-066",
@@ -10533,8 +11063,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Masjid Jamek",
-      "est_distance_m": 643,
-      "est_walk_minutes": 11
+      "est_distance_m": 1582,
+      "est_walk_minutes": 10,
+      "walk_distance_m": 780,
+      "drive_distance_m": 1582,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-067",
@@ -10545,8 +11079,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Monorel Chow Kit",
-      "est_distance_m": 218,
-      "est_walk_minutes": 4
+      "est_distance_m": 279,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 279,
+      "drive_distance_m": 1499,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-068",
@@ -10557,8 +11095,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus Monorel Medan Tuanku",
-      "est_distance_m": 201,
-      "est_walk_minutes": 3
+      "est_distance_m": 210,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 210,
+      "drive_distance_m": 603,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-069",
@@ -10569,8 +11111,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Sambungan bawah tanah terus LRT KLCC",
-      "est_distance_m": 67,
-      "est_walk_minutes": 1
+      "est_distance_m": 130,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 130,
+      "drive_distance_m": 314,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-070",
@@ -10581,8 +11127,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT KLCC",
-      "est_distance_m": 115,
-      "est_walk_minutes": 2
+      "est_distance_m": 200,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 200,
+      "drive_distance_m": 1766,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-071",
@@ -10593,8 +11143,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Sambungan bawah tanah terus LRT KLCC",
-      "est_distance_m": 201,
-      "est_walk_minutes": 3
+      "est_distance_m": 260,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 260,
+      "drive_distance_m": 301,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-072",
@@ -10605,8 +11159,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Persiaran KLCC",
-      "est_distance_m": 662,
-      "est_walk_minutes": 11
+      "est_distance_m": 1209,
+      "est_walk_minutes": 14,
+      "walk_distance_m": 1107,
+      "drive_distance_m": 1209,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-073",
@@ -10617,8 +11175,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Persiaran KLCC",
-      "est_distance_m": 436,
-      "est_walk_minutes": 7
+      "est_distance_m": 682,
+      "est_walk_minutes": 9,
+      "walk_distance_m": 682,
+      "drive_distance_m": 1605,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-074",
@@ -10629,8 +11191,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Ampang Park",
-      "est_distance_m": 505,
-      "est_walk_minutes": 9
+      "est_distance_m": 1867,
+      "est_walk_minutes": 14,
+      "walk_distance_m": 986,
+      "drive_distance_m": 1867,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-075",
@@ -10641,8 +11207,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki / shuttle dari Monorel Bukit Nanas",
-      "est_distance_m": 391,
-      "est_walk_minutes": 7
+      "est_distance_m": 500,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 500,
+      "drive_distance_m": 3343,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-076",
@@ -10653,8 +11223,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Conlay",
-      "est_distance_m": 268,
-      "est_walk_minutes": 5
+      "est_distance_m": 559,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 559,
+      "drive_distance_m": 583,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-077",
@@ -10665,8 +11239,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Monorel Raja Chulan",
-      "est_distance_m": 140,
-      "est_walk_minutes": 2
+      "est_distance_m": 171,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 171,
+      "drive_distance_m": 168,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-078",
@@ -10677,8 +11255,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT/Monorel Bukit Bintang",
-      "est_distance_m": 375,
-      "est_walk_minutes": 6
+      "est_distance_m": 430,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 430,
+      "drive_distance_m": 1030,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-079",
@@ -10689,8 +11271,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung KLCC-Bukit Bintang",
-      "est_distance_m": 339,
-      "est_walk_minutes": 6
+      "est_distance_m": 468,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 468,
+      "drive_distance_m": 702,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-080",
@@ -10701,8 +11287,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT/Monorel Bukit Bintang",
-      "est_distance_m": 198,
-      "est_walk_minutes": 3
+      "est_distance_m": 240,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 240,
+      "drive_distance_m": 1379,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-081",
@@ -10713,8 +11303,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT/Monorel Bukit Bintang",
-      "est_distance_m": 316,
-      "est_walk_minutes": 5
+      "est_distance_m": 443,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 443,
+      "drive_distance_m": 1758,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-082",
@@ -10725,8 +11319,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terus di pintu keluar MRT/Monorel Bukit Bintang",
-      "est_distance_m": 74,
-      "est_walk_minutes": 1
+      "est_distance_m": 120,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 120,
+      "drive_distance_m": 1503,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-083",
@@ -10737,8 +11335,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus Monorel Bukit Bintang",
-      "est_distance_m": 182,
-      "est_walk_minutes": 3
+      "est_distance_m": 270,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 270,
+      "drive_distance_m": 541,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-084",
@@ -10749,8 +11351,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Bukit Bintang",
-      "est_distance_m": 293,
-      "est_walk_minutes": 5
+      "est_distance_m": 492,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 492,
+      "drive_distance_m": 489,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-085",
@@ -10761,8 +11367,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Monorel Imbi",
-      "est_distance_m": 139,
-      "est_walk_minutes": 2
+      "est_distance_m": 159,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 159,
+      "drive_distance_m": 526,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-086",
@@ -10773,8 +11383,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Plaza Rakyat",
-      "est_distance_m": 280,
-      "est_walk_minutes": 5
+      "est_distance_m": 358,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 358,
+      "drive_distance_m": 1398,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-087",
@@ -10785,8 +11399,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Bukit Bintang",
-      "est_distance_m": 762,
-      "est_walk_minutes": 13
+      "est_distance_m": 1208,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 994,
+      "drive_distance_m": 1208,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-088",
@@ -10797,8 +11415,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terus bersebelahan LRT Plaza Rakyat",
-      "est_distance_m": 209,
-      "est_walk_minutes": 4
+      "est_distance_m": 252,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 252,
+      "drive_distance_m": 2067,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-089",
@@ -10809,8 +11431,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus Monorel Imbi",
-      "est_distance_m": 107,
-      "est_walk_minutes": 2
+      "est_distance_m": 130,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 130,
+      "drive_distance_m": 533,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-090",
@@ -10821,8 +11447,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Monorel Imbi",
-      "est_distance_m": 443,
-      "est_walk_minutes": 8
+      "est_distance_m": 564,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 564,
+      "drive_distance_m": 748,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-091",
@@ -10833,8 +11463,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus LRT/Monorel Hang Tuah",
-      "est_distance_m": 247,
-      "est_walk_minutes": 4
+      "est_distance_m": 250,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 250,
+      "drive_distance_m": 693,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-092",
@@ -10845,8 +11479,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Monorel Imbi",
-      "est_distance_m": 283,
-      "est_walk_minutes": 5
+      "est_distance_m": 508,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 508,
+      "drive_distance_m": 2035,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-093",
@@ -10857,8 +11495,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT/Monorel Hang Tuah",
-      "est_distance_m": 492,
-      "est_walk_minutes": 8
+      "est_distance_m": 665,
+      "est_walk_minutes": 9,
+      "walk_distance_m": 665,
+      "drive_distance_m": 2504,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-094",
@@ -10869,8 +11511,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Pudu",
-      "est_distance_m": 342,
-      "est_walk_minutes": 6
+      "est_distance_m": 438,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 438,
+      "drive_distance_m": 1483,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-095",
@@ -10881,8 +11527,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Integrasi terus stesen MRT TRX",
-      "est_distance_m": 241,
-      "est_walk_minutes": 4
+      "est_distance_m": 160,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 160,
+      "drive_distance_m": 362,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-096",
@@ -10893,8 +11543,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terowong pejalan kaki terus MRT Cochrane",
-      "est_distance_m": 158,
-      "est_walk_minutes": 3
+      "est_distance_m": 190,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 190,
+      "drive_distance_m": 1853,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-097",
@@ -10905,8 +11559,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Bersambung melalui MyTOWN & MRT Cochrane",
-      "est_distance_m": 334,
-      "est_walk_minutes": 6
+      "est_distance_m": 380,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 380,
+      "drive_distance_m": 502,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-098",
@@ -10917,8 +11575,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Masjid Jamek",
-      "est_distance_m": 471,
-      "est_walk_minutes": 8
+      "est_distance_m": 595,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 595,
+      "drive_distance_m": 799,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-099",
@@ -10929,8 +11591,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Pasar Seni",
-      "est_distance_m": 399,
-      "est_walk_minutes": 7
+      "est_distance_m": 500,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 500,
+      "drive_distance_m": 2004,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-100",
@@ -10943,8 +11609,12 @@
         "851"
       ],
       "notes": "Bas RapidKL 851",
-      "est_distance_m": 1194,
-      "est_walk_minutes": 20
+      "est_distance_m": 1832,
+      "est_walk_minutes": 19,
+      "walk_distance_m": 1522,
+      "drive_distance_m": 1832,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": 9
     },
     {
       "id": "lnk-101",
@@ -10955,8 +11625,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Pasar Seni",
-      "est_distance_m": 417,
-      "est_walk_minutes": 7
+      "est_distance_m": 698,
+      "est_walk_minutes": 9,
+      "walk_distance_m": 698,
+      "drive_distance_m": 1996,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-102",
@@ -10967,8 +11641,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terus bersebelahan LRT/MRT Pasar Seni",
-      "est_distance_m": 191,
-      "est_walk_minutes": 3
+      "est_distance_m": 230,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 230,
+      "drive_distance_m": 847,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-103",
@@ -10979,8 +11657,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari Masjid Jamek",
-      "est_distance_m": 679,
-      "est_walk_minutes": 12
+      "est_distance_m": 976,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 973,
+      "drive_distance_m": 976,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-104",
@@ -10991,8 +11673,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Merdeka",
-      "est_distance_m": 1555,
-      "est_walk_minutes": 27
+      "est_distance_m": 4834,
+      "est_walk_minutes": 31,
+      "walk_distance_m": 2397,
+      "drive_distance_m": 4834,
+      "est_grab_minutes": 13,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-105",
@@ -11003,8 +11689,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Integrasi terus MRT Merdeka",
-      "est_distance_m": 156,
-      "est_walk_minutes": 3
+      "est_distance_m": 180,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 180,
+      "drive_distance_m": 168,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-106",
@@ -11015,8 +11705,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Sambungan stesen Plaza Rakyat",
-      "est_distance_m": 313,
-      "est_walk_minutes": 5
+      "est_distance_m": 653,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 653,
+      "drive_distance_m": 770,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-107",
@@ -11029,8 +11723,12 @@
         "GRAB"
       ],
       "notes": "E-hailing dari MRT Kwasa Sentral",
-      "est_distance_m": 6186,
-      "est_walk_minutes": null
+      "est_distance_m": 11866,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 11866,
+      "est_grab_minutes": 20,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-108",
@@ -11043,8 +11741,12 @@
         "T804"
       ],
       "notes": "Bas pengantara MRT T804",
-      "est_distance_m": 2043,
-      "est_walk_minutes": null
+      "est_distance_m": 3706,
+      "est_walk_minutes": 75,
+      "walk_distance_m": 5912,
+      "drive_distance_m": 3706,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-109",
@@ -11057,8 +11759,12 @@
         "T808"
       ],
       "notes": "Bas pengantara MRT T808",
-      "est_distance_m": 680,
-      "est_walk_minutes": 12
+      "est_distance_m": 1322,
+      "est_walk_minutes": 17,
+      "walk_distance_m": 1296,
+      "drive_distance_m": 1322,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 7
     },
     {
       "id": "lnk-110",
@@ -11069,8 +11775,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Kota Damansara",
-      "est_distance_m": 1771,
-      "est_walk_minutes": 30
+      "est_distance_m": 4177,
+      "est_walk_minutes": 30,
+      "walk_distance_m": 2336,
+      "drive_distance_m": 4177,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-111",
@@ -11083,8 +11793,12 @@
         "T809"
       ],
       "notes": "Bas pengantara MRT T809",
-      "est_distance_m": 2448,
-      "est_walk_minutes": null
+      "est_distance_m": 5584,
+      "est_walk_minutes": 50,
+      "walk_distance_m": 3889,
+      "drive_distance_m": 5584,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-112",
@@ -11097,8 +11811,12 @@
         "T809"
       ],
       "notes": "Bas pengantara MRT T809",
-      "est_distance_m": 1412,
-      "est_walk_minutes": null
+      "est_distance_m": 2910,
+      "est_walk_minutes": 28,
+      "walk_distance_m": 2103,
+      "drive_distance_m": 2910,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 10
     },
     {
       "id": "lnk-113",
@@ -11109,8 +11827,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus MRT Surian (dahulunya Tropicana Gardens Mall)",
-      "est_distance_m": 123,
-      "est_walk_minutes": 2
+      "est_distance_m": 160,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 160,
+      "drive_distance_m": 1100,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-114",
@@ -11121,8 +11843,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Surian",
-      "est_distance_m": 273,
-      "est_walk_minutes": 5
+      "est_distance_m": 300,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 300,
+      "drive_distance_m": 627,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-115",
@@ -11133,8 +11859,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki melalui jambatan MRT Mutiara Damansara",
-      "est_distance_m": 639,
-      "est_walk_minutes": 11
+      "est_distance_m": 1089,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 928,
+      "drive_distance_m": 1089,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-116",
@@ -11145,8 +11875,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Sambungan terus MRT Mutiara Damansara",
-      "est_distance_m": 288,
-      "est_walk_minutes": 5
+      "est_distance_m": 320,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 320,
+      "drive_distance_m": 1602,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-117",
@@ -11157,8 +11891,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Sambungan terus melalui The Curve",
-      "est_distance_m": 268,
-      "est_walk_minutes": 5
+      "est_distance_m": 360,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 360,
+      "drive_distance_m": 408,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-118",
@@ -11169,8 +11907,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Sambungan terus melalui IPC",
-      "est_distance_m": 190,
-      "est_walk_minutes": 3
+      "est_distance_m": 400,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 400,
+      "drive_distance_m": 286,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-119",
@@ -11181,8 +11923,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung terus MRT Bandar Utama / LRT3",
-      "est_distance_m": 600,
-      "est_walk_minutes": 10
+      "est_distance_m": 520,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 520,
+      "drive_distance_m": 1514,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-120",
@@ -11195,8 +11941,12 @@
         "T811"
       ],
       "notes": "Bas pengantara MRT T811",
-      "est_distance_m": 1245,
-      "est_walk_minutes": null
+      "est_distance_m": 1672,
+      "est_walk_minutes": 22,
+      "walk_distance_m": 1724,
+      "drive_distance_m": 1672,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 9
     },
     {
       "id": "lnk-121",
@@ -11207,8 +11957,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT TTDI",
-      "est_distance_m": 309,
-      "est_walk_minutes": 5
+      "est_distance_m": 505,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 505,
+      "drive_distance_m": 1019,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-122",
@@ -11221,8 +11975,12 @@
         "T813"
       ],
       "notes": "Bas pengantara MRT T813",
-      "est_distance_m": 729,
-      "est_walk_minutes": 12
+      "est_distance_m": 4940,
+      "est_walk_minutes": 17,
+      "walk_distance_m": 1292,
+      "drive_distance_m": 4940,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
     },
     {
       "id": "lnk-123",
@@ -11235,8 +11993,12 @@
         "T813"
       ],
       "notes": "Bas pengantara MRT T813",
-      "est_distance_m": 865,
-      "est_walk_minutes": 15
+      "est_distance_m": 3078,
+      "est_walk_minutes": 16,
+      "walk_distance_m": 1232,
+      "drive_distance_m": 3078,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 10
     },
     {
       "id": "lnk-124",
@@ -11249,8 +12011,12 @@
         "506"
       ],
       "notes": "Bas RapidKL 506",
-      "est_distance_m": 3266,
-      "est_walk_minutes": null
+      "est_distance_m": 7289,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7289,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-125",
@@ -11263,8 +12029,12 @@
         "PJ05"
       ],
       "notes": "Bas PJ City Bus PJ05",
-      "est_distance_m": 1866,
-      "est_walk_minutes": null
+      "est_distance_m": 3235,
+      "est_walk_minutes": 31,
+      "walk_distance_m": 2447,
+      "drive_distance_m": 3235,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 10
     },
     {
       "id": "lnk-126",
@@ -11277,8 +12047,12 @@
         "506"
       ],
       "notes": "Bas RapidKL 506",
-      "est_distance_m": 2124,
-      "est_walk_minutes": null
+      "est_distance_m": 6468,
+      "est_walk_minutes": 33,
+      "walk_distance_m": 2582,
+      "drive_distance_m": 6468,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-127",
@@ -11289,8 +12063,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Taman Bahagia",
-      "est_distance_m": 466,
-      "est_walk_minutes": 8
+      "est_distance_m": 626,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 626,
+      "drive_distance_m": 621,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-128",
@@ -11301,8 +12079,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Integrasi terus MRT Pusat Bandar Damansara",
-      "est_distance_m": 607,
-      "est_walk_minutes": 10
+      "est_distance_m": 450,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 450,
+      "drive_distance_m": 1980,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-129",
@@ -11315,8 +12097,12 @@
         "T821"
       ],
       "notes": "Bas pengantara MRT T821",
-      "est_distance_m": 2822,
-      "est_walk_minutes": null
+      "est_distance_m": 5828,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5828,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-130",
@@ -11329,8 +12115,12 @@
         "T821"
       ],
       "notes": "Bas T821",
-      "est_distance_m": 1189,
-      "est_walk_minutes": 20
+      "est_distance_m": 3149,
+      "est_walk_minutes": 30,
+      "walk_distance_m": 2207,
+      "drive_distance_m": 3149,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 17
     },
     {
       "id": "lnk-131",
@@ -11343,8 +12133,12 @@
         "T852"
       ],
       "notes": "Bas pengantara MRT T852",
-      "est_distance_m": 2298,
-      "est_walk_minutes": null
+      "est_distance_m": 7595,
+      "est_walk_minutes": 80,
+      "walk_distance_m": 6096,
+      "drive_distance_m": 7595,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 22
     },
     {
       "id": "lnk-132",
@@ -11357,8 +12151,12 @@
         "T852"
       ],
       "notes": "Bas pengantara MRT T852",
-      "est_distance_m": 2124,
-      "est_walk_minutes": null
+      "est_distance_m": 7681,
+      "est_walk_minutes": 80,
+      "walk_distance_m": 6056,
+      "drive_distance_m": 7681,
+      "est_grab_minutes": 18,
+      "est_bus_minutes": 28
     },
     {
       "id": "lnk-133",
@@ -11372,8 +12170,12 @@
         "T852"
       ],
       "notes": "Bas pengantara MRT T821 / T852",
-      "est_distance_m": 2248,
-      "est_walk_minutes": null
+      "est_distance_m": 5457,
+      "est_walk_minutes": 72,
+      "walk_distance_m": 5364,
+      "drive_distance_m": 5457,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 21
     },
     {
       "id": "lnk-134",
@@ -11386,8 +12188,12 @@
         "T821"
       ],
       "notes": "Bas T821",
-      "est_distance_m": 3522,
-      "est_walk_minutes": null
+      "est_distance_m": 7334,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7334,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-135",
@@ -11400,8 +12206,12 @@
         "T852"
       ],
       "notes": "Bas pengantara MRT T852",
-      "est_distance_m": 1697,
-      "est_walk_minutes": null
+      "est_distance_m": 7472,
+      "est_walk_minutes": 56,
+      "walk_distance_m": 4109,
+      "drive_distance_m": 7472,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 21
     },
     {
       "id": "lnk-136",
@@ -11415,8 +12225,12 @@
         "T852"
       ],
       "notes": "Bas pengantara MRT T818 / T852",
-      "est_distance_m": 2296,
-      "est_walk_minutes": null
+      "est_distance_m": 5144,
+      "est_walk_minutes": 43,
+      "walk_distance_m": 3259,
+      "drive_distance_m": 5144,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
     },
     {
       "id": "lnk-137",
@@ -11429,8 +12243,12 @@
         "T850"
       ],
       "notes": "Bas pengantara MRT T850",
-      "est_distance_m": 499,
-      "est_walk_minutes": 9
+      "est_distance_m": 674,
+      "est_walk_minutes": 10,
+      "walk_distance_m": 674,
+      "drive_distance_m": 604,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 6
     },
     {
       "id": "lnk-138",
@@ -11443,8 +12261,12 @@
         "T850"
       ],
       "notes": "Bas pengantara MRT T850",
-      "est_distance_m": 899,
-      "est_walk_minutes": 15
+      "est_distance_m": 2213,
+      "est_walk_minutes": 32,
+      "walk_distance_m": 2404,
+      "drive_distance_m": 2213,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 10
     },
     {
       "id": "lnk-139",
@@ -11457,8 +12279,12 @@
         "T850"
       ],
       "notes": "Bas T850",
-      "est_distance_m": 2161,
-      "est_walk_minutes": null
+      "est_distance_m": 6131,
+      "est_walk_minutes": 36,
+      "walk_distance_m": 2722,
+      "drive_distance_m": 6131,
+      "est_grab_minutes": 13,
+      "est_bus_minutes": 20
     },
     {
       "id": "lnk-140",
@@ -11471,8 +12297,12 @@
         "T850"
       ],
       "notes": "Bas T850",
-      "est_distance_m": 939,
-      "est_walk_minutes": 16
+      "est_distance_m": 2761,
+      "est_walk_minutes": 15,
+      "walk_distance_m": 1208,
+      "drive_distance_m": 2761,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-141",
@@ -11485,8 +12315,12 @@
         "T850"
       ],
       "notes": "Bas T850",
-      "est_distance_m": 1777,
-      "est_walk_minutes": null
+      "est_distance_m": 2702,
+      "est_walk_minutes": 35,
+      "walk_distance_m": 2743,
+      "drive_distance_m": 2702,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-142",
@@ -11497,8 +12331,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Integrasi terus hab KL Sentral",
-      "est_distance_m": 27,
-      "est_walk_minutes": 1
+      "est_distance_m": 140,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 140,
+      "drive_distance_m": 881,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-143",
@@ -11509,8 +12347,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Laluan pejalan kaki dari MRT Muzium Negara",
-      "est_distance_m": 415,
-      "est_walk_minutes": 7
+      "est_distance_m": 2799,
+      "est_walk_minutes": 10,
+      "walk_distance_m": 768,
+      "drive_distance_m": 2799,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-144",
@@ -11521,8 +12363,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus KTM Mid Valley",
-      "est_distance_m": 239,
-      "est_walk_minutes": 4
+      "est_distance_m": 260,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 260,
+      "drive_distance_m": 1225,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-145",
@@ -11533,8 +12379,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan pejalan kaki LRT/KTM Abdullah Hukum",
-      "est_distance_m": 509,
-      "est_walk_minutes": 9
+      "est_distance_m": 560,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 560,
+      "drive_distance_m": 3301,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-146",
@@ -11549,8 +12399,12 @@
         "600"
       ],
       "notes": "Bas T817 / 822 / 600",
-      "est_distance_m": 2060,
-      "est_walk_minutes": null
+      "est_distance_m": 4505,
+      "est_walk_minutes": 33,
+      "walk_distance_m": 2615,
+      "drive_distance_m": 4505,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-147",
@@ -11563,8 +12417,12 @@
         "T788"
       ],
       "notes": "Bas RapidKL T788",
-      "est_distance_m": 1779,
-      "est_walk_minutes": null
+      "est_distance_m": 4353,
+      "est_walk_minutes": 34,
+      "walk_distance_m": 2601,
+      "drive_distance_m": 4353,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-148",
@@ -11577,8 +12435,12 @@
         "T790"
       ],
       "notes": "Bas RapidKL T790",
-      "est_distance_m": 1006,
-      "est_walk_minutes": 17
+      "est_distance_m": 2815,
+      "est_walk_minutes": 18,
+      "walk_distance_m": 1363,
+      "drive_distance_m": 2815,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-149",
@@ -11589,8 +12451,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Bersambung terus melalui Mid Valley Megamall",
-      "est_distance_m": 343,
-      "est_walk_minutes": 6
+      "est_distance_m": 440,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 440,
+      "drive_distance_m": 484,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-150",
@@ -11601,8 +12467,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan pejalan kaki dari Abdullah Hukum",
-      "est_distance_m": 324,
-      "est_walk_minutes": 6
+      "est_distance_m": 430,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 430,
+      "drive_distance_m": 486,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-151",
@@ -11616,8 +12486,12 @@
         "600"
       ],
       "notes": "Bas RapidKL 822 / 600",
-      "est_distance_m": 2064,
-      "est_walk_minutes": null
+      "est_distance_m": 3776,
+      "est_walk_minutes": 33,
+      "walk_distance_m": 2615,
+      "drive_distance_m": 3776,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": 17
     },
     {
       "id": "lnk-152",
@@ -11628,8 +12502,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Integrasi terus LRT/KTM Abdullah Hukum",
-      "est_distance_m": 149,
-      "est_walk_minutes": 3
+      "est_distance_m": 160,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 160,
+      "drive_distance_m": 585,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-153",
@@ -11640,8 +12518,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan pejalan kaki dari Mid Valley",
-      "est_distance_m": 519,
-      "est_walk_minutes": 9
+      "est_distance_m": 2319,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 979,
+      "drive_distance_m": 2319,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-154",
@@ -11652,8 +12534,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Kerinchi",
-      "est_distance_m": 568,
-      "est_walk_minutes": 10
+      "est_distance_m": 705,
+      "est_walk_minutes": 9,
+      "walk_distance_m": 705,
+      "drive_distance_m": 2112,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-155",
@@ -11666,8 +12552,12 @@
         "T788"
       ],
       "notes": "Bas RapidKL T788",
-      "est_distance_m": 804,
-      "est_walk_minutes": 14
+      "est_distance_m": 4626,
+      "est_walk_minutes": 16,
+      "walk_distance_m": 1185,
+      "drive_distance_m": 4626,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-156",
@@ -11678,8 +12568,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung terus LRT Universiti",
-      "est_distance_m": 212,
-      "est_walk_minutes": 4
+      "est_distance_m": 190,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 190,
+      "drive_distance_m": 318,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-157",
@@ -11690,8 +12584,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Taman Jaya",
-      "est_distance_m": 233,
-      "est_walk_minutes": 4
+      "est_distance_m": 356,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 356,
+      "drive_distance_m": 633,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-158",
@@ -11704,8 +12602,12 @@
         "T787"
       ],
       "notes": "Bas RapidKL T787 / jalan kaki",
-      "est_distance_m": 562,
-      "est_walk_minutes": 10
+      "est_distance_m": 1050,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 974,
+      "drive_distance_m": 1050,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 6
     },
     {
       "id": "lnk-159",
@@ -11718,8 +12620,12 @@
         "T787"
       ],
       "notes": "Bas RapidKL T787",
-      "est_distance_m": 607,
-      "est_walk_minutes": 10
+      "est_distance_m": 1708,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 924,
+      "drive_distance_m": 1708,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": 8
     },
     {
       "id": "lnk-160",
@@ -11732,8 +12638,12 @@
         "T787"
       ],
       "notes": "Bas RapidKL T787 / jalan kaki",
-      "est_distance_m": 525,
-      "est_walk_minutes": 9
+      "est_distance_m": 948,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 945,
+      "drive_distance_m": 948,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 6
     },
     {
       "id": "lnk-161",
@@ -11746,8 +12656,12 @@
         "T787"
       ],
       "notes": "Bas RapidKL T787",
-      "est_distance_m": 1453,
-      "est_walk_minutes": null
+      "est_distance_m": 3321,
+      "est_walk_minutes": 27,
+      "walk_distance_m": 2126,
+      "drive_distance_m": 3321,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-162",
@@ -11760,8 +12674,12 @@
         "T790"
       ],
       "notes": "Bas RapidKL T790",
-      "est_distance_m": 1906,
-      "est_walk_minutes": null
+      "est_distance_m": 2642,
+      "est_walk_minutes": 34,
+      "walk_distance_m": 2677,
+      "drive_distance_m": 2642,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-163",
@@ -11774,8 +12692,12 @@
         "T790"
       ],
       "notes": "Bas RapidKL T790",
-      "est_distance_m": 2929,
-      "est_walk_minutes": null
+      "est_distance_m": 3429,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 3429,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
     },
     {
       "id": "lnk-164",
@@ -11788,8 +12710,12 @@
         "T787"
       ],
       "notes": "Bas RapidKL T787",
-      "est_distance_m": 2656,
-      "est_walk_minutes": null
+      "est_distance_m": 3806,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 3806,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-165",
@@ -11803,8 +12729,12 @@
         "T781"
       ],
       "notes": "Bas RapidKL T780 / T781",
-      "est_distance_m": 1241,
-      "est_walk_minutes": null
+      "est_distance_m": 2283,
+      "est_walk_minutes": 25,
+      "walk_distance_m": 1952,
+      "drive_distance_m": 2283,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-166",
@@ -11817,8 +12747,12 @@
         "T782"
       ],
       "notes": "Bas RapidKL T782",
-      "est_distance_m": 1799,
-      "est_walk_minutes": null
+      "est_distance_m": 2766,
+      "est_walk_minutes": 33,
+      "walk_distance_m": 2588,
+      "drive_distance_m": 2766,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-167",
@@ -11831,8 +12765,12 @@
         "T807"
       ],
       "notes": "Bas pengantara MRT T807",
-      "est_distance_m": 5596,
-      "est_walk_minutes": null
+      "est_distance_m": 8320,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8320,
+      "est_grab_minutes": 18,
+      "est_bus_minutes": 28
     },
     {
       "id": "lnk-168",
@@ -11845,8 +12783,12 @@
         "T782"
       ],
       "notes": "Bas RapidKL T782",
-      "est_distance_m": 1277,
-      "est_walk_minutes": null
+      "est_distance_m": 2059,
+      "est_walk_minutes": 24,
+      "walk_distance_m": 1887,
+      "drive_distance_m": 2059,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 10
     },
     {
       "id": "lnk-169",
@@ -11859,8 +12801,12 @@
         "T807"
       ],
       "notes": "Bas pengantara MRT T807",
-      "est_distance_m": 5750,
-      "est_walk_minutes": null
+      "est_distance_m": 8118,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8118,
+      "est_grab_minutes": 17,
+      "est_bus_minutes": 27
     },
     {
       "id": "lnk-170",
@@ -11871,8 +12817,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan pejalan kaki LRT Ara Damansara",
-      "est_distance_m": 159,
-      "est_walk_minutes": 3
+      "est_distance_m": 220,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 220,
+      "drive_distance_m": 421,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-171",
@@ -11883,8 +12833,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT/KTM Subang Jaya",
-      "est_distance_m": 279,
-      "est_walk_minutes": 5
+      "est_distance_m": 472,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 472,
+      "drive_distance_m": 1113,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-172",
@@ -11895,8 +12849,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT/KTM Subang Jaya",
-      "est_distance_m": 365,
-      "est_walk_minutes": 6
+      "est_distance_m": 573,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 573,
+      "drive_distance_m": 1667,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-173",
@@ -11907,8 +12865,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT/KTM Subang Jaya",
-      "est_distance_m": 687,
-      "est_walk_minutes": 12
+      "est_distance_m": 1529,
+      "est_walk_minutes": 12,
+      "walk_distance_m": 849,
+      "drive_distance_m": 1529,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-174",
@@ -11919,8 +12881,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT SS 15",
-      "est_distance_m": 209,
-      "est_walk_minutes": 4
+      "est_distance_m": 242,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 242,
+      "drive_distance_m": 2057,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-175",
@@ -11931,8 +12897,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT/BRT USJ 7",
-      "est_distance_m": 349,
-      "est_walk_minutes": 6
+      "est_distance_m": 399,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 399,
+      "drive_distance_m": 523,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-176",
@@ -11943,8 +12913,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT SS 18",
-      "est_distance_m": 1205,
-      "est_walk_minutes": 21
+      "est_distance_m": 4431,
+      "est_walk_minutes": 21,
+      "walk_distance_m": 1740,
+      "drive_distance_m": 4431,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-177",
@@ -11955,8 +12929,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT/BRT USJ 7",
-      "est_distance_m": 518,
-      "est_walk_minutes": 9
+      "est_distance_m": 535,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 535,
+      "drive_distance_m": 5030,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-178",
@@ -11967,8 +12945,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung terus BRT Sunway Lagoon",
-      "est_distance_m": 506,
-      "est_walk_minutes": 9
+      "est_distance_m": 540,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 540,
+      "drive_distance_m": 888,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-179",
@@ -11981,8 +12963,12 @@
         "SJ02"
       ],
       "notes": "Smart Selangor SJ02",
-      "est_distance_m": 802,
-      "est_walk_minutes": 14
+      "est_distance_m": 1663,
+      "est_walk_minutes": 20,
+      "walk_distance_m": 1603,
+      "drive_distance_m": 1663,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": 8
     },
     {
       "id": "lnk-180",
@@ -11995,8 +12981,12 @@
         "770"
       ],
       "notes": "Bas RapidKL 770",
-      "est_distance_m": 2518,
-      "est_walk_minutes": null
+      "est_distance_m": 7518,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7518,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-181",
@@ -12009,8 +12999,12 @@
         "641"
       ],
       "notes": "Bas RapidKL 641",
-      "est_distance_m": 2485,
-      "est_walk_minutes": null
+      "est_distance_m": 5725,
+      "est_walk_minutes": 62,
+      "walk_distance_m": 4896,
+      "drive_distance_m": 5725,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-182",
@@ -12021,8 +13015,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung terus BRT SunMed",
-      "est_distance_m": 94,
-      "est_walk_minutes": 2
+      "est_distance_m": 160,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 160,
+      "drive_distance_m": 606,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-183",
@@ -12033,8 +13031,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terus sebelah BRT South Quay - USJ 1",
-      "est_distance_m": 306,
-      "est_walk_minutes": 5
+      "est_distance_m": 425,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 425,
+      "drive_distance_m": 1003,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-184",
@@ -12045,8 +13047,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Wawasan",
-      "est_distance_m": 301,
-      "est_walk_minutes": 5
+      "est_distance_m": 439,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 439,
+      "drive_distance_m": 1003,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-185",
@@ -12057,8 +13063,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT USJ 21",
-      "est_distance_m": 397,
-      "est_walk_minutes": 7
+      "est_distance_m": 508,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 508,
+      "drive_distance_m": 1230,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-186",
@@ -12071,8 +13081,12 @@
         "T776"
       ],
       "notes": "Bas RapidKL T776",
-      "est_distance_m": 868,
-      "est_walk_minutes": 15
+      "est_distance_m": 2269,
+      "est_walk_minutes": 20,
+      "walk_distance_m": 1562,
+      "drive_distance_m": 2269,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 9
     },
     {
       "id": "lnk-187",
@@ -12085,8 +13099,12 @@
         "SA08"
       ],
       "notes": "Bas Smart Selangor SA08",
-      "est_distance_m": 4929,
-      "est_walk_minutes": null
+      "est_distance_m": 9951,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 9951,
+      "est_grab_minutes": 19,
+      "est_bus_minutes": 29
     },
     {
       "id": "lnk-188",
@@ -12099,8 +13117,12 @@
         "SA08"
       ],
       "notes": "Bas Smart Selangor SA08",
-      "est_distance_m": 8864,
-      "est_walk_minutes": null
+      "est_distance_m": 15384,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 15384,
+      "est_grab_minutes": 23,
+      "est_bus_minutes": 33
     },
     {
       "id": "lnk-189",
@@ -12111,8 +13133,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT Putra Heights",
-      "est_distance_m": 843,
-      "est_walk_minutes": 14
+      "est_distance_m": 1473,
+      "est_walk_minutes": 14,
+      "walk_distance_m": 1127,
+      "drive_distance_m": 1473,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-190",
@@ -12125,8 +13151,12 @@
         "GRAB"
       ],
       "notes": "E-hailing dari LRT Putra Heights",
-      "est_distance_m": 5032,
-      "est_walk_minutes": null
+      "est_distance_m": 14122,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 14122,
+      "est_grab_minutes": 25,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-191",
@@ -12139,8 +13169,12 @@
         "GRAB"
       ],
       "notes": "E-hailing dari LRT Putra Heights",
-      "est_distance_m": 6735,
-      "est_walk_minutes": null
+      "est_distance_m": 13409,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 13409,
+      "est_grab_minutes": 23,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-192",
@@ -12153,8 +13187,12 @@
         "753"
       ],
       "notes": "Bas RapidKL 753",
-      "est_distance_m": 6793,
-      "est_walk_minutes": null
+      "est_distance_m": 21742,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 21742,
+      "est_grab_minutes": 32,
+      "est_bus_minutes": 46
     },
     {
       "id": "lnk-193",
@@ -12165,8 +13203,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terus ke Terminal Subang",
-      "est_distance_m": 99,
-      "est_walk_minutes": 2
+      "est_distance_m": 114,
+      "est_walk_minutes": 1,
+      "walk_distance_m": 114,
+      "drive_distance_m": 137,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-194",
@@ -12179,8 +13221,12 @@
         "T804"
       ],
       "notes": "Bas pengantara MRT T804",
-      "est_distance_m": 4482,
-      "est_walk_minutes": null
+      "est_distance_m": 9570,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 9570,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": 24
     },
     {
       "id": "lnk-195",
@@ -12193,8 +13239,12 @@
         "772"
       ],
       "notes": "Bas RapidKL 772",
-      "est_distance_m": 5349,
-      "est_walk_minutes": null
+      "est_distance_m": 6981,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6981,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-196",
@@ -12207,8 +13257,12 @@
         "DRT/GRAB"
       ],
       "notes": "DRT / Grab dari Glenmarie",
-      "est_distance_m": 3275,
-      "est_walk_minutes": null
+      "est_distance_m": 4931,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4931,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-197",
@@ -12221,8 +13275,12 @@
         "DRT/GRAB"
       ],
       "notes": "DRT / Grab dari LRT Glenmarie",
-      "est_distance_m": 3488,
-      "est_walk_minutes": null
+      "est_distance_m": 5168,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5168,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-198",
@@ -12233,8 +13291,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Stadium Shah Alam",
-      "est_distance_m": 306,
-      "est_walk_minutes": 5
+      "est_distance_m": 490,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 490,
+      "drive_distance_m": 832,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-199",
@@ -12247,8 +13309,12 @@
         "T774"
       ],
       "notes": "Bas RapidKL T774",
-      "est_distance_m": 5028,
-      "est_walk_minutes": null
+      "est_distance_m": 6320,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6320,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 21
     },
     {
       "id": "lnk-200",
@@ -12259,8 +13325,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Stadium Shah Alam",
-      "est_distance_m": 351,
-      "est_walk_minutes": 6
+      "est_distance_m": 450,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 450,
+      "drive_distance_m": 1856,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-201",
@@ -12273,8 +13343,12 @@
         "T774"
       ],
       "notes": "Bas RapidKL T774",
-      "est_distance_m": 5146,
-      "est_walk_minutes": null
+      "est_distance_m": 7282,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7282,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": 24
     },
     {
       "id": "lnk-202",
@@ -12287,8 +13361,12 @@
         "SA02"
       ],
       "notes": "Bas Smart Selangor SA02",
-      "est_distance_m": 1321,
-      "est_walk_minutes": null
+      "est_distance_m": 2692,
+      "est_walk_minutes": 35,
+      "walk_distance_m": 2695,
+      "drive_distance_m": 2692,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-203",
@@ -12301,8 +13379,12 @@
         "SA02"
       ],
       "notes": "Bas Smart Selangor SA02",
-      "est_distance_m": 1505,
-      "est_walk_minutes": null
+      "est_distance_m": 2712,
+      "est_walk_minutes": 27,
+      "walk_distance_m": 2006,
+      "drive_distance_m": 2712,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-204",
@@ -12315,8 +13397,12 @@
         "SA02"
       ],
       "notes": "Bas Smart Selangor SA02",
-      "est_distance_m": 4158,
-      "est_walk_minutes": null
+      "est_distance_m": 6134,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6134,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-205",
@@ -12327,8 +13413,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT3 Dato' Menteri",
-      "est_distance_m": 180,
-      "est_walk_minutes": 3
+      "est_distance_m": 186,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 186,
+      "drive_distance_m": 824,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-206",
@@ -12339,8 +13429,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT3 Dato' Menteri",
-      "est_distance_m": 345,
-      "est_walk_minutes": 6
+      "est_distance_m": 684,
+      "est_walk_minutes": 9,
+      "walk_distance_m": 684,
+      "drive_distance_m": 864,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-207",
@@ -12351,8 +13445,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT3 Dato' Menteri",
-      "est_distance_m": 406,
-      "est_walk_minutes": 7
+      "est_distance_m": 1350,
+      "est_walk_minutes": 10,
+      "walk_distance_m": 771,
+      "drive_distance_m": 1350,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-208",
@@ -12366,8 +13464,12 @@
         "750"
       ],
       "notes": "Bas RapidKL 753 / 750",
-      "est_distance_m": 2197,
-      "est_walk_minutes": null
+      "est_distance_m": 2966,
+      "est_walk_minutes": 70,
+      "walk_distance_m": 5403,
+      "drive_distance_m": 2966,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 9
     },
     {
       "id": "lnk-209",
@@ -12378,8 +13480,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Seksyen 7",
-      "est_distance_m": 671,
-      "est_walk_minutes": 11
+      "est_distance_m": 1095,
+      "est_walk_minutes": 24,
+      "walk_distance_m": 1935,
+      "drive_distance_m": 1095,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-210",
@@ -12392,8 +13498,12 @@
         "SA04"
       ],
       "notes": "Bas Smart Selangor SA04",
-      "est_distance_m": 1637,
-      "est_walk_minutes": null
+      "est_distance_m": 3599,
+      "est_walk_minutes": 42,
+      "walk_distance_m": 3270,
+      "drive_distance_m": 3599,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 17
     },
     {
       "id": "lnk-211",
@@ -12406,8 +13516,12 @@
         "SA03"
       ],
       "notes": "Bas Smart Selangor SA03",
-      "est_distance_m": 1697,
-      "est_walk_minutes": null
+      "est_distance_m": 2570,
+      "est_walk_minutes": 30,
+      "walk_distance_m": 2422,
+      "drive_distance_m": 2570,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-212",
@@ -12420,8 +13534,12 @@
         "SA03"
       ],
       "notes": "Bas Smart Selangor SA03",
-      "est_distance_m": 2882,
-      "est_walk_minutes": null
+      "est_distance_m": 5371,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5371,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-213",
@@ -12432,8 +13550,12 @@
       "access_mode": "feeder_bus",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Pasar Klang",
-      "est_distance_m": 444,
-      "est_walk_minutes": 8
+      "est_distance_m": 457,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 457,
+      "drive_distance_m": 982,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 6
     },
     {
       "id": "lnk-214",
@@ -12444,8 +13566,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Jalan Meru",
-      "est_distance_m": 1438,
-      "est_walk_minutes": 25
+      "est_distance_m": 3377,
+      "est_walk_minutes": 31,
+      "walk_distance_m": 2472,
+      "drive_distance_m": 3377,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-215",
@@ -12458,8 +13584,12 @@
         "708"
       ],
       "notes": "Bas RapidKL 708",
-      "est_distance_m": 1195,
-      "est_walk_minutes": 20
+      "est_distance_m": 2162,
+      "est_walk_minutes": 23,
+      "walk_distance_m": 1761,
+      "drive_distance_m": 2162,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-216",
@@ -12473,8 +13603,12 @@
         "708"
       ],
       "notes": "Smart Selangor KLG2B / RapidKL 708",
-      "est_distance_m": 2308,
-      "est_walk_minutes": null
+      "est_distance_m": 4603,
+      "est_walk_minutes": 43,
+      "walk_distance_m": 3396,
+      "drive_distance_m": 4603,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-217",
@@ -12488,8 +13622,12 @@
         "708"
       ],
       "notes": "Smart Selangor KLG2B / RapidKL 708",
-      "est_distance_m": 806,
-      "est_walk_minutes": 14
+      "est_distance_m": 2604,
+      "est_walk_minutes": 15,
+      "walk_distance_m": 1164,
+      "drive_distance_m": 2604,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-218",
@@ -12500,8 +13638,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari KTM Klang",
-      "est_distance_m": 637,
-      "est_walk_minutes": 11
+      "est_distance_m": 2565,
+      "est_walk_minutes": 14,
+      "walk_distance_m": 1062,
+      "drive_distance_m": 2565,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-219",
@@ -12512,8 +13654,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT3 Jambatan Kota (Pasar Jawa)",
-      "est_distance_m": 145,
-      "est_walk_minutes": 2
+      "est_distance_m": 319,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 319,
+      "drive_distance_m": 983,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-220",
@@ -12524,8 +13670,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Jambatan Kota (Pasar Jawa)",
-      "est_distance_m": 126,
-      "est_walk_minutes": 2
+      "est_distance_m": 250,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 250,
+      "drive_distance_m": 1057,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-221",
@@ -12536,8 +13686,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran KTM Teluk Gadong",
-      "est_distance_m": 2900,
-      "est_walk_minutes": 49
+      "est_distance_m": 5015,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5015,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-222",
@@ -12548,8 +13702,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Klang Jaya",
-      "est_distance_m": 89,
-      "est_walk_minutes": 2
+      "est_distance_m": 139,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 139,
+      "drive_distance_m": 140,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-223",
@@ -12560,8 +13718,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Bandar Bukit Tinggi",
-      "est_distance_m": 841,
-      "est_walk_minutes": 14
+      "est_distance_m": 1016,
+      "est_walk_minutes": 15,
+      "walk_distance_m": 1146,
+      "drive_distance_m": 1016,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-224",
@@ -12572,8 +13734,12 @@
       "access_mode": "feeder_bus",
       "route_codes": [],
       "notes": "Berhampiran LRT3 Bandar Bukit Tinggi",
-      "est_distance_m": 307,
-      "est_walk_minutes": 5
+      "est_distance_m": 425,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 425,
+      "drive_distance_m": 461,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 6
     },
     {
       "id": "lnk-225",
@@ -12586,8 +13752,12 @@
         "730"
       ],
       "notes": "Bas RapidKL 730",
-      "est_distance_m": 2174,
-      "est_walk_minutes": null
+      "est_distance_m": 4560,
+      "est_walk_minutes": 31,
+      "walk_distance_m": 2499,
+      "drive_distance_m": 4560,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-226",
@@ -12600,8 +13770,12 @@
         "T587"
       ],
       "notes": "Bas pengantara MRT T587",
-      "est_distance_m": 1194,
-      "est_walk_minutes": 20
+      "est_distance_m": 5200,
+      "est_walk_minutes": 257,
+      "walk_distance_m": 19847,
+      "drive_distance_m": 5200,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
     },
     {
       "id": "lnk-227",
@@ -12614,8 +13788,12 @@
         "641"
       ],
       "notes": "Bas RapidKL 641",
-      "est_distance_m": 1045,
-      "est_walk_minutes": 18
+      "est_distance_m": 4844,
+      "est_walk_minutes": 23,
+      "walk_distance_m": 1810,
+      "drive_distance_m": 4844,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-228",
@@ -12628,8 +13806,12 @@
         "651"
       ],
       "notes": "Bas RapidKL 651",
-      "est_distance_m": 1562,
-      "est_walk_minutes": null
+      "est_distance_m": 5132,
+      "est_walk_minutes": 36,
+      "walk_distance_m": 2892,
+      "drive_distance_m": 5132,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 20
     },
     {
       "id": "lnk-229",
@@ -12642,8 +13824,12 @@
         "T588"
       ],
       "notes": "Bas pengantara MRT T588",
-      "est_distance_m": 2551,
-      "est_walk_minutes": null
+      "est_distance_m": 4221,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4221,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": 17
     },
     {
       "id": "lnk-230",
@@ -12656,8 +13842,12 @@
         "T589"
       ],
       "notes": "Bas pengantara MRT T589",
-      "est_distance_m": 3073,
-      "est_walk_minutes": null
+      "est_distance_m": 5838,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5838,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": 24
     },
     {
       "id": "lnk-231",
@@ -12670,8 +13860,12 @@
         "600"
       ],
       "notes": "Bas RapidKL 600",
-      "est_distance_m": 5970,
-      "est_walk_minutes": null
+      "est_distance_m": 7797,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7797,
+      "est_grab_minutes": 18,
+      "est_bus_minutes": 27
     },
     {
       "id": "lnk-232",
@@ -12684,8 +13878,12 @@
         "T580"
       ],
       "notes": "Bas RapidKL T580",
-      "est_distance_m": 900,
-      "est_walk_minutes": 15
+      "est_distance_m": 2540,
+      "est_walk_minutes": 18,
+      "walk_distance_m": 1401,
+      "drive_distance_m": 2540,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-233",
@@ -12698,8 +13896,12 @@
         "Free Shuttle"
       ],
       "notes": "Shuttle percuma dari LRT Awan Besar",
-      "est_distance_m": 1231,
-      "est_walk_minutes": null
+      "est_distance_m": 2964,
+      "est_walk_minutes": 25,
+      "walk_distance_m": 1935,
+      "drive_distance_m": 2964,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
     },
     {
       "id": "lnk-234",
@@ -12712,8 +13914,12 @@
         "T582"
       ],
       "notes": "Bas RapidKL T582",
-      "est_distance_m": 2171,
-      "est_walk_minutes": null
+      "est_distance_m": 4568,
+      "est_walk_minutes": 47,
+      "walk_distance_m": 3613,
+      "drive_distance_m": 4568,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-235",
@@ -12726,8 +13932,12 @@
         "T582"
       ],
       "notes": "Bas RapidKL T582",
-      "est_distance_m": 2528,
-      "est_walk_minutes": null
+      "est_distance_m": 4461,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4461,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-236",
@@ -12740,8 +13950,12 @@
         "GOKL-14"
       ],
       "notes": "Bas GoKL-14",
-      "est_distance_m": 1524,
-      "est_walk_minutes": null
+      "est_distance_m": 4397,
+      "est_walk_minutes": 34,
+      "walk_distance_m": 2571,
+      "drive_distance_m": 4397,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-237",
@@ -12754,8 +13968,12 @@
         "GOKL-14"
       ],
       "notes": "Bas GoKL-14",
-      "est_distance_m": 1534,
-      "est_walk_minutes": null
+      "est_distance_m": 2962,
+      "est_walk_minutes": 27,
+      "walk_distance_m": 2153,
+      "drive_distance_m": 2962,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-238",
@@ -12768,8 +13986,12 @@
         "GOKL-14"
       ],
       "notes": "Bas GoKL-14",
-      "est_distance_m": 2401,
-      "est_walk_minutes": null
+      "est_distance_m": 6968,
+      "est_walk_minutes": 39,
+      "walk_distance_m": 3051,
+      "drive_distance_m": 6968,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-239",
@@ -12782,8 +14004,12 @@
         "600"
       ],
       "notes": "Bas RapidKL 600",
-      "est_distance_m": 7042,
-      "est_walk_minutes": null
+      "est_distance_m": 10477,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 10477,
+      "est_grab_minutes": 21,
+      "est_bus_minutes": 31
     },
     {
       "id": "lnk-240",
@@ -12796,8 +14022,12 @@
         "T582"
       ],
       "notes": "Bas RapidKL T582",
-      "est_distance_m": 424,
-      "est_walk_minutes": 7
+      "est_distance_m": 526,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 526,
+      "drive_distance_m": 1074,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": 7
     },
     {
       "id": "lnk-241",
@@ -12808,8 +14038,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Sri Petaling",
-      "est_distance_m": 633,
-      "est_walk_minutes": 11
+      "est_distance_m": 1352,
+      "est_walk_minutes": 17,
+      "walk_distance_m": 1262,
+      "drive_distance_m": 1352,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-242",
@@ -12820,8 +14054,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT Sri Petaling",
-      "est_distance_m": 957,
-      "est_walk_minutes": 16
+      "est_distance_m": 2410,
+      "est_walk_minutes": 27,
+      "walk_distance_m": 2050,
+      "drive_distance_m": 2410,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-243",
@@ -12834,8 +14072,12 @@
         "T582"
       ],
       "notes": "Bas RapidKL T582",
-      "est_distance_m": 1277,
-      "est_walk_minutes": null
+      "est_distance_m": 3136,
+      "est_walk_minutes": 22,
+      "walk_distance_m": 1763,
+      "drive_distance_m": 3136,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
     },
     {
       "id": "lnk-244",
@@ -12846,8 +14088,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Terus sebelah LRT Kinrara BK 5",
-      "est_distance_m": 252,
-      "est_walk_minutes": 4
+      "est_distance_m": 322,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 322,
+      "drive_distance_m": 378,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-245",
@@ -12858,8 +14104,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus LRT IOI Puchong Jaya",
-      "est_distance_m": 444,
-      "est_walk_minutes": 8
+      "est_distance_m": 350,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 350,
+      "drive_distance_m": 698,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-246",
@@ -12872,8 +14122,12 @@
         "SJ02"
       ],
       "notes": "Smart Selangor SJ02",
-      "est_distance_m": 2501,
-      "est_walk_minutes": null
+      "est_distance_m": 6736,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6736,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-247",
@@ -12886,8 +14140,12 @@
         "SJ02"
       ],
       "notes": "Smart Selangor SJ02",
-      "est_distance_m": 1357,
-      "est_walk_minutes": null
+      "est_distance_m": 2160,
+      "est_walk_minutes": 51,
+      "walk_distance_m": 4045,
+      "drive_distance_m": 2160,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 10
     },
     {
       "id": "lnk-248",
@@ -12900,8 +14158,12 @@
         "600"
       ],
       "notes": "Bas RapidKL 600",
-      "est_distance_m": 12438,
-      "est_walk_minutes": null
+      "est_distance_m": 21147,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 21147,
+      "est_grab_minutes": 33,
+      "est_bus_minutes": 46
     },
     {
       "id": "lnk-249",
@@ -12914,8 +14176,12 @@
         "506"
       ],
       "notes": "Bas RapidKL 506",
-      "est_distance_m": 13981,
-      "est_walk_minutes": null
+      "est_distance_m": 20946,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 20946,
+      "est_grab_minutes": 28,
+      "est_bus_minutes": 41
     },
     {
       "id": "lnk-250",
@@ -12926,8 +14192,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari LRT Pusat Bandar Puchong",
-      "est_distance_m": 192,
-      "est_walk_minutes": 3
+      "est_distance_m": 257,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 257,
+      "drive_distance_m": 492,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-251",
@@ -12940,8 +14210,12 @@
         "600"
       ],
       "notes": "Bas RapidKL 600",
-      "est_distance_m": 2852,
-      "est_walk_minutes": null
+      "est_distance_m": 4193,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4193,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-252",
@@ -12954,8 +14228,12 @@
         "600"
       ],
       "notes": "Bas RapidKL 600",
-      "est_distance_m": 2110,
-      "est_walk_minutes": null
+      "est_distance_m": 4074,
+      "est_walk_minutes": 40,
+      "walk_distance_m": 3234,
+      "drive_distance_m": 4074,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-253",
@@ -12966,8 +14244,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran LRT Puchong Perdana",
-      "est_distance_m": 74,
-      "est_walk_minutes": 1
+      "est_distance_m": 300,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 300,
+      "drive_distance_m": 909,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-254",
@@ -12978,8 +14260,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Serdang Jaya",
-      "est_distance_m": 680,
-      "est_walk_minutes": 12
+      "est_distance_m": 2488,
+      "est_walk_minutes": 11,
+      "walk_distance_m": 839,
+      "drive_distance_m": 2488,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-255",
@@ -12992,8 +14278,12 @@
         "T568"
       ],
       "notes": "Bas pengantara MRT T568",
-      "est_distance_m": 3585,
-      "est_walk_minutes": null
+      "est_distance_m": 7161,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7161,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-256",
@@ -13006,8 +14296,12 @@
         "DRT/GRAB"
       ],
       "notes": "DRT / Grab dari MRT UPM",
-      "est_distance_m": 3265,
-      "est_walk_minutes": null
+      "est_distance_m": 6816,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6816,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-257",
@@ -13015,11 +14309,17 @@
       "station_name": "Taman Equine",
       "mall_id": "mall-aeon-mall-taman-equine",
       "mall_name": "AEON Mall Taman Equine",
-      "access_mode": "walk",
-      "route_codes": [],
+      "access_mode": "feeder_bus",
+      "route_codes": [
+        "T543"
+      ],
       "notes": "Jalan kaki dari MRT Taman Equine",
-      "est_distance_m": 637,
-      "est_walk_minutes": 11
+      "est_distance_m": 2503,
+      "est_walk_minutes": 16,
+      "walk_distance_m": 1280,
+      "drive_distance_m": 2503,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-258",
@@ -13030,8 +14330,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Putra Permai",
-      "est_distance_m": 1209,
-      "est_walk_minutes": 21
+      "est_distance_m": 7235,
+      "est_walk_minutes": 24,
+      "walk_distance_m": 1816,
+      "drive_distance_m": 7235,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-259",
@@ -13042,8 +14346,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran MRT Putra Permai",
-      "est_distance_m": 387,
-      "est_walk_minutes": 7
+      "est_distance_m": 495,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 495,
+      "drive_distance_m": 729,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-260",
@@ -13056,8 +14364,12 @@
         "T505"
       ],
       "notes": "Bas pengantara MRT T505",
-      "est_distance_m": 3927,
-      "est_walk_minutes": null
+      "est_distance_m": 6915,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6915,
+      "est_grab_minutes": 13,
+      "est_bus_minutes": 20
     },
     {
       "id": "lnk-261",
@@ -13070,8 +14382,12 @@
         "T505"
       ],
       "notes": "Bas pengantara MRT T505",
-      "est_distance_m": 3180,
-      "est_walk_minutes": null
+      "est_distance_m": 5456,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5456,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 17
     },
     {
       "id": "lnk-262",
@@ -13084,8 +14400,12 @@
         "T507"
       ],
       "notes": "Bas pengantara MRT T507",
-      "est_distance_m": 2449,
-      "est_walk_minutes": null
+      "est_distance_m": 4090,
+      "est_walk_minutes": 38,
+      "walk_distance_m": 3074,
+      "drive_distance_m": 4090,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-263",
@@ -13098,8 +14418,12 @@
         "DRT/GRAB"
       ],
       "notes": "DRT / Grab dari MRT UPM",
-      "est_distance_m": 4407,
-      "est_walk_minutes": null
+      "est_distance_m": 11724,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 11724,
+      "est_grab_minutes": 19,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-264",
@@ -13112,8 +14436,12 @@
         "GRAB"
       ],
       "notes": "E-hailing dari MRT/KTM Kajang",
-      "est_distance_m": 8592,
-      "est_walk_minutes": null
+      "est_distance_m": 12090,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 12090,
+      "est_grab_minutes": 17,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-265",
@@ -13126,8 +14454,12 @@
         "523"
       ],
       "notes": "Bas RapidKL 523",
-      "est_distance_m": 5959,
-      "est_walk_minutes": null
+      "est_distance_m": 10950,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 10950,
+      "est_grab_minutes": 13,
+      "est_bus_minutes": 21
     },
     {
       "id": "lnk-266",
@@ -13140,8 +14472,12 @@
         "T523"
       ],
       "notes": "Bas pengantara MRT/Putrajaya",
-      "est_distance_m": 6394,
-      "est_walk_minutes": null
+      "est_distance_m": 10257,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 10257,
+      "est_grab_minutes": 17,
+      "est_bus_minutes": 26
     },
     {
       "id": "lnk-267",
@@ -13154,8 +14490,12 @@
         "T509"
       ],
       "notes": "Bas pengantara MRT T509 / Nadi Putra",
-      "est_distance_m": 4404,
-      "est_walk_minutes": null
+      "est_distance_m": 6208,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6208,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-268",
@@ -13168,8 +14508,12 @@
         "T509"
       ],
       "notes": "Bas pengantara MRT T509",
-      "est_distance_m": 4728,
-      "est_walk_minutes": null
+      "est_distance_m": 6644,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6644,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-269",
@@ -13182,8 +14526,12 @@
         "Free Shuttle"
       ],
       "notes": "Shuttle percuma dari KLIA T1",
-      "est_distance_m": 4098,
-      "est_walk_minutes": null
+      "est_distance_m": 8165,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8165,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
     },
     {
       "id": "lnk-270",
@@ -13196,8 +14544,12 @@
         "Free Shuttle"
       ],
       "notes": "Shuttle percuma dari KLIA T2",
-      "est_distance_m": 4223,
-      "est_walk_minutes": null
+      "est_distance_m": 9852,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 9852,
+      "est_grab_minutes": 21,
+      "est_bus_minutes": 32
     },
     {
       "id": "lnk-271",
@@ -13208,8 +14560,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Integrasi terus ERL KLIA T2",
-      "est_distance_m": 105,
-      "est_walk_minutes": 2
+      "est_distance_m": 120,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 120,
+      "drive_distance_m": 158,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-272",
@@ -13220,8 +14576,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT/LRT Maluri",
-      "est_distance_m": 114,
-      "est_walk_minutes": 2
+      "est_distance_m": 170,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 170,
+      "drive_distance_m": 261,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-273",
@@ -13232,8 +14592,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung MRT/LRT Maluri",
-      "est_distance_m": 537,
-      "est_walk_minutes": 9
+      "est_distance_m": 480,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 480,
+      "drive_distance_m": 1817,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-274",
@@ -13244,8 +14608,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung MRT Cochrane",
-      "est_distance_m": 686,
-      "est_walk_minutes": 12
+      "est_distance_m": 1779,
+      "est_walk_minutes": 11,
+      "walk_distance_m": 852,
+      "drive_distance_m": 1779,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-275",
@@ -13258,8 +14626,12 @@
         "T352"
       ],
       "notes": "Bas RapidKL T352",
-      "est_distance_m": 1098,
-      "est_walk_minutes": 19
+      "est_distance_m": 2680,
+      "est_walk_minutes": 22,
+      "walk_distance_m": 1687,
+      "drive_distance_m": 2680,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 13
     },
     {
       "id": "lnk-276",
@@ -13270,8 +14642,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus LRT Miharja",
-      "est_distance_m": 205,
-      "est_walk_minutes": 3
+      "est_distance_m": 485,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 485,
+      "drive_distance_m": 1104,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-277",
@@ -13284,8 +14660,12 @@
         "T402"
       ],
       "notes": "Bas pengantara MRT T402",
-      "est_distance_m": 642,
-      "est_walk_minutes": 11
+      "est_distance_m": 1174,
+      "est_walk_minutes": 14,
+      "walk_distance_m": 1091,
+      "drive_distance_m": 1174,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 9
     },
     {
       "id": "lnk-278",
@@ -13298,8 +14678,12 @@
         "T402"
       ],
       "notes": "Bas T402",
-      "est_distance_m": 3223,
-      "est_walk_minutes": null
+      "est_distance_m": 8656,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8656,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 24
     },
     {
       "id": "lnk-279",
@@ -13310,8 +14694,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung terus MRT Taman Mutiara",
-      "est_distance_m": 231,
-      "est_walk_minutes": 4
+      "est_distance_m": 240,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 240,
+      "drive_distance_m": 346,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-280",
@@ -13322,8 +14710,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan berbumbung terus MRT Taman Mutiara",
-      "est_distance_m": 286,
-      "est_walk_minutes": 5
+      "est_distance_m": 360,
+      "est_walk_minutes": 5,
+      "walk_distance_m": 360,
+      "drive_distance_m": 2182,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-281",
@@ -13334,8 +14726,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus MRT Taman Connaught",
-      "est_distance_m": 258,
-      "est_walk_minutes": 4
+      "est_distance_m": 200,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 200,
+      "drive_distance_m": 387,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-282",
@@ -13348,8 +14744,12 @@
         "T410"
       ],
       "notes": "Bas pengantara MRT T410",
-      "est_distance_m": 1466,
-      "est_walk_minutes": null
+      "est_distance_m": 7339,
+      "est_walk_minutes": 34,
+      "walk_distance_m": 2666,
+      "drive_distance_m": 7339,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-283",
@@ -13362,8 +14762,12 @@
         "T410"
       ],
       "notes": "Bas T410",
-      "est_distance_m": 2456,
-      "est_walk_minutes": null
+      "est_distance_m": 2671,
+      "est_walk_minutes": 35,
+      "walk_distance_m": 2687,
+      "drive_distance_m": 2671,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
     },
     {
       "id": "lnk-284",
@@ -13374,8 +14778,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jambatan terus MRT Taman Suntex",
-      "est_distance_m": 238,
-      "est_walk_minutes": 4
+      "est_distance_m": 240,
+      "est_walk_minutes": 3,
+      "walk_distance_m": 240,
+      "drive_distance_m": 728,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-285",
@@ -13388,8 +14796,12 @@
         "T415"
       ],
       "notes": "Bas pengantara MRT T415",
-      "est_distance_m": 1439,
-      "est_walk_minutes": null
+      "est_distance_m": 2937,
+      "est_walk_minutes": 28,
+      "walk_distance_m": 2152,
+      "drive_distance_m": 2937,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-286",
@@ -13402,8 +14814,12 @@
         "T417"
       ],
       "notes": "Bas pengantara MRT T417",
-      "est_distance_m": 1464,
-      "est_walk_minutes": null
+      "est_distance_m": 3019,
+      "est_walk_minutes": 26,
+      "walk_distance_m": 2076,
+      "drive_distance_m": 3019,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": 12
     },
     {
       "id": "lnk-287",
@@ -13416,8 +14832,12 @@
         "KJ03"
       ],
       "notes": "Bas Smart Selangor KJ03",
-      "est_distance_m": 2138,
-      "est_walk_minutes": null
+      "est_distance_m": 3215,
+      "est_walk_minutes": 37,
+      "walk_distance_m": 2891,
+      "drive_distance_m": 3215,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-288",
@@ -13430,8 +14850,12 @@
         "T417"
       ],
       "notes": "Bas pengantara MRT T417",
-      "est_distance_m": 3030,
-      "est_walk_minutes": null
+      "est_distance_m": 4116,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4116,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
     },
     {
       "id": "lnk-289",
@@ -13442,8 +14866,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari KTM Serdang",
-      "est_distance_m": 569,
-      "est_walk_minutes": 10
+      "est_distance_m": 1846,
+      "est_walk_minutes": 10,
+      "walk_distance_m": 789,
+      "drive_distance_m": 1846,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-290",
@@ -13456,8 +14884,12 @@
         "T565"
       ],
       "notes": "Bas pengantara MRT T565",
-      "est_distance_m": 4142,
-      "est_walk_minutes": null
+      "est_distance_m": 8482,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8482,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 22
     },
     {
       "id": "lnk-291",
@@ -13470,8 +14902,12 @@
         "T569"
       ],
       "notes": "Bas pengantara MRT T569",
-      "est_distance_m": 6284,
-      "est_walk_minutes": null
+      "est_distance_m": 7469,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7469,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 17
     },
     {
       "id": "lnk-292",
@@ -13482,8 +14918,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Sungai Jernih",
-      "est_distance_m": 459,
-      "est_walk_minutes": 8
+      "est_distance_m": 554,
+      "est_walk_minutes": 7,
+      "walk_distance_m": 554,
+      "drive_distance_m": 4481,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-293",
@@ -13494,8 +14934,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Stadium Kajang",
-      "est_distance_m": 472,
-      "est_walk_minutes": 8
+      "est_distance_m": 602,
+      "est_walk_minutes": 8,
+      "walk_distance_m": 602,
+      "drive_distance_m": 1293,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-294",
@@ -13506,8 +14950,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari MRT Stadium Kajang",
-      "est_distance_m": 558,
-      "est_walk_minutes": 10
+      "est_distance_m": 1533,
+      "est_walk_minutes": 11,
+      "walk_distance_m": 787,
+      "drive_distance_m": 1533,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-295",
@@ -13520,8 +14968,12 @@
         "T450"
       ],
       "notes": "Bas pengantara MRT T450",
-      "est_distance_m": 10570,
-      "est_walk_minutes": null
+      "est_distance_m": 15805,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 15805,
+      "est_grab_minutes": 23,
+      "est_bus_minutes": 34
     },
     {
       "id": "lnk-296",
@@ -13534,8 +14986,12 @@
         "T450"
       ],
       "notes": "Bas pengantara MRT T450",
-      "est_distance_m": 10871,
-      "est_walk_minutes": null
+      "est_distance_m": 16471,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 16471,
+      "est_grab_minutes": 25,
+      "est_bus_minutes": 36
     },
     {
       "id": "lnk-297",
@@ -13548,8 +15004,12 @@
         "T462"
       ],
       "notes": "Bas pengantara MRT T462",
-      "est_distance_m": 4363,
-      "est_walk_minutes": null
+      "est_distance_m": 8481,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8481,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": 25
     },
     {
       "id": "lnk-298",
@@ -13562,8 +15022,12 @@
         "T462"
       ],
       "notes": "Bas pengantara MRT T462",
-      "est_distance_m": 4504,
-      "est_walk_minutes": null
+      "est_distance_m": 9966,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 9966,
+      "est_grab_minutes": 17,
+      "est_bus_minutes": 27
     },
     {
       "id": "lnk-299",
@@ -13576,8 +15040,12 @@
         "T460"
       ],
       "notes": "Bas pengantara MRT T460",
-      "est_distance_m": 4783,
-      "est_walk_minutes": null
+      "est_distance_m": 7173,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 7173,
+      "est_grab_minutes": 17,
+      "est_bus_minutes": 26
     },
     {
       "id": "lnk-300",
@@ -13590,8 +15058,12 @@
         "T462"
       ],
       "notes": "Bas pengantara MRT T462",
-      "est_distance_m": 4953,
-      "est_walk_minutes": null
+      "est_distance_m": 10230,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 10230,
+      "est_grab_minutes": 17,
+      "est_bus_minutes": 26
     },
     {
       "id": "lnk-301",
@@ -13604,8 +15076,12 @@
         "T460"
       ],
       "notes": "Bas T460",
-      "est_distance_m": 5601,
-      "est_walk_minutes": null
+      "est_distance_m": 9702,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 9702,
+      "est_grab_minutes": 17,
+      "est_bus_minutes": 26
     },
     {
       "id": "lnk-302",
@@ -13618,8 +15094,12 @@
         "T464"
       ],
       "notes": "Bas pengantara MRT T464",
-      "est_distance_m": 6149,
-      "est_walk_minutes": null
+      "est_distance_m": 10802,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 10802,
+      "est_grab_minutes": 20,
+      "est_bus_minutes": 30
     },
     {
       "id": "lnk-303",
@@ -13632,8 +15112,12 @@
         "KJ02"
       ],
       "notes": "Bas Smart Selangor KJ02",
-      "est_distance_m": 2296,
-      "est_walk_minutes": null
+      "est_distance_m": 4517,
+      "est_walk_minutes": 53,
+      "walk_distance_m": 4143,
+      "drive_distance_m": 4517,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-304",
@@ -13646,8 +15130,12 @@
         "F513"
       ],
       "notes": "Bas MyBAS F513",
-      "est_distance_m": 1763,
-      "est_walk_minutes": null
+      "est_distance_m": 3387,
+      "est_walk_minutes": 44,
+      "walk_distance_m": 3445,
+      "drive_distance_m": 3387,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": 14
     },
     {
       "id": "lnk-305",
@@ -13660,8 +15148,12 @@
         "F513"
       ],
       "notes": "Bas MyBAS F513",
-      "est_distance_m": 1987,
-      "est_walk_minutes": null
+      "est_distance_m": 4392,
+      "est_walk_minutes": 46,
+      "walk_distance_m": 3628,
+      "drive_distance_m": 4392,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": 19
     },
     {
       "id": "lnk-306",
@@ -13674,8 +15166,12 @@
         "F513"
       ],
       "notes": "Bas MyBAS F513",
-      "est_distance_m": 3359,
-      "est_walk_minutes": null
+      "est_distance_m": 6919,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6919,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 22
     },
     {
       "id": "lnk-307",
@@ -13686,8 +15182,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki terus dari KTM Seremban",
-      "est_distance_m": 134,
-      "est_walk_minutes": 2
+      "est_distance_m": 270,
+      "est_walk_minutes": 4,
+      "walk_distance_m": 270,
+      "drive_distance_m": 636,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-308",
@@ -13698,8 +15198,12 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Jalan kaki dari KTM Seremban",
-      "est_distance_m": 575,
-      "est_walk_minutes": 10
+      "est_distance_m": 925,
+      "est_walk_minutes": 11,
+      "walk_distance_m": 907,
+      "drive_distance_m": 925,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-309",
@@ -13712,8 +15216,12 @@
         "N70"
       ],
       "notes": "Bas BAS.MY Seremban N70",
-      "est_distance_m": 1546,
-      "est_walk_minutes": null
+      "est_distance_m": 2696,
+      "est_walk_minutes": 27,
+      "walk_distance_m": 2189,
+      "drive_distance_m": 2696,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 9
     },
     {
       "id": "lnk-310",
@@ -13726,8 +15234,12 @@
         "N54"
       ],
       "notes": "Bas BAS.MY Seremban N54",
-      "est_distance_m": 3745,
-      "est_walk_minutes": null
+      "est_distance_m": 5790,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 5790,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": 18
     },
     {
       "id": "lnk-311",
@@ -13740,8 +15252,12 @@
         "N54"
       ],
       "notes": "Bas BAS.MY Seremban N54",
-      "est_distance_m": 4883,
-      "est_walk_minutes": null
+      "est_distance_m": 6645,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6645,
+      "est_grab_minutes": 13,
+      "est_bus_minutes": 20
     },
     {
       "id": "lnk-312",
@@ -13755,8 +15271,12 @@
         "N52"
       ],
       "notes": "Bas BAS.MY Seremban N50 / N52",
-      "est_distance_m": 2012,
-      "est_walk_minutes": null
+      "est_distance_m": 2514,
+      "est_walk_minutes": 32,
+      "walk_distance_m": 2481,
+      "drive_distance_m": 2514,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 9
     },
     {
       "id": "lnk-313",
@@ -13771,8 +15291,12 @@
         "F300"
       ],
       "notes": "Bas BAS.MY N30A/N30B + F300",
-      "est_distance_m": 26619,
-      "est_walk_minutes": null
+      "est_distance_m": 31487,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 31487,
+      "est_grab_minutes": 39,
+      "est_bus_minutes": 54
     },
     {
       "id": "lnk-314",
@@ -13785,8 +15309,12 @@
         "GRAB"
       ],
       "notes": "E-hailing dari KTM Senawang",
-      "est_distance_m": 1979,
-      "est_walk_minutes": null
+      "est_distance_m": 2788,
+      "est_walk_minutes": 35,
+      "walk_distance_m": 2671,
+      "drive_distance_m": 2788,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
     },
     {
       "id": "lnk-315",
@@ -13799,8 +15327,12 @@
         "SPG2"
       ],
       "notes": "Bas Smart Selangor SPG2",
-      "est_distance_m": 4676,
-      "est_walk_minutes": null
+      "est_distance_m": 6763,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6763,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": 22
     },
     {
       "id": "lnk-316",
@@ -13813,8 +15345,12 @@
         "T57"
       ],
       "notes": "Bas T57",
-      "est_distance_m": 11763,
-      "est_walk_minutes": null
+      "est_distance_m": 15066,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 15066,
+      "est_grab_minutes": 26,
+      "est_bus_minutes": 38
     },
     {
       "id": "lnk-317",
@@ -13825,8 +15361,412 @@
       "access_mode": "walk",
       "route_codes": [],
       "notes": "Berhampiran KTM Pulau Sebang",
-      "est_distance_m": 541,
-      "est_walk_minutes": 9
+      "est_distance_m": 855,
+      "est_walk_minutes": 10,
+      "walk_distance_m": 847,
+      "drive_distance_m": 855,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-318",
+      "station_id": "stn-persiaran-klcc",
+      "station_name": "Persiaran KLCC",
+      "mall_id": "mall-ombak-klcc",
+      "mall_name": "Ombak KLCC",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "Akses terus dari MRT Persiaran KLCC (dibuka Ogos 2026)",
+      "est_distance_m": 140,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 140,
+      "drive_distance_m": 1460,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-319",
+      "station_id": "stn-ampang-park",
+      "station_name": "Ampang Park",
+      "mall_id": "mall-ombak-klcc",
+      "mall_name": "Ombak KLCC",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "Jalan kaki dari LRT/MRT Ampang Park ke Ombak KLCC",
+      "est_distance_m": 2866,
+      "est_walk_minutes": 11,
+      "walk_distance_m": 770,
+      "drive_distance_m": 2866,
+      "est_grab_minutes": 11,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-320",
+      "station_id": "stn-klcc",
+      "station_name": "KLCC",
+      "mall_id": "mall-ombak-klcc",
+      "mall_name": "Ombak KLCC",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "Jalan kaki melalui KLCC Park / Persiaran KLCC",
+      "est_distance_m": 3571,
+      "est_walk_minutes": 13,
+      "walk_distance_m": 978,
+      "drive_distance_m": 3571,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-321",
+      "station_id": "stn-segambut",
+      "station_name": "Segambut",
+      "mall_id": "mall-aeon-mall-kl-midtown",
+      "mall_name": "AEON Mall KL Midtown",
+      "access_mode": "feeder_bus",
+      "route_codes": [
+        "T821"
+      ],
+      "notes": "Bas T821 atau Grab dari KTM Segambut (dibuka Nov 2026)",
+      "est_distance_m": 1770,
+      "est_walk_minutes": 22,
+      "walk_distance_m": 1669,
+      "drive_distance_m": 1770,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": 10
+    },
+    {
+      "id": "lnk-322",
+      "station_id": "stn-semantan",
+      "station_name": "Semantan",
+      "mall_id": "mall-aeon-mall-kl-midtown",
+      "mall_name": "AEON Mall KL Midtown",
+      "access_mode": "feeder_bus",
+      "route_codes": [
+        "T821"
+      ],
+      "notes": "Bas pengantara T821 ke KL Metropolis / MITEC",
+      "est_distance_m": 6819,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 6819,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": 23
+    },
+    {
+      "id": "lnk-323",
+      "station_id": "stn-jalan-ipoh",
+      "station_name": "Jalan Ipoh",
+      "mall_id": "mall-aeon-mall-kl-midtown",
+      "mall_name": "AEON Mall KL Midtown",
+      "access_mode": "grab_drt",
+      "route_codes": [
+        "GRAB"
+      ],
+      "notes": "Grab dari MRT Jalan Ipoh ke AEON Mall KL Midtown",
+      "est_distance_m": 4821,
+      "est_walk_minutes": 36,
+      "walk_distance_m": 2742,
+      "drive_distance_m": 4821,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-324",
+      "station_id": "stn-putrajaya-sentral",
+      "station_name": "Putrajaya Sentral",
+      "mall_id": "mall-destina-putrajaya",
+      "mall_name": "Destina Putrajaya",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "Bersambung terus dengan Terminal Putrajaya Sentral MRT/ERL (dibuka Jul 2026)",
+      "est_distance_m": 140,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 140,
+      "drive_distance_m": 242,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-325",
+      "station_id": "stn-bu-11-bandar-utama-11",
+      "station_name": "BU 11 (Bandar Utama 11)",
+      "mall_id": "mall-the-capitol-bandar-utama",
+      "mall_name": "The Capitol (Bandar Utama)",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "Jambatan berbumbung terus ke LRT3 BU 11 (dibuka Nov 2026)",
+      "est_distance_m": 180,
+      "est_walk_minutes": 2,
+      "walk_distance_m": 180,
+      "drive_distance_m": 247,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-326",
+      "station_id": "stn-bandar-utama",
+      "station_name": "Bandar Utama",
+      "mall_id": "mall-the-capitol-bandar-utama",
+      "mall_name": "The Capitol (Bandar Utama)",
+      "access_mode": "feeder_bus",
+      "route_codes": [
+        "T811"
+      ],
+      "notes": "Bas T811 atau Grab dari MRT Bandar Utama",
+      "est_distance_m": 2663,
+      "est_walk_minutes": 30,
+      "walk_distance_m": 2377,
+      "drive_distance_m": 2663,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": 11
+    },
+    {
+      "id": "lnk-327",
+      "station_id": "stn-sunmed",
+      "station_name": "SunMed",
+      "mall_id": "mall-sunway-square-mall",
+      "mall_name": "Sunway Square Mall",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "Laluan pejalan kaki dari BRT SunMed ke Sunway Square (dibuka Dis 2025)",
+      "est_distance_m": 420,
+      "est_walk_minutes": 6,
+      "walk_distance_m": 420,
+      "drive_distance_m": 853,
+      "est_grab_minutes": 4,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-328",
+      "station_id": "stn-sunway-lagoon",
+      "station_name": "Sunway Lagoon",
+      "mall_id": "mall-sunway-square-mall",
+      "mall_name": "Sunway Square Mall",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "Jalan kaki melalui Canopy Walk Bandar Sunway",
+      "est_distance_m": 1948,
+      "est_walk_minutes": 15,
+      "walk_distance_m": 1165,
+      "drive_distance_m": 1948,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-329",
+      "station_id": "stn-semantan",
+      "station_name": "Semantan",
+      "mall_id": "mall-klgcc-mall",
+      "mall_name": "KLGCC Mall",
+      "access_mode": "shuttle",
+      "route_codes": [
+        "KLGCC Shuttle"
+      ],
+      "notes": "Bas ulang-alik KLGCC dari MRT Semantan Pintu A (dibuka Okt 2025)",
+      "est_distance_m": 4039,
+      "est_walk_minutes": 70,
+      "walk_distance_m": 5162,
+      "drive_distance_m": 4039,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": 15
+    },
+    {
+      "id": "lnk-330",
+      "station_id": "stn-phileo-damansara",
+      "station_name": "Phileo Damansara",
+      "mall_id": "mall-klgcc-mall",
+      "mall_name": "KLGCC Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [
+        "GRAB"
+      ],
+      "notes": "Grab singkat dari MRT Phileo Damansara",
+      "est_distance_m": 2590,
+      "est_walk_minutes": 87,
+      "walk_distance_m": 6675,
+      "drive_distance_m": 2590,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-331",
+      "station_id": "stn-pusat-bandar-damansara",
+      "station_name": "Pusat Bandar Damansara",
+      "mall_id": "mall-klgcc-mall",
+      "mall_name": "KLGCC Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [
+        "GRAB"
+      ],
+      "notes": "Grab dari MRT Pusat Bandar Damansara",
+      "est_distance_m": 2835,
+      "est_walk_minutes": 62,
+      "walk_distance_m": 4574,
+      "drive_distance_m": 2835,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-332",
+      "station_id": "stn-mutiara-damansara",
+      "station_name": "Mutiara Damansara",
+      "mall_id": "mall-hextar-world-empire-city",
+      "mall_name": "Hextar World at Empire City",
+      "access_mode": "feeder_bus",
+      "route_codes": [
+        "T809"
+      ],
+      "notes": "Bas T809 atau Grab dari MRT Mutiara Damansara (dibuka Nov 2025)",
+      "est_distance_m": 3539,
+      "est_walk_minutes": 32,
+      "walk_distance_m": 2439,
+      "drive_distance_m": 3539,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 17
+    },
+    {
+      "id": "lnk-333",
+      "station_id": "stn-bandar-utama",
+      "station_name": "Bandar Utama",
+      "mall_id": "mall-hextar-world-empire-city",
+      "mall_name": "Hextar World at Empire City",
+      "access_mode": "grab_drt",
+      "route_codes": [
+        "GRAB"
+      ],
+      "notes": "Grab dari MRT Bandar Utama",
+      "est_distance_m": 4644,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 4644,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-334",
+      "station_id": "stn-sungai-buloh",
+      "station_name": "Sungai Buloh",
+      "mall_id": "mall-coalfields-retail-park",
+      "mall_name": "Coalfields Retail Park",
+      "access_mode": "feeder_bus",
+      "route_codes": [
+        "T155"
+      ],
+      "notes": "Bas T155 atau Grab dari MRT/KTM Sungai Buloh (dibuka Ogos 2026)",
+      "est_distance_m": 15898,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 15898,
+      "est_grab_minutes": 22,
+      "est_bus_minutes": 32
+    },
+    {
+      "id": "lnk-335",
+      "station_id": "stn-semantan",
+      "station_name": "Semantan",
+      "mall_id": "mall-steppes-mont-kiara",
+      "mall_name": "Steppes @ Mont Kiara",
+      "access_mode": "feeder_bus",
+      "route_codes": [
+        "T852"
+      ],
+      "notes": "Bas T852 atau Grab dari MRT Semantan (dibuka Jun 2026)",
+      "est_distance_m": 8300,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 8300,
+      "est_grab_minutes": 16,
+      "est_bus_minutes": 25
+    },
+    {
+      "id": "lnk-336",
+      "station_id": "stn-segambut",
+      "station_name": "Segambut",
+      "mall_id": "mall-steppes-mont-kiara",
+      "mall_name": "Steppes @ Mont Kiara",
+      "access_mode": "grab_drt",
+      "route_codes": [
+        "GRAB"
+      ],
+      "notes": "Grab singkat dari KTM Segambut ke Mont Kiara",
+      "est_distance_m": 2832,
+      "est_walk_minutes": 36,
+      "walk_distance_m": 2758,
+      "drive_distance_m": 2832,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-337",
+      "station_id": "stn-ampang",
+      "station_name": "Ampang",
+      "mall_id": "mall-the-campus-ampang",
+      "mall_name": "The Campus Ampang",
+      "access_mode": "grab_drt",
+      "route_codes": [
+        "GRAB"
+      ],
+      "notes": "Grab singkat dari LRT Ampang",
+      "est_distance_m": 2965,
+      "est_walk_minutes": 27,
+      "walk_distance_m": 2116,
+      "drive_distance_m": 2965,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-338",
+      "station_id": "stn-jelatek",
+      "station_name": "Jelatek",
+      "mall_id": "mall-the-campus-ampang",
+      "mall_name": "The Campus Ampang",
+      "access_mode": "grab_drt",
+      "route_codes": [
+        "GRAB"
+      ],
+      "notes": "Grab dari LRT Jelatek",
+      "est_distance_m": 3711,
+      "est_walk_minutes": 50,
+      "walk_distance_m": 3905,
+      "drive_distance_m": 3711,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-339",
+      "station_id": "stn-metro-prima",
+      "station_name": "Metro Prima",
+      "mall_id": "mall-the-beat-kiara-bay",
+      "mall_name": "The Beat at Kiara Bay",
+      "access_mode": "feeder_bus",
+      "route_codes": [
+        "T152"
+      ],
+      "notes": "Bas pengantara T152 atau Grab dari MRT Metro Prima",
+      "est_distance_m": 3676,
+      "est_walk_minutes": 29,
+      "walk_distance_m": 2306,
+      "drive_distance_m": 3676,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": 16
+    },
+    {
+      "id": "lnk-340",
+      "station_id": "stn-kepong-baru",
+      "station_name": "Kepong Baru",
+      "mall_id": "mall-the-beat-kiara-bay",
+      "mall_name": "The Beat at Kiara Bay",
+      "access_mode": "grab_drt",
+      "route_codes": [
+        "GRAB"
+      ],
+      "notes": "Grab singkat dari MRT Kepong Baru",
+      "est_distance_m": 2634,
+      "est_walk_minutes": 27,
+      "walk_distance_m": 2101,
+      "drive_distance_m": 2634,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
     }
   ]
 }

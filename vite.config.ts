@@ -40,9 +40,12 @@ function pwaOfflinePlugin(): Plugin {
       }
 
       const sortedUrls = Array.from(urls).sort();
+      const dataJsonPath = path.join(distDir, "data", "klang_valley_malls_transit.json");
+      const dataBytes = fs.existsSync(dataJsonPath) ? fs.readFileSync(dataJsonPath) : Buffer.alloc(0);
       const hash = crypto
         .createHash("sha256")
         .update(sortedUrls.join("|"))
+        .update(dataBytes)
         .digest("hex")
         .slice(0, 10);
 

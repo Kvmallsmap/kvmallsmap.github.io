@@ -147,14 +147,20 @@ export class RapidKLMapController {
       pinchSvgAnchor = this.clientToSvg(midX, midY, pinchVb0);
       moved = true;
       this.suppressClick = true;
+      this.hideTooltip();
+      this.callbacks.onClear();
     };
+
+    let dismissedOnDrag = false;
 
     this.svg.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      this.hideTooltip();
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
       if (pointers.size === 1) {
         moved = false;
+        dismissedOnDrag = false;
         this.suppressClick = false;
         panStart = [e.clientX, e.clientY];
         vb0 = [...this.vb];
@@ -190,11 +196,18 @@ export class RapidKLMapController {
 
       if (pointers.size === 1) {
         const distPx = Math.hypot(e.clientX - panStart[0], e.clientY - panStart[1]);
-        if (distPx > 6) {
+        const dragSlop = e.pointerType === "mouse" ? 6 : 14;
+        if (distPx > dragSlop) {
           moved = true;
           this.suppressClick = true;
+          this.hideTooltip();
           if (!this.svg.hasPointerCapture(e.pointerId)) {
             try { this.svg.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+          }
+          // When user actively pans away to browse another station, dismiss previous station dialog
+          if (!dismissedOnDrag && distPx > 32) {
+            dismissedOnDrag = true;
+            this.callbacks.onClear();
           }
         }
         if (moved) {
@@ -247,6 +260,7 @@ export class RapidKLMapController {
     this.svg.addEventListener("gesturechange", (e) => e.preventDefault());
 
     this.svg.addEventListener("click", () => {
+      this.hideTooltip();
       if (!this.suppressClick && !moved) this.callbacks.onClear();
     });
 
@@ -254,6 +268,7 @@ export class RapidKLMapController {
       "wheel",
       (e) => {
         e.preventDefault();
+        this.hideTooltip();
         const factor = e.deltaY > 0 ? 1.16 : 0.86;
         const [mx, my] = this.clientToSvg(e.clientX, e.clientY);
         this.zoomBy(factor, mx, my);
@@ -262,7 +277,12 @@ export class RapidKLMapController {
     );
   }
 
-  private showTip(e: MouseEvent, html: string) {
+  public hideTooltip() {
+    this.tooltip.classList.add("hidden");
+  }
+
+  private showTip(e: PointerEvent, html: string) {
+    if (e.pointerType !== "mouse") return;
     this.tooltip.innerHTML = html;
     this.tooltip.classList.remove("hidden");
     const rect = this.stage.getBoundingClientRect();
@@ -282,6 +302,7 @@ export class RapidKLMapController {
     lineColorMap: Map<string, string>
   ) {
     this.lastRenderArgs = [state, linksByStation, walkableStationIds, stationsMap, lineColorMap];
+    this.hideTooltip();
     this.gDim.innerHTML = "";
     this.gStations.innerHTML = "";
     this.gActive.innerHTML = "";
@@ -383,15 +404,16 @@ export class RapidKLMapController {
         sLinks.length > 0
           ? `${sLinks.length} mall terdekat${walkCnt > 0 ? ` (${walkCnt} jalan kaki)` : ""}`
           : "Tiada mall tersenarai";
-      g.addEventListener("mousemove", (e) =>
+      g.addEventListener("pointermove", (e) =>
         this.showTip(
           e,
           `<strong>Stesen ${s.name}</strong><br/><span style="opacity:0.75">${tipSub}</span>`
         )
       );
-      g.addEventListener("mouseleave", () => this.tooltip.classList.add("hidden"));
+      g.addEventListener("pointerleave", () => this.hideTooltip());
       g.addEventListener("click", (e) => {
         e.stopPropagation();
+        this.hideTooltip();
         if (this.suppressClick) return;
         this.callbacks.onSelectStation(s.id);
       });

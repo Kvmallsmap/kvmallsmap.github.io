@@ -3,10 +3,10 @@ export type MallCategory = "mall" | "hypermarket" | "attraction" | "hub";
 export type AccessBucket = "walk" | "bus" | "grab";
 
 /**
- * Threshold (~500m, padded to 550m to include major covered skywalks like
- * Mid Valley 509m, Sunway Pyramid 506m, Summit USJ 518m, Sunway Velocity 537m).
+ * Threshold (~700m real footpath distance, padded slightly to 750m to include
+ * nearby ~9-10 min walkable malls along covered walkways & crossings).
  */
-export const WALK_THRESHOLD_M = 550;
+export const WALK_THRESHOLD_M = 750;
 
 export interface TransitLine {
   id: string;
@@ -61,7 +61,11 @@ export interface StationMallLink {
   route_codes: string[];
   notes: string;
   est_distance_m?: number;
+  walk_distance_m?: number | null;
+  drive_distance_m?: number | null;
   est_walk_minutes?: number | null;
+  est_grab_minutes?: number | null;
+  est_bus_minutes?: number | null;
 }
 
 export interface TransitMallsDataset {
@@ -71,6 +75,7 @@ export interface TransitMallsDataset {
     plain_size: [number, number];
     counts: Record<string, unknown>;
     geocoding?: Record<string, number>;
+    routing?: Record<string, unknown>;
   };
   lines: TransitLine[];
   stations: Station[];
@@ -94,6 +99,7 @@ export interface AccessClassification {
   shortBadge: string;
   subNote: string;
   mapLabel: string;
+  displayDistM?: number;
   travelMode: "walking" | "transit" | "driving";
 }
 
@@ -103,7 +109,7 @@ export const BUCKET_COLOR: Record<AccessBucket, string> = {
   grab: "#d97706",
 };
 
-export function fmtDist(m?: number): string {
+export function fmtDist(m?: number | null): string {
   if (m == null) return "";
   return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
 }
@@ -112,14 +118,16 @@ function formatBusCodes(codes: string[]): string {
   if (!codes.length) return "Bas";
   const shown = codes.slice(0, 2);
   const first = shown[0];
-  const needsPrefix = !/^(GOKL|Free|Go |Shuttle|Bas )/i.test(first);
+  const needsPrefix = !/^(GOKL|Free|Go |Shuttle|Bas |KLGCC)/i.test(first);
   const joined = shown.join(" / ") + (codes.length > 2 ? ` +${codes.length - 2}` : "");
   return needsPrefix ? `Bas ${joined}` : joined;
 }
 
 export function classifyLink(link: StationMallLink): AccessClassification {
-  const dist = link.est_distance_m ?? 9999;
-  const distStr = link.est_distance_m != null ? fmtDist(link.est_distance_m) : "";
+  const walkDist = link.walk_distance_m ?? link.est_distance_m ?? 9999;
+  const driveDist = link.drive_distance_m ?? link.est_distance_m ?? 9999;
+  const grabMin = link.est_grab_minutes ?? Math.max(3, Math.round(driveDist / 420));
+  const busMin = link.est_bus_minutes ?? Math.max(grabMin + 3, Math.round(grabMin * 1.4 + 2));
 
   if (link.access_mode === "grab_drt") {
     const hasDrt = link.route_codes.some((c) => c.toUpperCase().includes("DRT"));
@@ -129,14 +137,15 @@ export function classifyLink(link: StationMallLink): AccessClassification {
       color: BUCKET_COLOR.grab,
       dash: "5,3",
       shortBadge: badge,
-      subNote: "E-hailing / DRT",
-      mapLabel: distStr ? `${badge} · ${distStr}` : badge,
+      subNote: `~${grabMin} min Grab`,
+      mapLabel: `${badge} · ~${grabMin} min`,
+      displayDistM: driveDist,
       travelMode: "driving",
     };
   }
 
-  if (dist <= WALK_THRESHOLD_M) {
-    const walkMin = link.est_walk_minutes ?? Math.max(1, Math.round(dist / 78));
+  if (walkDist <= WALK_THRESHOLD_M) {
+    const walkMin = link.est_walk_minutes ?? Math.max(1, Math.round(walkDist / 78));
     const busExtra = link.route_codes.length ? ` · atau ${formatBusCodes(link.route_codes)}` : "";
     return {
       bucket: "walk",
@@ -144,7 +153,8 @@ export function classifyLink(link: StationMallLink): AccessClassification {
       dash: "",
       shortBadge: `~${walkMin} min jalan`,
       subNote: `Jalan kaki${busExtra}`,
-      mapLabel: distStr ? `Jalan ${distStr}` : "Jalan kaki",
+      mapLabel: `Jalan ${fmtDist(walkDist)} · ~${walkMin} min`,
+      displayDistM: walkDist,
       travelMode: "walking",
     };
   }
@@ -161,30 +171,27 @@ export function classifyLink(link: StationMallLink): AccessClassification {
         ? link.route_codes.join(" / ")
         : "Shuttle"
       : formatBusCodes(link.route_codes);
-    const sub = isShuttle
-      ? "Bas Shuttle"
-      : link.access_mode === "trunk_bus"
-      ? "Bas Utama"
-      : "Bas Pengantara";
     return {
       bucket: "bus",
       color: BUCKET_COLOR.bus,
       dash: "5,3",
       shortBadge: badge,
-      subNote: sub,
-      mapLabel: distStr ? `${badge} · ${distStr}` : badge,
+      subNote: `~${busMin} min bas · ~${grabMin} min Grab`,
+      mapLabel: `${badge} · ~${busMin} min`,
+      displayDistM: driveDist,
       travelMode: "transit",
     };
   }
 
-  const walkMin = Math.max(7, Math.round(dist / 78));
+  const walkMin = link.est_walk_minutes ?? Math.max(10, Math.round(walkDist / 78));
   return {
     bucket: "grab",
     color: BUCKET_COLOR.grab,
     dash: "4,3",
     shortBadge: "Grab",
-    subNote: dist <= 900 ? `atau ~${walkMin} min jalan` : "Bas / Grab disyorkan",
-    mapLabel: distStr ? `Grab · ${distStr}` : "Grab",
+    subNote: walkDist <= 1050 ? `~${grabMin} min Grab · atau ~${walkMin} min jalan` : `~${grabMin} min Grab`,
+    mapLabel: `Grab · ~${grabMin} min`,
+    displayDistM: driveDist,
     travelMode: "driving",
   };
 }

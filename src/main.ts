@@ -2,7 +2,7 @@ import "./styles.css";
 import { GeoMapController } from "./geoMap";
 import type { GeoFeatureCollection } from "./geoMap";
 import { RAPIDKL_DEFAULT_VB, RapidKLMapController } from "./schematicMap";
-import { LINE_SEQS, classifyLink, fmtDist } from "./types";
+import { LINE_SEQS, WALK_THRESHOLD_M, classifyLink, fmtDist } from "./types";
 import type {
   AccessBucket,
   AppState,
@@ -20,6 +20,14 @@ function haversineM(lat1: number, lon1: number, lat2: number, lon2: number): num
   const dl = ((lon2 - lon1) * Math.PI) / 180;
   const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+function normSearch(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/['’`]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
 const ICONS: Record<AccessBucket, string> = {
@@ -57,11 +65,16 @@ async function boot() {
     linksByMall.get(l.mall_id)!.push(l);
     if (classifyLink(l).bucket === "walk") walkableStationIds.add(l.station_id);
   }
+  const sortDist = (l: StationMallLink) => classifyLink(l).displayDistM ?? l.est_distance_m ?? 99999;
   for (const list of linksByStation.values()) {
-    list.sort((a, b) => (a.est_distance_m ?? 99999) - (b.est_distance_m ?? 99999));
+    list.sort((a, b) => sortDist(a) - sortDist(b));
   }
   for (const list of linksByMall.values()) {
-    list.sort((a, b) => (a.est_distance_m ?? 99999) - (b.est_distance_m ?? 99999));
+    list.sort((a, b) => {
+      const aw = classifyLink(a).bucket === "walk" ? 0 : 1;
+      const bw = classifyLink(b).bucket === "walk" ? 0 : 1;
+      return aw !== bw ? aw - bw : sortDist(a) - sortDist(b);
+    });
   }
 
   const state: AppState = {
@@ -109,9 +122,27 @@ async function boot() {
     onClear: clearSelection,
   });
 
+  function hideAllTooltips() {
+    rklCtrl.hideTooltip();
+    geoCtrl?.hideTooltip();
+  }
+
   function selectStation(stationId: string, highlightMallId: string | null = null, focusMap = true) {
     const s = stationsMap.get(stationId);
     if (!s) return;
+    hideAllTooltips();
+
+    // If user picked a specific non-walkable mall from search while Walk-Only filter is ON, turn off filter so mall is visible
+    if (highlightMallId && state.walkOnly) {
+      const stnLinks = linksByStation.get(stationId) || [];
+      const targetLink = stnLinks.find((l) => l.mall_id === highlightMallId);
+      if (targetLink && classifyLink(targetLink).bucket !== "walk") {
+        state.walkOnly = false;
+        btnWalkOnly.classList.remove("active");
+        btnWalkOnly.setAttribute("aria-pressed", "false");
+      }
+    }
+
     state.selectedStationId = stationId;
     state.highlightMallId = highlightMallId;
     hintPill.classList.add("hidden");
@@ -136,6 +167,7 @@ async function boot() {
   }
 
   function highlightMall(mallId: string) {
+    hideAllTooltips();
     state.highlightMallId = state.highlightMallId === mallId ? null : mallId;
     render();
     if (state.highlightMallId) {
@@ -149,6 +181,7 @@ async function boot() {
   }
 
   function clearSelection() {
+    hideAllTooltips();
     if (!state.selectedStationId) return;
     state.selectedStationId = null;
     state.highlightMallId = null;
@@ -170,10 +203,9 @@ async function boot() {
 
   function renderMallRow(station: Station, link: StationMallLink, mall: Mall): string {
     const cls = classifyLink(link);
-    const distStr = fmtDist(link.est_distance_m);
+    const distStr = fmtDist(cls.displayDistM ?? link.est_distance_m);
     const isHi = state.highlightMallId === mall.id;
     const gmapsDir = `https://www.google.com/maps/dir/?api=1&origin=${station.lat},${station.lng}&destination=${mall.lat},${mall.lng}&travelmode=${cls.travelMode}`;
-    const wazeUrl = `https://waze.com/ul?ll=${mall.lat},${mall.lng}&navigate=yes`;
 
     return `
       <div class="mall-row ${isHi ? "highlighted" : ""}" data-mall-id="${mall.id}" role="button" tabindex="0">
@@ -190,7 +222,6 @@ async function boot() {
         </div>
         <div class="mall-nav">
           <a href="${gmapsDir}" target="_blank" rel="noopener" class="nav-link" title="Arah Google Maps dari stesen ke mall">Maps ↗</a>
-          <a href="${wazeUrl}" target="_blank" rel="noopener" class="nav-link" title="Buka lokasi dalam Waze">Waze ↗</a>
         </div>
       </div>
     `;
@@ -199,6 +230,7 @@ async function boot() {
   function renderPopup() {
     if (!state.selectedStationId) {
       popupEl.classList.add("hidden");
+      popupEl.removeAttribute("data-station-id");
       popupEl.innerHTML = "";
       return;
     }
@@ -232,7 +264,7 @@ async function boot() {
         <div>
           <div class="group-heading group-walk">
             ${ICONS.walk.replace(/19/g, "14")}
-            <span>Jalan Kaki (sekitar 500m) · ${walkLinks.length}</span>
+            <span>Jalan Kaki (sekitar 700m) · ${walkLinks.length}</span>
           </div>
           <div class="mall-stack">
             ${walkLinks
@@ -250,7 +282,7 @@ async function boot() {
         <div>
           <div class="group-heading group-far">
             ${ICONS.bus.replace(/19/g, "14")}
-            <span>Bas / Grab (&gt; 500m) · ${farLinks.length}</span>
+            <span>Bas / Grab (&gt; 700m) · ${farLinks.length}</span>
           </div>
           <div class="mall-stack">
             ${farLinks
@@ -265,14 +297,14 @@ async function boot() {
 
     if (!walkLinks.length && !farLinks.length) {
       const nearestMalls = db.malls
-        .map((m) => ({ m, d: Math.round(haversineM(s.lat, s.lng, m.lat, m.lng)) }))
+        .map((m) => ({ m, d: Math.round(haversineM(s.lat, s.lng, m.lat, m.lng) * 1.32) }))
         .sort((a, b) => a.d - b.d)
         .slice(0, 2);
       bodyHtml = `
         <div style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;">
           ${
             state.walkOnly && allLinks.length > 0
-              ? `Tiada mall jarak jalan kaki (≤500m) di stesen ini. Matikan penapis <strong>Jalan Kaki</strong> untuk melihat ${allLinks.length} mall dengan bas/Grab.`
+              ? `Tiada mall jarak jalan kaki (≤700m) di stesen ini. Matikan penapis <strong>Jalan Kaki</strong> untuk melihat ${allLinks.length} mall dengan bas/Grab.`
               : `Tiada mall tersenarai terus di stesen ini. Mall paling hampir mengikut GPS:`
           }
         </div>
@@ -289,11 +321,14 @@ async function boot() {
                         station_name: s.name,
                         mall_id: m.id,
                         mall_name: m.name,
-                        access_mode: d <= 550 ? "walk" : "grab_drt",
+                        access_mode: d <= WALK_THRESHOLD_M ? "walk" : "grab_drt",
                         route_codes: [],
                         notes: "",
                         est_distance_m: d,
-                        est_walk_minutes: d <= 550 ? Math.max(1, Math.round(d / 78)) : null,
+                        walk_distance_m: d <= 2000 ? d : null,
+                        drive_distance_m: d,
+                        est_walk_minutes: d <= WALK_THRESHOLD_M ? Math.max(1, Math.round(d / 78)) : null,
+                        est_grab_minutes: Math.max(3, Math.round(d / 420)),
                       },
                       m
                     )
@@ -314,6 +349,8 @@ async function boot() {
         ? `Dulu dikenali sebagai ${s.alias_2025}`
         : `Laluan ${s.line_codes.join(", ")}`;
 
+    const prevStationId = popupEl.dataset.stationId;
+    popupEl.dataset.stationId = s.id;
     popupEl.innerHTML = `
       <div class="popup-head">
         <div style="min-width:0;">
@@ -334,6 +371,10 @@ async function boot() {
       </div>
     `;
     popupEl.classList.remove("hidden");
+    const bodyEl = popupEl.querySelector<HTMLElement>(".popup-body");
+    if (bodyEl && prevStationId !== s.id) {
+      bodyEl.scrollTop = 0;
+    }
 
     popupEl.querySelector("#popup-close")?.addEventListener("click", clearSelection);
     popupEl.querySelector<HTMLButtonElement>("#hop-prev")?.addEventListener("click", (e) => {
@@ -357,23 +398,55 @@ async function boot() {
         }
       });
     });
+
+    if (state.highlightMallId) {
+      const hiRow = popupEl.querySelector<HTMLElement>(`[data-mall-id="${state.highlightMallId}"]`);
+      hiRow?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   function renderSearchDropdown(query: string) {
-    const q = query.trim().toLowerCase();
-    if (!q) {
+    const qNorm = normSearch(query);
+    if (!qNorm) {
       searchResultsEl.classList.add("hidden");
       searchResultsEl.innerHTML = "";
       return;
     }
 
+    const tokens = qNorm.split(/\s+/).filter(Boolean);
+    const qCompact = qNorm.replace(/\s+/g, "");
+
+    const wordStartMatch = (text: string, tok: string) =>
+      text.split(" ").some((w) => w.startsWith(tok));
+
+    const scoreMatch = (primary: string, extra: string): number => {
+      const pNorm = normSearch(primary);
+      const eNorm = normSearch(extra);
+      const allNorm = `${pNorm} ${eNorm}`.trim();
+      const allCompact = pNorm.replace(/\s+/g, "");
+
+      if (pNorm.startsWith(qNorm)) return 0;
+      if (tokens.every((t) => wordStartMatch(pNorm, t))) return 1;
+      if (pNorm.includes(qNorm) || tokens.every((t) => pNorm.includes(t))) return 2;
+      if (qCompact.length >= 2 && allCompact.includes(qCompact)) return 2;
+      if (tokens.every((t) => wordStartMatch(allNorm, t))) return 3;
+      return -1;
+    };
+
     const stnHits = db.stations
-      .filter((s) => `${s.name} ${s.alias_2025 || ""}`.toLowerCase().includes(q))
-      .slice(0, 6);
+      .map((s) => ({ s, score: scoreMatch(s.name, s.alias_2025 || "") }))
+      .filter((x) => x.score >= 0)
+      .sort((a, b) => a.score - b.score || a.s.name.localeCompare(b.s.name))
+      .map((x) => x.s);
 
     const mallHits = db.malls
-      .filter((m) => `${m.name} ${m.brand_chain || ""} ${m.district}`.toLowerCase().includes(q))
-      .slice(0, 8);
+      .map((m) => ({
+        m,
+        score: scoreMatch(m.name, `${m.brand_chain || ""} ${m.district}`),
+      }))
+      .filter((x) => x.score >= 0)
+      .sort((a, b) => a.score - b.score || a.m.name.localeCompare(b.m.name))
+      .map((x) => x.m);
 
     if (!stnHits.length && !mallHits.length) {
       searchResultsEl.innerHTML = `<div style="padding:12px;font-size:12.5px;color:var(--ink-muted);text-align:center;">Tiada stesen atau mall sepadan.</div>`;
@@ -381,35 +454,47 @@ async function boot() {
       return;
     }
 
-    searchResultsEl.innerHTML = [
-      ...stnHits.map((s) => {
-        const cnt = (linksByStation.get(s.id) || []).length;
-        return `
-          <button class="search-item" role="option" data-pick-stn="${s.id}">
-            <div style="min-width:0;">
-              <div class="search-item-title">${escHtml(s.name)}</div>
-              <div class="search-item-sub">Laluan ${s.line_codes.join(", ")} · ${cnt} mall terdekat</div>
-            </div>
-            <span class="search-kind">Stesen</span>
-          </button>`;
-      }),
-      ...mallHits.map((m) => {
-        const bestLink = (linksByMall.get(m.id) || [])[0];
-        const cls = bestLink ? classifyLink(bestLink) : null;
-        const sub = bestLink
-          ? `Stesen ${bestLink.station_name} · ${cls!.mapLabel}`
-          : m.district;
-        return `
-          <button class="search-item" role="option" data-pick-mall="${m.id}" data-pick-stn="${bestLink?.station_id || ""}">
-            <div style="min-width:0;">
-              <div class="search-item-title">${escHtml(m.name)}</div>
-              <div class="search-item-sub">${escHtml(sub)}</div>
-            </div>
-            <span class="search-kind">Mall</span>
-          </button>`;
-      }),
-    ].join("");
+    const parts: string[] = [];
+    if (stnHits.length) {
+      parts.push(`<div class="search-group-label">Stesen (${stnHits.length})</div>`);
+      parts.push(
+        ...stnHits.map((s) => {
+          const cnt = (linksByStation.get(s.id) || []).length;
+          return `
+            <button class="search-item" role="option" data-pick-stn="${s.id}">
+              <div style="min-width:0;">
+                <div class="search-item-title">${escHtml(s.name)}</div>
+                <div class="search-item-sub">Laluan ${s.line_codes.join(", ")} · ${cnt} mall terdekat</div>
+              </div>
+              <span class="search-kind">Stesen</span>
+            </button>`;
+        })
+      );
+    }
 
+    if (mallHits.length) {
+      parts.push(`<div class="search-group-label">Mall (${mallHits.length})</div>`);
+      parts.push(
+        ...mallHits.map((m) => {
+          const bestLink = (linksByMall.get(m.id) || [])[0];
+          const cls = bestLink ? classifyLink(bestLink) : null;
+          const sub = bestLink
+            ? `Stesen ${bestLink.station_name} · ${cls!.mapLabel}`
+            : m.district;
+          return `
+            <button class="search-item" role="option" data-pick-mall="${m.id}" data-pick-stn="${bestLink?.station_id || ""}">
+              <div style="min-width:0;">
+                <div class="search-item-title">${escHtml(m.name)}</div>
+                <div class="search-item-sub">${escHtml(sub)}</div>
+              </div>
+              <span class="search-kind">Mall</span>
+            </button>`;
+        })
+      );
+    }
+
+    searchResultsEl.innerHTML = parts.join("");
+    searchResultsEl.scrollTop = 0;
     searchResultsEl.classList.remove("hidden");
 
     searchResultsEl.querySelectorAll<HTMLElement>("[data-pick-stn]").forEach((btn) => {
@@ -447,6 +532,7 @@ async function boot() {
     renderSearchDropdown(searchInput.value);
   });
   searchInput.addEventListener("focus", () => {
+    hideAllTooltips();
     if (searchInput.value.trim()) renderSearchDropdown(searchInput.value);
   });
   clearSearchBtn.onclick = () => {
@@ -507,6 +593,7 @@ async function boot() {
 
   // View Switcher (Peta Rasmi RapidKL <-> Peta GPS)
   const setViewMode = (mode: "rapidkl" | "geo") => {
+    hideAllTooltips();
     state.viewMode = mode;
     btnRapidkl.classList.toggle("active", mode === "rapidkl");
     btnRapidkl.setAttribute("aria-selected", String(mode === "rapidkl"));
