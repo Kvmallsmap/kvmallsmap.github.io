@@ -37,6 +37,9 @@ npm run dev      # Pratonton tempatan
 npm run build    # Binaan produksi ke folder dist/
 ```
 
-### Deploy Percuma
+### Deploy Percuma & Sokongan PWA (Offline)
+- Aplikasi ini ialah **Progressive Web App (PWA)** — selepas dilancarkan melalui HTTPS (GitHub Pages / Vercel / Netlify), pengguna boleh tekan **"Pasang App"** (Android / Desktop) atau **Share → Add to Home Screen** (iOS Safari).
+- Peta rasmi RapidKL V2 dan keseluruhan pangkalan data 153 stesen & 219 mall di-cache secara automatik melalui Service Worker (`sw.js`) supaya tetap boleh dibuka **tanpa sambungan internet** (termasuk di stesen MRT bawah tanah).
 - **GitHub Pages:** Pergi ke **Settings → Pages → Source: GitHub Actions**. Setiap `push` ke `main` akan dibina dan diterbitkan secara automatik melalui `.github/workflows/deploy.yml`.
 - **Vercel / Netlify / Cloudflare Pages:** Import terus repositori ini (Build command: `npm run build`, Output directory: `dist`).
+- **Tukar ke APK Android (pilihan):** Masukkan URL laman PWA yang sudah *live* ke [PWABuilder](https://www.pwabuilder.com/) untuk menjana pakej `.apk` / `.aab` tanpa mengubah kod.
