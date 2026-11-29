@@ -13,14 +13,14 @@
     ],
     "counts": {
       "lines": 13,
-      "stations": 153,
+      "stations": 159,
       "malls": 231,
-      "station_mall_links": 340
+      "station_mall_links": 358
     },
     "geocoding": {
-      "stations_geocoded": 153,
-      "stations_gtfs_rapidkl": 112,
-      "stations_gtfs_ktmb": 21,
+      "stations_geocoded": 159,
+      "stations_gtfs_rapidkl": 116,
+      "stations_gtfs_ktmb": 23,
       "stations_osm_nominatim": 16,
       "stations_official_verified": 4,
       "malls_osm_nominatim": 231,
@@ -38,7 +38,7 @@
       "osm_building_pins_verified": 46,
       "osm_station_pins_verified": 15
     },
-    "last_updated": "2026-11-28",
+    "last_updated": "2026-11-29",
     "data_sources": [
       "RapidKL / APAD Integrated Transit Map V2 (schematic rail map background)",
       "Transit Map Malls Edition 2025 HD (initial station-mall curation)",
@@ -4188,6 +4188,162 @@
       "lat": 2.4638,
       "lng": 102.2266,
       "geo_source": "official_verified"
+    },
+    {
+      "id": "stn-serdang-raya-selatan",
+      "name": "Serdang Raya Selatan",
+      "alias_2025": null,
+      "line_codes": [
+        "12"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "plain_xy": [
+        2603.0,
+        3302.0
+      ],
+      "lat": 3.028463,
+      "lng": 101.707514,
+      "geo_source": "GTFS_RapidKL",
+      "plain_norm": [
+        0.72872,
+        0.64707
+      ],
+      "hd_xy": [
+        2350,
+        2982
+      ]
+    },
+    {
+      "id": "stn-pandan-jaya",
+      "name": "Pandan Jaya",
+      "alias_2025": null,
+      "line_codes": [
+        "3"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "plain_xy": [
+        3125.4,
+        1675.0
+      ],
+      "lat": 3.13014,
+      "lng": 101.73912,
+      "geo_source": "GTFS_RapidKL",
+      "plain_norm": [
+        0.87497,
+        0.32824
+      ],
+      "hd_xy": [
+        2822,
+        1513
+      ]
+    },
+    {
+      "id": "stn-kuang",
+      "name": "Kuang",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "plain_xy": [
+        548.0,
+        1354.0
+      ],
+      "lat": 3.25827,
+      "lng": 101.55479,
+      "geo_source": "GTFS_KTMB",
+      "plain_norm": [
+        0.15342,
+        0.26533
+      ],
+      "hd_xy": [
+        495,
+        1223
+      ]
+    },
+    {
+      "id": "stn-kayu-ara",
+      "name": "Kayu Ara",
+      "alias_2025": null,
+      "line_codes": [
+        "11"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "plain_xy": [
+        662.4,
+        2190.0
+      ],
+      "lat": 3.13472,
+      "lng": 101.61667,
+      "geo_source": "GTFS_RapidKL",
+      "plain_norm": [
+        0.18544,
+        0.42916
+      ],
+      "hd_xy": [
+        598,
+        1978
+      ]
+    },
+    {
+      "id": "stn-kerjaya",
+      "name": "Kerjaya",
+      "alias_2025": null,
+      "line_codes": [
+        "11"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "plain_xy": [
+        512.0,
+        3074.0
+      ],
+      "lat": 3.08222,
+      "lng": 101.56194,
+      "geo_source": "GTFS_RapidKL",
+      "plain_norm": [
+        0.14334,
+        0.60239
+      ],
+      "hd_xy": [
+        462,
+        2776
+      ]
+    },
+    {
+      "id": "stn-ukm",
+      "name": "UKM",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2672,
+        2909
+      ],
+      "plain_xy": [
+        2960.0,
+        3222.0
+      ],
+      "plain_norm": [
+        0.82867,
+        0.63139
+      ],
+      "lat": 2.93978,
+      "lng": 101.78762,
+      "geo_source": "GTFS_KTMB"
     }
   ],
   "malls": [
@@ -15806,6 +15962,294 @@
       "walk_distance_m": 2101,
       "drive_distance_m": 2634,
       "est_grab_minutes": 8,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-serdang-raya-selatan-south-city-plaza",
+      "station_id": "stn-serdang-raya-selatan",
+      "station_name": "Serdang Raya Selatan",
+      "mall_id": "mall-south-city-plaza",
+      "mall_name": "South City Plaza",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 637,
+      "walk_distance_m": 637,
+      "drive_distance_m": 1186,
+      "est_walk_minutes": 8,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-pandan-jaya-1-shamelin-mall",
+      "station_id": "stn-pandan-jaya",
+      "station_name": "Pandan Jaya",
+      "mall_id": "mall-1-shamelin-mall",
+      "mall_name": "1 Shamelin Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 1559,
+      "walk_distance_m": 1124,
+      "drive_distance_m": 1559,
+      "est_walk_minutes": 14,
+      "est_grab_minutes": 7,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-kuang-funpark-skyline-luge-gamuda-luge-gardens",
+      "station_id": "stn-kuang",
+      "station_name": "Kuang",
+      "mall_id": "mall-funpark-skyline-luge-gamuda-luge-gardens",
+      "mall_name": "FunPark & Skyline Luge (Gamuda Luge Gardens)",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 2810,
+      "walk_distance_m": 2831,
+      "drive_distance_m": 2810,
+      "est_walk_minutes": 36,
+      "est_grab_minutes": 8,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-kayu-ara-atria-shopping-gallery",
+      "station_id": "stn-kayu-ara",
+      "station_name": "Kayu Ara",
+      "mall_id": "mall-atria-shopping-gallery",
+      "mall_name": "Atria Shopping Gallery",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 2484,
+      "walk_distance_m": 1149,
+      "drive_distance_m": 2484,
+      "est_walk_minutes": 15,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-kerjaya-utropolis-marketplace",
+      "station_id": "stn-kerjaya",
+      "station_name": "Kerjaya",
+      "mall_id": "mall-utropolis-marketplace",
+      "mall_name": "Utropolis Marketplace",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 1418,
+      "walk_distance_m": 1290,
+      "drive_distance_m": 1418,
+      "est_walk_minutes": 17,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-bandaraya-semua-house",
+      "station_id": "stn-bandaraya",
+      "station_name": "Bandaraya",
+      "mall_id": "mall-semua-house",
+      "mall_name": "Semua House",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 422,
+      "walk_distance_m": 422,
+      "drive_distance_m": 800,
+      "est_walk_minutes": 5,
+      "est_grab_minutes": 3,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-bandaraya-plaza-city-one",
+      "station_id": "stn-bandaraya",
+      "station_name": "Bandaraya",
+      "mall_id": "mall-plaza-city-one",
+      "mall_name": "Plaza City One",
+      "access_mode": "walk",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 635,
+      "walk_distance_m": 635,
+      "drive_distance_m": 1040,
+      "est_walk_minutes": 8,
+      "est_grab_minutes": 5,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-damai-the-grange-ampwalk",
+      "station_id": "stn-damai",
+      "station_name": "Damai",
+      "mall_id": "mall-the-grange-ampwalk",
+      "mall_name": "The Grange @ Ampwalk",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 3286,
+      "walk_distance_m": 1117,
+      "drive_distance_m": 3286,
+      "est_walk_minutes": 14,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-dato-keramat-great-eastern-mall",
+      "station_id": "stn-dato-keramat",
+      "station_name": "Dato' Keramat",
+      "mall_id": "mall-great-eastern-mall",
+      "mall_name": "Great Eastern Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 4297,
+      "walk_distance_m": 1306,
+      "drive_distance_m": 4297,
+      "est_walk_minutes": 17,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-phileo-damansara-seventeen-mall",
+      "station_id": "stn-phileo-damansara",
+      "station_name": "Phileo Damansara",
+      "mall_id": "mall-seventeen-mall",
+      "mall_name": "Seventeen Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 2869,
+      "walk_distance_m": 1567,
+      "drive_distance_m": 2869,
+      "est_walk_minutes": 20,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-ara-damansara-citta-mall",
+      "station_id": "stn-ara-damansara",
+      "station_name": "Ara Damansara",
+      "mall_id": "mall-citta-mall",
+      "mall_name": "Citta Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 1486,
+      "walk_distance_m": 1121,
+      "drive_distance_m": 1486,
+      "est_walk_minutes": 14,
+      "est_grab_minutes": 6,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-segambut-united-point-mall",
+      "station_id": "stn-segambut",
+      "station_name": "Segambut",
+      "mall_id": "mall-united-point-mall",
+      "mall_name": "United Point Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 2192,
+      "walk_distance_m": 1831,
+      "drive_distance_m": 2192,
+      "est_walk_minutes": 23,
+      "est_grab_minutes": 9,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-taman-melati-plaza-idaman",
+      "station_id": "stn-taman-melati",
+      "station_name": "Taman Melati",
+      "mall_id": "mall-plaza-idaman",
+      "mall_name": "Plaza Idaman",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 2404,
+      "walk_distance_m": 1698,
+      "drive_distance_m": 2404,
+      "est_walk_minutes": 22,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-subang-paradigm-mall",
+      "station_id": "stn-subang",
+      "station_name": "Subang",
+      "mall_id": "mall-paradigm-mall",
+      "mall_name": "Paradigm Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 2709,
+      "walk_distance_m": 1068,
+      "drive_distance_m": 2709,
+      "est_walk_minutes": 14,
+      "est_grab_minutes": 12,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-batu-tiga-utropolis-marketplace",
+      "station_id": "stn-batu-tiga",
+      "station_name": "Batu Tiga",
+      "mall_id": "mall-utropolis-marketplace",
+      "mall_name": "Utropolis Marketplace",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 3120,
+      "walk_distance_m": 3015,
+      "drive_distance_m": 3120,
+      "est_walk_minutes": 39,
+      "est_grab_minutes": 10,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-ukm-bangi-gateway-shopping-complex",
+      "station_id": "stn-ukm",
+      "station_name": "UKM",
+      "mall_id": "mall-bangi-gateway-shopping-complex",
+      "mall_name": "Bangi Gateway Shopping Complex",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 3800,
+      "walk_distance_m": null,
+      "drive_distance_m": 3800,
+      "est_walk_minutes": null,
+      "est_grab_minutes": 14,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-ukm-kipmall-bangi",
+      "station_id": "stn-ukm",
+      "station_name": "UKM",
+      "mall_id": "mall-kipmall-bangi",
+      "mall_name": "KIPMall Bangi",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 6331,
+      "walk_distance_m": null,
+      "drive_distance_m": 6331,
+      "est_walk_minutes": null,
+      "est_grab_minutes": 18,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "link-sri-rampai-zoo-negara-malaysia",
+      "station_id": "stn-sri-rampai",
+      "station_name": "Sri Rampai",
+      "mall_id": "mall-zoo-negara-malaysia",
+      "mall_name": "Zoo Negara Malaysia",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "",
+      "est_distance_m": 6089,
+      "walk_distance_m": null,
+      "drive_distance_m": 6089,
+      "est_walk_minutes": null,
+      "est_grab_minutes": 29,
       "est_bus_minutes": null
     }
   ]
