@@ -192,6 +192,16 @@ html, body {
   padding: 0 8px;
   outline: none;
   min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#search-input::-webkit-search-cancel-button,
+#search-input::-webkit-search-decoration,
+#search-input::-webkit-search-results-button,
+#search-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 #search-input::placeholder { color: var(--ink-muted); font-weight: 400; }
 
@@ -369,6 +379,35 @@ html, body {
   gap: 6px;
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  box-shadow: var(--shadow-sm);
+  height: 38px;
+}
+.lang-opt {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s;
+  line-height: 1;
+}
+.lang-opt:hover:not(.active) { color: var(--ink); }
+.lang-opt.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 .segmented {
   display: inline-flex;
   background: var(--surface);
@@ -423,6 +462,17 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.geo-reset-wrap {
+  top: 138px;
+  bottom: auto;
+  right: 10px;
+}
+.geo-reset-wrap .circle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
 }
 
 /* Subtle Bottom Hint Pill */
@@ -569,6 +619,13 @@ html, body {
   color: var(--ink-muted);
 }
 
+.popup-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .popup-close {
   width: 34px;
   height: 34px;
@@ -583,6 +640,51 @@ html, body {
   place-items: center;
 }
 .popup-close:hover { color: var(--ink); background: var(--surface-subtle); }
+
+.station-popup.minimized {
+  max-height: none;
+}
+.popup-min-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.popup-min-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.popup-badges-inline {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.popup-min-name {
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btn-mini-expand {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-mini-expand:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
 
 .popup-body {
   padding: 12px 14px;
@@ -992,6 +1094,16 @@ html, body {
   font-size: 13.5px;
   line-height: 1.6;
 }
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.info-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
+}
 .legal-prose h3 {
   margin: 6px 0 0;
   font-size: 14px;
@@ -1338,6 +1450,13 @@ html, body {
     height: 40px;
   }
 
+  .lang-toggle {
+    height: 40px;
+  }
+  .lang-opt {
+    padding: 7px 9px;
+  }
+
   .seg-btn {
     padding: 8px 11px;
     font-size: 12px;
@@ -1347,6 +1466,17 @@ html, body {
   .float-bottom-right {
     bottom: calc(96px + env(safe-area-inset-bottom));
     right: 10px;
+  }
+
+  .geo-reset-wrap {
+    top: 184px;
+    bottom: auto;
+    right: 10px;
+  }
+  .geo-reset-wrap .circle-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
   }
 
   /* Hint pill aligned cleanly to the left of zoom buttons (zero overlap) */
@@ -1392,6 +1522,18 @@ html, body {
   }
   .maplibregl-ctrl-bottom-right {
     bottom: calc(94px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* When a station popup (or minimized bar) is active on mobile, clear bottom chrome for unobstructed map lines */
+  body.has-station-popup .float-top-right,
+  body.has-station-popup .app-footer {
+    display: none;
+  }
+  body.has-station-popup .float-bottom-right:not(.geo-reset-wrap) {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  body.has-station-popup .maplibregl-ctrl-bottom-right {
+    bottom: calc(62px + env(safe-area-inset-bottom)) !important;
   }
 
   /* Bottom Sheet Station Popup */

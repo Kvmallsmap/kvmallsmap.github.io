@@ -1,3 +1,5 @@
+import { msg } from "./i18n";
+
 export type AccessMode = "walk" | "feeder_bus" | "trunk_bus" | "shuttle" | "grab_drt";
 export type MallCategory = "mall" | "hypermarket" | "attraction" | "hub";
 export type AccessBucket = "walk" | "bus" | "grab";
@@ -92,6 +94,7 @@ export interface AppState {
   walkOnly: boolean;
   selectedStationId: string | null;
   highlightMallId: string | null;
+  popupMinimized: boolean;
   /** Actual GPS location from navigator.geolocation — never fabricated. */
   userLoc: { lat: number; lng: number } | null;
   /** Station matched via actual GPS lookup (distinguishes GPS vs manual selection). */
@@ -123,15 +126,17 @@ export function fmtDist(m?: number | null): string {
 }
 
 function formatBusCodes(codes: string[]): string {
-  if (!codes.length) return "Bas";
+  const busWord = msg().busWord;
+  if (!codes.length) return busWord;
   const shown = codes.slice(0, 2);
   const first = shown[0];
-  const needsPrefix = !/^(GOKL|Free|Go |Shuttle|Bas |KLGCC)/i.test(first);
+  const needsPrefix = !/^(GOKL|Free|Go |Shuttle|Bas |Bus |KLGCC)/i.test(first);
   const joined = shown.join(" / ") + (codes.length > 2 ? ` +${codes.length - 2}` : "");
-  return needsPrefix ? `Bas ${joined}` : joined;
+  return needsPrefix ? `${busWord} ${joined}` : joined;
 }
 
 export function classifyLink(link: StationMallLink): AccessClassification {
+  const t = msg();
   const walkDist = link.walk_distance_m ?? link.est_distance_m ?? 9999;
   const driveDist = link.drive_distance_m ?? link.est_distance_m ?? 9999;
   const grabMin = link.est_grab_minutes ?? Math.max(3, Math.round(driveDist / 420));
@@ -145,7 +150,7 @@ export function classifyLink(link: StationMallLink): AccessClassification {
       color: BUCKET_COLOR.grab,
       dash: "5,3",
       shortBadge: badge,
-      subNote: `~${grabMin} min Grab`,
+      subNote: t.grabSubNote(grabMin),
       mapLabel: `${badge} · ~${grabMin} min`,
       displayDistM: driveDist,
       travelMode: "driving",
@@ -154,14 +159,14 @@ export function classifyLink(link: StationMallLink): AccessClassification {
 
   if (walkDist <= WALK_THRESHOLD_M) {
     const walkMin = link.est_walk_minutes ?? Math.max(1, Math.round(walkDist / 78));
-    const busExtra = link.route_codes.length ? ` · atau ${formatBusCodes(link.route_codes)}` : "";
+    const busExtra = link.route_codes.length ? t.walkOrBus(formatBusCodes(link.route_codes)) : "";
     return {
       bucket: "walk",
       color: BUCKET_COLOR.walk,
       dash: "",
-      shortBadge: `~${walkMin} min jalan`,
-      subNote: `Jalan kaki${busExtra}`,
-      mapLabel: `Jalan ${fmtDist(walkDist)} · ~${walkMin} min`,
+      shortBadge: t.walkBadge(walkMin),
+      subNote: t.walkSubNote(busExtra),
+      mapLabel: t.walkMapLabel(fmtDist(walkDist), walkMin),
       displayDistM: walkDist,
       travelMode: "walking",
     };
@@ -184,7 +189,7 @@ export function classifyLink(link: StationMallLink): AccessClassification {
       color: BUCKET_COLOR.bus,
       dash: "5,3",
       shortBadge: badge,
-      subNote: `~${busMin} min bas · ~${grabMin} min Grab`,
+      subNote: t.busSubNote(busMin, grabMin),
       mapLabel: `${badge} · ~${busMin} min`,
       displayDistM: driveDist,
       travelMode: "transit",
@@ -197,7 +202,7 @@ export function classifyLink(link: StationMallLink): AccessClassification {
     color: BUCKET_COLOR.grab,
     dash: "4,3",
     shortBadge: "Grab",
-    subNote: walkDist <= 1050 ? `~${grabMin} min Grab · atau ~${walkMin} min jalan` : `~${grabMin} min Grab`,
+    subNote: walkDist <= 1050 ? t.grabOrWalkSubNote(grabMin, walkMin) : t.grabSubNote(grabMin),
     mapLabel: `Grab · ~${grabMin} min`,
     displayDistM: driveDist,
     travelMode: "driving",
@@ -206,9 +211,9 @@ export function classifyLink(link: StationMallLink): AccessClassification {
 
 /** Ordered station names per transit line (shared by Schematic view & Prev/Next station hop). */
 export const LINE_SEQS: Record<string, string[]> = {
-  "1": ["Batu Caves","Taman Wahyu","Kampung Batu","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Mid Valley","Bandar Tasik Selatan","Serdang","Kajang","Bangi","Nilai","Seremban","Senawang","Pulau Sebang"],
-  "2": ["Rawang","Sungai Buloh","Segambut","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Abdullah Hukum","Pantai Dalam","Petaling","Setia Jaya","Subang Jaya","Batu Tiga","Shah Alam","Padang Jawa","Klang","Teluk Gadong"],
-  "3": ["Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Miharja","Maluri","Pandan Indah","Cempaka","Cahaya","Ampang"],
+  "1": ["Batu Caves","Taman Wahyu","Kampung Batu","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Mid Valley","Bandar Tasik Selatan","Serdang","Kajang","UKM","Bangi","Nilai","Seremban","Senawang","Pulau Sebang"],
+  "2": ["Rawang","Kuang","Sungai Buloh","Segambut","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Abdullah Hukum","Pantai Dalam","Petaling","Setia Jaya","Subang Jaya","Batu Tiga","Shah Alam","Padang Jawa","Klang","Teluk Gadong"],
+  "3": ["Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Miharja","Maluri","Pandan Jaya","Pandan Indah","Cempaka","Cahaya","Ampang"],
   "4": ["Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Salak Selatan","Bandar Tasik Selatan","Sungai Besi","Bukit Jalil","Sri Petaling","Awan Besar","Muhibbah","Alam Sutera","Kinrara BK 5","IOI Puchong Jaya","Pusat Bandar Puchong","Bandar Puteri","Puchong Perdana","Putra Heights"],
   "5": ["Gombak","Taman Melati","Wangsa Maju","Sri Rampai","Setiawangsa","Jelatek","Dato' Keramat","Damai","Ampang Park","KLCC","Dang Wangi","Masjid Jamek","Pasar Seni","KL Sentral","Bangsar","Abdullah Hukum","Kerinchi","Universiti","Taman Jaya","Asia Jaya","Taman Paramount","Taman Bahagia","Kelana Jaya","Lembah Subang","Ara Damansara","Glenmarie","Subang Jaya","SS 15","SS 18","USJ 7","Wawasan","USJ 21","Alam Megah","Putra Heights"],
   "6": ["KL Sentral","KLIA T1","KLIA T2"],
@@ -216,7 +221,7 @@ export const LINE_SEQS: Record<string, string[]> = {
   "8": ["Titiwangsa","Chow Kit","Medan Tuanku","Bukit Nanas","Raja Chulan","Bukit Bintang","Imbi","Hang Tuah","KL Sentral"],
   "9": ["Kwasa Sentral","Kota Damansara","Surian","Mutiara Damansara","Bandar Utama","Taman Tun Dr Ismail","Phileo Damansara","Pusat Bandar Damansara","Semantan","Muzium Negara","Pasar Seni","Merdeka","Bukit Bintang","Tun Razak Exchange (TRX)","Cochrane","Maluri","Taman Midah","Taman Mutiara","Taman Connaught","Taman Suntex","Bandar Tun Hussein Onn","Batu 11 Cheras","Sungai Jernih","Stadium Kajang","Kajang"],
   "10": ["KL Sentral","Subang Jaya","Skypark Terminal"],
-  "11": ["Bandar Utama","BU 11 (Bandar Utama 11)","Subang","Glenmarie 2","Stadium Shah Alam","Dato' Menteri","UiTM Shah Alam","Seksyen 7 Shah Alam","Bandar Baru Klang","Pasar Klang","Jalan Meru","Jambatan Kota","Klang Jaya","Bandar Bukit Tinggi","Johan Setia"],
-  "12": ["Sungai Buloh","Sri Damansara Sentral","Sri Damansara Timur","Metro Prima","Kepong Baru","Jinjang","Sri Delima","Kampung Batu","Kentonmen","Jalan Ipoh","Titiwangsa","Hospital Kuala Lumpur","Ampang Park","Persiaran KLCC","Conlay","Tun Razak Exchange (TRX)","Kuchai","Taman Naga Emas","Sungai Besi","Serdang Jaya","UPM","Taman Equine","Putra Permai","Cyberjaya Utara","Cyberjaya City Centre","Putrajaya Sentral"],
+  "11": ["Bandar Utama","Kayu Ara","BU 11 (Bandar Utama 11)","Subang","Glenmarie 2","Kerjaya","Stadium Shah Alam","Dato' Menteri","UiTM Shah Alam","Seksyen 7 Shah Alam","Bandar Baru Klang","Pasar Klang","Jalan Meru","Jambatan Kota","Klang Jaya","Bandar Bukit Tinggi","Johan Setia"],
+  "12": ["Sungai Buloh","Sri Damansara Sentral","Sri Damansara Timur","Metro Prima","Kepong Baru","Jinjang","Sri Delima","Kampung Batu","Kentonmen","Jalan Ipoh","Titiwangsa","Hospital Kuala Lumpur","Ampang Park","Persiaran KLCC","Conlay","Tun Razak Exchange (TRX)","Kuchai","Taman Naga Emas","Sungai Besi","Serdang Raya Selatan","Serdang Jaya","UPM","Taman Equine","Putra Permai","Cyberjaya Utara","Cyberjaya City Centre","Putrajaya Sentral"],
   "B1": ["Setia Jaya","Sunway Lagoon","SunMed","South Quay - USJ 1","USJ 7"],
 };

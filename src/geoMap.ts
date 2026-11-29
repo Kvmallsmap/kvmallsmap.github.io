@@ -2,6 +2,7 @@ import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, Popup } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import { msg } from "./i18n";
 import { classifyLink } from "./types";
 import type {
   AppState,
@@ -29,6 +30,8 @@ export interface GeoFeatureCollection {
 
 const BASEMAP_LIGHT = "https://tiles.openfreemap.org/styles/positron";
 const BASEMAP_DARK = "https://tiles.openfreemap.org/styles/dark";
+const DEFAULT_CENTER: [number, number] = [101.6869, 3.139];
+const DEFAULT_ZOOM = 11.2;
 
 export interface GeoCallbacks {
   onSelectStation: (stationId: string) => void;
@@ -64,9 +67,9 @@ export class GeoMapController {
     this.map = new maplibregl.Map({
       container,
       style: BASEMAP_LIGHT,
-      center: [101.6869, 3.139],
-      zoom: 11.4,
-      minZoom: 8.8,
+      center: DEFAULT_CENTER,
+      zoom: DEFAULT_ZOOM,
+      minZoom: 8.2,
       maxZoom: 18,
     });
 
@@ -121,13 +124,11 @@ export class GeoMapController {
       const total = Number(p.mall_count || 0);
       const walk = Number(p.walk_count || 0);
       const sub =
-        total > 0
-          ? `${total} mall terdekat${walk > 0 ? ` (${walk} jalan kaki)` : ""}`
-          : "Tiada mall tersenarai";
+        total > 0 ? msg().tooltipSummary(total, walk) : msg().tooltipNoMalls;
       this.popup
         .setLngLat(coords)
         .setHTML(
-          `<strong>Stesen ${p.name}</strong><br/><span style="opacity:0.75">${sub}</span>`
+          `<strong>${p.name}</strong><br/><span style="opacity:0.75">${sub}</span>`
         )
         .addTo(this.map);
     });
@@ -177,8 +178,8 @@ export class GeoMapController {
       layout: { "line-join": "round", "line-cap": "round" },
       paint: {
         "line-color": ["get", "color_hex"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.2, 13, 4, 16, 5.5],
-        "line-opacity": 0.8,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2.4, 12, 3.8, 16, 5.5],
+        "line-opacity": 0.88,
       },
     });
 
@@ -191,9 +192,9 @@ export class GeoMapController {
       layout: { "line-join": "round", "line-cap": "round" },
       paint: {
         "line-color": ["get", "color_hex"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2, 13, 3.8],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2.2, 12, 3.6],
         "line-dasharray": [2.2, 1.4],
-        "line-opacity": 0.72,
+        "line-opacity": 0.8,
       },
     });
 
@@ -376,20 +377,49 @@ export class GeoMapController {
     this.map.resize();
   }
 
-  public flyToPoint(lng: number, lat: number, zoom = 14.8) {
-    const leftPad = window.innerWidth > 680 ? 410 : 32;
+  public resetView(zoomOut = true) {
+    const zeroPad = { top: 0, right: 0, bottom: 0, left: 0 };
+    if (zoomOut) {
+      this.map.easeTo({
+        center: DEFAULT_CENTER,
+        zoom: DEFAULT_ZOOM,
+        padding: zeroPad,
+        duration: 600,
+        essential: true,
+      });
+    } else {
+      this.map.easeTo({
+        padding: zeroPad,
+        duration: 400,
+        essential: true,
+      });
+    }
+  }
+
+  public flyToPoint(lng: number, lat: number, zoom = 14.8, minimized = false) {
+    const isDesktop = window.innerWidth > 680;
+    const padding = minimized
+      ? { top: 96, right: 48, bottom: 112, left: 48 }
+      : {
+          top: 70,
+          right: 50,
+          bottom: isDesktop ? 60 : 280,
+          left: isDesktop ? 410 : 32,
+        };
     this.map.flyTo({
       center: [lng, lat],
       zoom,
-      padding: { top: 70, right: 50, bottom: window.innerWidth <= 680 ? 280 : 60, left: leftPad },
+      padding,
       duration: 650,
       essential: true,
     });
   }
 
-  public fitStationAndMalls(station: Station, malls: Mall[]) {
+  public fitStationAndMalls(station: Station, malls: Mall[], minimized = false) {
     const isDesktop = window.innerWidth > 680;
-    const padding = isDesktop
+    const padding = minimized
+      ? { top: 100, right: 48, bottom: 120, left: 48 }
+      : isDesktop
       ? { top: 80, right: 70, bottom: 70, left: 425 }
       : { top: 110, right: 36, bottom: Math.round(window.innerHeight * 0.56), left: 36 };
 

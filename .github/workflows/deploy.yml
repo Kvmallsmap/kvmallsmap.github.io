@@ -32,11 +32,15 @@ jobs:
           if [ -n "$VITE_GA_MEASUREMENT_ID" ]; then
             echo "::add-mask::$VITE_GA_MEASUREMENT_ID"
           fi
+          if [ -n "$VITE_FEEDBACK_ENDPOINT" ]; then
+            echo "::add-mask::$VITE_FEEDBACK_ENDPOINT"
+          fi
           npm run build
           node -e '
             const fs = require("node:fs");
             const path = require("node:path");
             const id = (process.env.VITE_GA_MEASUREMENT_ID || "").trim();
+            const fb = (process.env.VITE_FEEDBACK_ENDPOINT || "").trim();
             const valid = /^G-[A-Z0-9]{4,20}$/i.test(id);
             const html = fs.readFileSync("dist/index.html", "utf8");
             const staticGtag = html.includes("googletagmanager.com");
@@ -44,12 +48,16 @@ jobs:
             const entryJs = fs.readdirSync(assetsDir).find((f) => /^index-.*\.js$/.test(f));
             const jsBody = entryJs ? fs.readFileSync(path.join(assetsDir, entryJs), "utf8") : "";
             const embedded = id ? jsBody.includes(id) : false;
+            const fbEmbedded = fb ? jsBody.includes(fb) : false;
             console.log(`GA4 variable present: ${Boolean(id)}`);
             console.log(`GA4 format valid: ${valid}`);
             console.log(`GA4 ID embedded in built entry bundle: ${embedded}`);
+            console.log(`Feedback endpoint configured: ${Boolean(fb)}`);
+            console.log(`Feedback endpoint embedded in built bundle: ${fbEmbedded}`);
             console.log(`Static gtag.js absent from index.html (consent-gated): ${!staticGtag}`);
             if (staticGtag) process.exit(1);
             if (id && (!valid || !embedded)) process.exit(1);
+            if (fb && !fbEmbedded) process.exit(1);
           '
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
