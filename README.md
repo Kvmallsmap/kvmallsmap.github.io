@@ -2,7 +2,7 @@
 
 An independent interactive Progressive Web App (PWA) that helps everyday commuters discover shopping malls and nearby public transport stations (**LRT, MRT, KTM Komuter, ERL, Monorail & BRT**) across the Klang Valley, including estimated walking distances (`≤750m`) and bus/Grab alternatives.
 
-- **Live Website:** https://afnanhuzaifi.github.io/klang-valley-malls-map/
+- **Live Website:** https://kvmallsmap.github.io/
 - **Status:** Independent community project (not officially affiliated with Rapid KL, Prasarana, MRT Corp, KTMB, ERL, or shopping mall operators).
 
 ---

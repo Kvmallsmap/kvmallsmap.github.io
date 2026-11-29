@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://afnanhuzaifi.github.io/klang-valley-malls-map/sitemap.xml
+Sitemap: https://kvmallsmap.github.io/sitemap.xml

@@ -1,14 +1,14 @@
 import { trackEvent } from "./analytics";
 import { showToast } from "./toast";
 
-export const CANONICAL_URL = "https://afnanhuzaifi.github.io/klang-valley-malls-map/";
+export const CANONICAL_URL = "https://kvmallsmap.github.io/";
 export const SHARE_TITLE = "Klang Valley Malls Map — Peta Mall Berhampiran Stesen Transit";
 export const SHARE_TEXT =
   "Cari pusat beli-belah berhampiran stesen LRT, MRT, KTM, ERL, Monorel & BRT di Lembah Klang beserta anggaran jarak jalan kaki.";
 
 function getShareUrl(): string {
   // Prefer canonical HTTPS URL on production; use current URL in local/staging previews.
-  if (window.location.hostname === "afnanhuzaifi.github.io") {
+  if (window.location.hostname === "kvmallsmap.github.io") {
     return CANONICAL_URL;
   }
   return window.location.href;

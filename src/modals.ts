@@ -71,7 +71,7 @@ const FEEDBACK_CATEGORIES: FeedbackCategoryOption[] = [
 ];
 
 const GITHUB_ISSUES_NEW_URL =
-  "https://github.com/afnanhuzaifi/klang-valley-malls-map/issues/new";
+  "https://github.com/Kvmallsmap/kvmallsmap.github.io/issues/new";
 
 const RAW_FEEDBACK_ENDPOINT = (import.meta.env.VITE_FEEDBACK_ENDPOINT ?? "").trim();
 const FEEDBACK_ENDPOINT = /^https:\/\//i.test(RAW_FEEDBACK_ENDPOINT)
