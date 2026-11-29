@@ -1,3 +1,5 @@
+import { msg } from "./i18n";
+
 export type ToastTone = "info" | "success" | "warn" | "error";
 
 export interface ToastOptions {
@@ -58,7 +60,7 @@ export function showToast(opts: ToastOptions): void {
   const close = document.createElement("button");
   close.type = "button";
   close.className = "toast-close";
-  close.setAttribute("aria-label", "Tutup notifikasi");
+  close.setAttribute("aria-label", msg().closeNotif);
   close.textContent = "✕";
   close.addEventListener("click", hideToast);
   el.appendChild(close);

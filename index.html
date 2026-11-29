@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://kvmallsmap.github.io/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Klang Valley Malls Map interactive transit diagram showing 13 rail and BRT lines, 153 stations, and 231 shopping malls" />
+  <meta property="og:image:alt" content="Klang Valley Malls Map interactive transit diagram showing 13 rail and BRT lines, 159 stations, and 231 shopping malls" />
   <meta property="og:locale" content="ms_MY" />
   <meta property="og:locale:alternate" content="en_MY" />
 
@@ -69,8 +69,8 @@
       <h1 class="sr-only">Klang Valley Malls Map — Peta Mall Berhampiran Stesen Transit Lembah Klang</h1>
       <div class="search-card">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <label for="search-input" class="sr-only">Cari stesen transit atau pusat beli-belah</label>
-        <input id="search-input" type="search" autocomplete="off"
+        <label id="search-label" for="search-input" class="sr-only">Cari stesen transit atau pusat beli-belah</label>
+        <input id="search-input" type="text" inputmode="search" autocomplete="off"
           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results"
           placeholder="Cari stesen atau mall (cth. AEON, Ombak KLCC, 1 Utama)..." />
         <button id="btn-clear-search" type="button" class="icon-clear hidden" aria-label="Padam carian">✕</button>
@@ -78,17 +78,17 @@
       <div id="search-results" class="search-dropdown hidden" role="listbox" aria-label="Keputusan carian stesen dan mall"></div>
 
       <div class="quick-row">
-        <button id="btn-walk-only" type="button" class="pill-toggle" aria-pressed="false" title="Serlahkan stesen yang mempunyai mall dalam anggaran jarak jalan kaki ≤750m">
+        <button id="btn-walk-only" type="button" class="pill-toggle" aria-pressed="false" title="Serlahkan stesen dengan mall jarak jalan kaki ≤750m">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m10 22 2-7 3 3v4"/><path d="m7 17 3-6 2-2 4 2 2-2"/></svg>
-          <span>Jalan Kaki (≤750m)</span>
+          <span id="walk-only-label">Jalan Kaki (≤750m)</span>
         </button>
-        <button id="btn-near-me" type="button" class="pill-toggle" title="Gunakan GPS peranti untuk mencari stesen transit paling hampir (koordinat tidak dihantar ke analitik)">
+        <button id="btn-near-me" type="button" class="pill-toggle" title="Gunakan GPS peranti untuk cari stesen terdekat (koordinat kekal pada peranti)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
           <span id="near-me-label">Stesen Terdekat</span>
         </button>
-        <button id="btn-install-pwa" type="button" class="pill-toggle hidden" title="Pasang sebagai aplikasi ke skrin utama (Peta Rasmi berfungsi luar talian)">
+        <button id="btn-install-pwa" type="button" class="pill-toggle hidden" title="Pasang sebagai aplikasi ke skrin utama (boleh guna luar talian)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Pasang App</span>
+          <span id="install-pwa-label">Pasang App</span>
         </button>
         <span id="offline-badge" class="offline-badge hidden" role="status" aria-live="polite">
           Luar talian · Peta Rasmi sedia
@@ -96,20 +96,18 @@
       </div>
     </header>
 
-    <!-- Floating Controls: Map Mode + Quick Share, Feedback & Theme -->
+    <!-- Floating Controls: Map Mode + Language Switcher (BM | EN) + Theme (zero duplicate CTAs) -->
     <div class="float-top-right">
-      <div class="segmented" role="tablist" aria-label="Mod Peta">
+      <div class="segmented" role="tablist" aria-label="Mod Peta / Map Mode">
         <button id="view-rapidkl" type="button" class="seg-btn active" role="tab" aria-selected="true">Peta Rasmi</button>
         <button id="view-geo" type="button" class="seg-btn" role="tab" aria-selected="false">Peta GPS</button>
       </div>
       <div class="utility-btns">
-        <button id="btn-share" type="button" class="circle-btn" title="Kongsi laman web ini / Share" aria-label="Kongsi laman web">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        </button>
-        <button id="btn-feedback" type="button" class="circle-btn" title="Hantar maklum balas atau laporkan ralat / Feedback" aria-label="Maklum balas">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </button>
-        <button id="btn-theme" type="button" class="circle-btn" title="Tukar tema cerah / gelap" aria-label="Tukar tema cerah atau gelap">◐</button>
+        <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+          <button id="lang-ms" type="button" class="lang-opt active" aria-pressed="true">BM</button>
+          <button id="lang-en" type="button" class="lang-opt" aria-pressed="false">EN</button>
+        </div>
+        <button id="btn-theme" type="button" class="circle-btn" title="Tukar tema cerah / gelap" aria-label="Tukar tema cerah / gelap">◐</button>
       </div>
     </div>
 
@@ -117,7 +115,12 @@
     <div id="rkl-controls" class="float-bottom-right" role="group" aria-label="Kawalan zum peta">
       <button id="rkl-zoom-in" type="button" class="circle-btn" aria-label="Zum masuk">+</button>
       <button id="rkl-zoom-out" type="button" class="circle-btn" aria-label="Zum keluar">−</button>
-      <button id="rkl-zoom-reset" type="button" class="circle-btn text-sm" aria-label="Set semula zum">⟲</button>
+      <button id="rkl-zoom-reset" type="button" class="circle-btn text-sm" aria-label="Set semula paparan peta">⟲</button>
+    </div>
+
+    <!-- GPS Map Full-Network Reset Button -->
+    <div id="geo-controls" class="float-bottom-right geo-reset-wrap hidden" role="group" aria-label="Set semula paparan Peta GPS">
+      <button id="geo-zoom-reset" type="button" class="circle-btn text-sm" title="Set semula paparan peta penuh" aria-label="Set semula paparan peta">⟲</button>
     </div>
 
     <!-- Subtle Hint Pill (Hidden once user selects a station) -->
@@ -125,17 +128,13 @@
       Tekan mana-mana <strong>stesen pada peta</strong> untuk lihat mall terdekat
     </div>
 
-    <!-- Station Popup Card (Appears cleanly when a station is selected) -->
-    <section id="station-popup" class="station-popup hidden" aria-live="polite" aria-label="Info mall terdekat di stesen"></section>
+    <!-- Station Popup Card (Supports Expand / Minimize / Close) -->
+    <section id="station-popup" class="station-popup hidden" aria-live="polite" aria-label="Info mall terdekat"></section>
 
-    <!-- Compact Accessible Footer -->
+    <!-- Minimalist Single-CTA Footer (No duplicate buttons; 1 unified Info popup) -->
     <footer class="app-footer" role="contentinfo" aria-label="Pautan maklumat dan tindakan">
       <nav class="footer-nav" aria-label="Pautan kaki laman">
-        <button type="button" class="footer-link" data-open-info="about">Tentang</button>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <button type="button" class="footer-link" data-open-info="disclaimer">Penafian</button>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <button type="button" class="footer-link" data-open-info="privacy">Privasi</button>
+        <button type="button" class="footer-link" id="footer-info-btn">Info</button>
         <span class="footer-sep" aria-hidden="true">·</span>
         <button type="button" class="footer-link" id="footer-feedback-btn">Maklum Balas</button>
         <span class="footer-sep" aria-hidden="true">·</span>
@@ -146,8 +145,8 @@
     <!-- Privacy-First Analytics Consent Banner (Mobile-Friendly) -->
     <aside id="consent-banner" class="consent-banner hidden" role="region" aria-label="Tetapan persetujuan analitik">
       <div class="consent-text">
-        <strong>Analitik Privasi:</strong> Kami menggunakan Google Analytics 4 (hanya selepas persetujuan anda) untuk memahami stesen &amp; mall popular. Koordinat GPS tepat dan teks carian anda <strong>tidak</strong> dihantar.
-        <button type="button" class="consent-policy-link" id="consent-open-privacy">Dasar Privasi</button>
+        <span id="consent-copy"><strong>Analitik Privasi:</strong> Kami guna Google Analytics 4 (selepas persetujuan sahaja) untuk menambah baik peta. Koordinat GPS &amp; teks carian anda <strong>tidak</strong> dihantar.</span>
+        <button type="button" class="consent-policy-link" id="consent-open-privacy">Info &amp; Privasi</button>
       </div>
       <div class="consent-actions">
         <button type="button" id="btn-consent-reject" class="btn-secondary btn-sm">Tolak</button>
@@ -158,7 +157,7 @@
     <!-- Non-Blocking Toast Notifications (GPS, Share, Offline, PWA Updates) -->
     <div id="toast-region" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
-    <!-- Accessible Modal Backdrop & Dialog (Feedback / About / Disclaimer / Privacy) -->
+    <!-- Accessible Modal Backdrop & Dialog (Feedback / Unified Info) -->
     <div id="modal-backdrop" class="modal-backdrop hidden">
       <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-heading"></div>
     </div>

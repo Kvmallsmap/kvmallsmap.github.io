@@ -10,19 +10,20 @@ An independent interactive Progressive Web App (PWA) that helps everyday commute
 ## Features
 
 - **Dual Map Modes:**
-  - **Peta Rasmi (Default):** Interactive schematic view layered on the RapidKL V2 transit map with 153 aligned station hotspots, pinch-to-zoom, pan, and double-tap zoom. Works **100% offline** after install.
-  - **Peta GPS (Lazy-Loaded):** Street-level geographic map powered by MapLibre GL JS + OpenFreeMap vector tiles, dynamically loaded only when selected (keeping initial load fast and lightweight).
+  - **Peta Rasmi (Default):** Interactive schematic view layered on the RapidKL V2 transit map with 159 aligned station hotspots, clamped zoom/pan bounds (no empty white margins), pinch-to-zoom, and double-tap zoom. Works **100% offline** after install.
+  - **Peta GPS (Lazy-Loaded):** Street-level geographic map powered by MapLibre GL JS + OpenFreeMap vector tiles, dynamically loaded only when selected, featuring a collapsible station popup bar and one-tap Reset View (`⟲`) for viewing full rail and mall connector lines unobstructed.
+- **Bilingual Interface (`BM | EN`):** Instant site-wide Bahasa Melayu & English language toggle (persisted in `localStorage`).
 - **Station Popup & Access Grouping:** Click any station to view nearby malls grouped consistently by the `WALK_THRESHOLD_M = 750` threshold:
   - **Walking (`≤750m`):** Estimated footpath distance and walking minutes.
   - **Bus / Grab (`> 750m`):** Feeder/trunk/shuttle route codes (e.g., `Bas T804`, `GOKL`, `Shuttle`) and estimated bus/Grab travel times.
   - **Direct Google Maps Directions (`Maps ↗`):** Launches Google Maps from the station's coordinates to the selected mall using the appropriate travel mode.
-  - **Prev / Next Station Hop:** Navigate sequentially along any transit line.
-- **Intuitive Search:** Search across 153 stations and 231 malls with spelling-variation handling (e.g., `one utama` / `1 utama`, `tesco` / `lotus's`, `klia2`), keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), clear reset button, and helpful empty-state hints.
+  - **Prev / Next Station Hop & Minimize (`⌄`):** Navigate sequentially along any transit line or collapse the popup to inspect full map routes.
+- **Intuitive Search:** Search across 159 stations and 231 malls with spelling-variation handling (e.g., `one utama` / `1 utama`, `tesco` / `lotus's`, `klia2`), keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), single clean clear button, and helpful empty-state hints.
 - **Honest GPS Nearest Station:** Finds the closest transit station locally in your browser without sending coordinates to analytics. Gracefully handles denied permissions, timeouts, and unsupported browsers without silently substituting unrelated locations.
-- **Share & Feedback:**
+- **Direct Web Feedback & Share:**
   - Native Web Share API with automatic clipboard fallback and confirmation toast.
-  - Accessible Feedback modal with 7 structured categories, optional contact details, pre-filled station context from station popups, duplicate-submission guard, and transparent submission via pre-filled GitHub Issues + copy-report fallback (or an optional configured HTTPS endpoint).
-- **Bilingual Info & Legal Dialog (BM / EN):** Dedicated **About**, **Disclaimer**, and **Privacy Policy** tabs accessible from the footer, including live analytics consent controls.
+  - Direct on-web Feedback modal (no GitHub account required) with 7 structured categories, optional contact details, pre-filled station context from station popups, hidden honeypot + cooldown anti-spam guards, and JSON POST delivery via `VITE_FEEDBACK_ENDPOINT` (with copy-report fallback if offline).
+- **Unified Info Popup:** Single **Info** dialog combining About, concise Disclaimer, and Privacy Policy + live analytics consent controls.
 - **Privacy-First Google Analytics 4 (GA4):** Consent-gated opt-in banner; zero analytics scripts loaded or events transmitted before consent.
 - **Offline-Capable PWA:** Versioned Service Worker with Network-First dataset updates, offline indicator, install prompt, and non-intrusive "Update available" prompt when a new version is deployed.
 
@@ -54,7 +55,7 @@ Create a `.env.local` file for local testing (gitignored), or configure reposito
 | Variable | Required | Purpose |
 |---|---|---|
 | `VITE_GA_MEASUREMENT_ID` | Optional | Your GA4 Measurement ID (e.g. `G-XXXXXXXXXX`). Never hardcoded. The site works normally if omitted. |
-| `VITE_FEEDBACK_ENDPOINT` | Optional | An HTTPS JSON POST endpoint (e.g., Formspree or Cloudflare Worker) for direct feedback submission. If omitted, the feedback form transparently opens a pre-filled GitHub Issue and offers a one-click copy-report fallback. |
+| `VITE_FEEDBACK_ENDPOINT` | Optional | An HTTPS JSON POST endpoint (e.g., FormSubmit AJAX, Formspree, or Cloudflare Worker) for direct web feedback delivery. Stored as a GitHub Actions Secret so the recipient address is never committed to git. |
 
 ### Google Analytics 4 Setup & Reporting
 See [`docs/GA4_ANALYTICS.md`](docs/GA4_ANALYTICS.md) for:
@@ -62,7 +63,7 @@ See [`docs/GA4_ANALYTICS.md`](docs/GA4_ANALYTICS.md) for:
 - The complete list of 14 tracked events and privacy-safe categorical parameters.
 - Custom dimensions to register and how to build reports in GA4 Explore.
 
-> **Privacy Guarantees:** GA4 never loads before explicit user consent. Precise GPS coordinates, raw search queries, feedback descriptions, and contact information are **never** transmitted to GA4. Consent preferences (`kv_malls_analytics_consent`) and theme preferences (`kv_malls_theme`) are stored locally in `localStorage`.
+> **Privacy Guarantees:** GA4 never loads before explicit user consent. Precise GPS coordinates, raw search queries, feedback descriptions, and contact information are **never** transmitted to GA4. Consent (`kv_malls_analytics_consent`), theme (`kv_malls_theme`), and language (`kv_malls_lang`) preferences are stored locally in `localStorage`.
 
 ---
 
@@ -70,15 +71,15 @@ See [`docs/GA4_ANALYTICS.md`](docs/GA4_ANALYTICS.md) for:
 
 Current coverage (`public/data/klang_valley_malls_transit.json`):
 - **13** rail & BRT lines
-- **153** transit stations
+- **159** transit stations
 - **231** shopping malls, hypermarkets & hubs
-- **340** station–mall access links
+- **358** station–mall access links
 
 ### Data Sources
 - RapidKL / APAD Integrated Transit Map V2 (schematic rail map background)
 - Transit Map Malls Edition 2025 HD (initial station–mall curation)
 - OpenStreetMap & Nominatim (mall and station building coordinates)
-- RapidKL & KTMB GTFS feeds (rail station coordinates)
+- RapidKL & KTMB GTFS feeds (`api.data.gov.my`, official rail station coordinates)
 - Valhalla OpenStreetMap routing engine (estimated pedestrian and road distances)
 
 ### Updating Malls, Stations, or Thresholds
@@ -86,10 +87,11 @@ Current coverage (`public/data/klang_valley_malls_transit.json`):
 2. **Walking Distance Threshold:** Defined once in `WALK_THRESHOLD_M` (`750` meters) inside `src/types.ts` and reflected dynamically in popup labels.
 3. **Key Source Modules:**
    - `src/main.ts` — App orchestration, search, GPS, station popup, lazy map loading, PWA lifecycle
-   - `src/schematicMap.ts` — Interactive RapidKL SVG pan/zoom & station hotspots
+   - `src/i18n.ts` — Bilingual (`BM | EN`) UI dictionary & language state store
+   - `src/schematicMap.ts` — Interactive RapidKL SVG pan/zoom (with clamped view bounds) & station hotspots
    - `src/geoMap.ts` — Lazy-loaded MapLibre GL street map controller
    - `src/analytics.ts` — Opt-in consent manager & GA4 event tracking
-   - `src/modals.ts` — Accessible Feedback form & bilingual (BM/EN) About, Disclaimer, Privacy modal
+   - `src/modals.ts` — Accessible direct Feedback form & unified Info (About, Disclaimer, Privacy) modal
    - `src/share.ts` — Web Share API + clipboard fallback
    - `src/toast.ts` — Non-blocking status & update notifications
    - `public/sw.js` & `vite.config.ts` — Offline-capable Service Worker & build precache manifest
@@ -104,5 +106,5 @@ The repository includes `.github/workflows/deploy.yml`, which automatically buil
 
 To enable GitHub Pages on a fork or new repo:
 1. Go to **Settings → Pages** and select **Source: GitHub Actions**.
-2. (Optional) Add `VITE_GA_MEASUREMENT_ID` under **Settings → Secrets and variables → Actions → Variables**.
+2. (Optional) Add `VITE_GA_MEASUREMENT_ID` (Variable) and `VITE_FEEDBACK_ENDPOINT` (Secret) under **Settings → Secrets and variables → Actions**.
 3. Push to `main` or run the workflow manually.

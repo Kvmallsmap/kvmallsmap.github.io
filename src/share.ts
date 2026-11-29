@@ -1,13 +1,10 @@
 import { trackEvent } from "./analytics";
+import { msg } from "./i18n";
 import { showToast } from "./toast";
 
 export const CANONICAL_URL = "https://kvmallsmap.github.io/";
-export const SHARE_TITLE = "Klang Valley Malls Map — Peta Mall Berhampiran Stesen Transit";
-export const SHARE_TEXT =
-  "Cari pusat beli-belah berhampiran stesen LRT, MRT, KTM, ERL, Monorel & BRT di Lembah Klang beserta anggaran jarak jalan kaki.";
 
 function getShareUrl(): string {
-  // Prefer canonical HTTPS URL on production; use current URL in local/staging previews.
   if (window.location.hostname === "kvmallsmap.github.io") {
     return CANONICAL_URL;
   }
@@ -43,18 +40,19 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
 
 export async function shareWebsite(): Promise<void> {
   const url = getShareUrl();
+  const t = msg();
 
-  // 1. Prefer native Web Share API where supported (Android, iOS, macOS Safari, Windows Edge)
+  // 1. Prefer native Web Share API where supported
   if (typeof navigator.share === "function") {
     try {
       await navigator.share({
-        title: SHARE_TITLE,
-        text: SHARE_TEXT,
+        title: t.shareTitle,
+        text: t.shareText,
         url,
       });
       trackEvent("share_click", { method: "web_share", outcome: "success" });
       showToast({
-        message: "Pautan peta berjaya dikongsi!",
+        message: t.shareSuccess,
         tone: "success",
       });
       return;
@@ -63,7 +61,6 @@ export async function shareWebsite(): Promise<void> {
         trackEvent("share_click", { method: "web_share", outcome: "cancelled" });
         return;
       }
-      // Fall through to clipboard fallback if Web Share failed for non-cancel reason
     }
   }
 
@@ -72,16 +69,16 @@ export async function shareWebsite(): Promise<void> {
   if (copied) {
     trackEvent("share_click", { method: "clipboard", outcome: "success" });
     showToast({
-      message: "Pautan disalin ke papan keratan! Anda boleh tampal untuk berkongsi.",
+      message: t.shareCopied,
       tone: "success",
     });
     return;
   }
 
-  // 3. Final graceful fallback for browsers restricting both Web Share & clipboard
+  // 3. Final graceful fallback
   trackEvent("share_click", { method: "manual", outcome: "failed" });
   showToast({
-    message: `Salin pautan ini secara manual: ${url}`,
+    message: t.shareManual(url),
     tone: "warn",
     durationMs: 8000,
   });

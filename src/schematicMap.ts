@@ -1,3 +1,4 @@
+import { msg } from "./i18n";
 import { classifyLink } from "./types";
 import type {
   AppState,
@@ -10,6 +11,14 @@ const NS = "http://www.w3.org/2000/svg";
 
 // Default viewBox framed nicely on the official RapidKL V2 rail diagram (excluding empty margins)
 export const RAPIDKL_DEFAULT_VB: [number, number, number, number] = [80, 680, 3420, 3740];
+
+// Map image boundaries in SVG coordinates (3572 x 5103) — prevents zooming out into empty white margins
+const MAP_MIN_X = 0;
+const MAP_MAX_X = 3572;
+const MAP_MIN_Y = 260;
+const MAP_MAX_Y = 4860;
+const MIN_VB_W = 480;
+const MAX_VB_W = RAPIDKL_DEFAULT_VB[2];
 
 function svgEl(tag: string, attrs: Record<string, string | number> = {}) {
   const n = document.createElementNS(NS, tag);
@@ -84,15 +93,53 @@ export class RapidKLMapController {
     return [sx, sy];
   }
 
+  private clampViewBox(vb: [number, number, number, number]): [number, number, number, number] {
+    let [x, y, w, h] = vb;
+    const ratio = h / w || RAPIDKL_DEFAULT_VB[3] / RAPIDKL_DEFAULT_VB[2];
+
+    if (w < MIN_VB_W) {
+      w = MIN_VB_W;
+      h = w * ratio;
+    } else if (w > MAX_VB_W) {
+      w = MAX_VB_W;
+      h = w * ratio;
+    }
+
+    const maxH = MAP_MAX_Y - MAP_MIN_Y;
+    if (h > maxH) {
+      h = maxH;
+      w = h / ratio;
+    }
+
+    const minX = MAP_MIN_X;
+    const maxX = Math.max(minX, MAP_MAX_X - w);
+    const minY = MAP_MIN_Y;
+    const maxY = Math.max(minY, MAP_MAX_Y - h);
+
+    if (w >= MAP_MAX_X - MAP_MIN_X) {
+      x = (MAP_MIN_X + MAP_MAX_X - w) / 2;
+    } else {
+      x = Math.max(minX, Math.min(maxX, x));
+    }
+
+    if (h >= maxH) {
+      y = (MAP_MIN_Y + MAP_MAX_Y - h) / 2;
+    } else {
+      y = Math.max(minY, Math.min(maxY, y));
+    }
+
+    return [x, y, w, h];
+  }
+
   public setViewBox(vb: [number, number, number, number], redraw = true) {
-    this.vb = vb;
-    this.svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" "));
+    this.vb = this.clampViewBox(vb);
+    this.svg.setAttribute("viewBox", this.vb.map((v) => v.toFixed(1)).join(" "));
     if (redraw) this.redraw();
   }
 
   public zoomBy(factor: number, cx?: number, cy?: number) {
     const [x, y, w, h] = this.vb;
-    const nw = Math.max(480, Math.min(4500, w * factor));
+    const nw = Math.max(MIN_VB_W, Math.min(MAX_VB_W, w * factor));
     const nh = nw * (h / w);
     const mx = cx ?? x + w / 2;
     const my = cy ?? y + h / 2;
@@ -177,7 +224,7 @@ export class RapidKLMapController {
         const [p1, p2] = Array.from(pointers.values());
         const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
         const ratio = pinchDist0 / dist;
-        const nw = Math.max(480, Math.min(4500, pinchVb0[2] * ratio));
+        const nw = Math.max(MIN_VB_W, Math.min(MAX_VB_W, pinchVb0[2] * ratio));
         const nh = nw * (pinchVb0[3] / pinchVb0[2]);
 
         // Pin exact SVG point under the user's moving two-finger midpoint (simultaneous zoom + pan)
@@ -402,12 +449,12 @@ export class RapidKLMapController {
 
       const tipSub =
         sLinks.length > 0
-          ? `${sLinks.length} mall terdekat${walkCnt > 0 ? ` (${walkCnt} jalan kaki)` : ""}`
-          : "Tiada mall tersenarai";
+          ? msg().tooltipSummary(sLinks.length, walkCnt)
+          : msg().tooltipNoMalls;
       g.addEventListener("pointermove", (e) =>
         this.showTip(
           e,
-          `<strong>Stesen ${s.name}</strong><br/><span style="opacity:0.75">${tipSub}</span>`
+          `<strong>${s.name}</strong><br/><span style="opacity:0.75">${tipSub}</span>`
         )
       );
       g.addEventListener("pointerleave", () => this.hideTooltip());
