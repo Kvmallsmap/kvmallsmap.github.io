@@ -867,52 +867,6 @@ html, body {
 .hop-btn:disabled { opacity: 0.35; cursor: default; }
 
 /* ==========================================================================
-   PRIVACY-FIRST CONSENT BANNER
-   ========================================================================== */
-.consent-banner {
-  position: absolute;
-  bottom: 58px;
-  left: 14px;
-  z-index: 42;
-  width: min(440px, calc(100vw - 28px));
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow-float);
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.consent-text {
-  font-size: 12.5px;
-  line-height: 1.48;
-  color: var(--ink-muted);
-}
-.consent-text strong { color: var(--ink); }
-
-.consent-policy-link {
-  border: none;
-  background: transparent;
-  color: var(--accent);
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 0 2px;
-  margin-left: 4px;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.consent-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-/* ==========================================================================
    TOAST NOTIFICATION BAR
    ========================================================================== */
 .toast-banner {
@@ -934,6 +888,7 @@ html, body {
   font-weight: 500;
   line-height: 1.4;
   box-shadow: var(--shadow-float);
+  animation: toastSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .toast-success { border-color: var(--c-walk); }
 .toast-warn { border-color: var(--c-grab); }
@@ -953,8 +908,10 @@ html, body {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  transition: background 0.14s ease, transform 0.12s ease;
 }
 .toast-action:hover { background: var(--accent-hover); }
+.toast-action:active { transform: scale(0.96); }
 
 .toast-close {
   border: none;
@@ -968,11 +925,13 @@ html, body {
   place-items: center;
   font-size: 12px;
   flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
 }
 .toast-close:hover { background: var(--surface-subtle); color: var(--ink); }
+.toast-close:active { transform: scale(0.92); }
 
 /* ==========================================================================
-   ACCESSIBLE MODAL SYSTEM (FEEDBACK, ABOUT, DISCLAIMER, PRIVACY)
+   ACCESSIBLE MODAL SYSTEM (FEEDBACK & UNIFIED INFO)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
@@ -983,6 +942,7 @@ html, body {
   display: grid;
   place-items: center;
   padding: 16px;
+  animation: backdropFade 0.18s ease-out;
 }
 
 .modal-dialog {
@@ -997,7 +957,7 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: popIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-head {
@@ -1182,33 +1142,6 @@ html, body {
   color: var(--ink);
   font-size: 13px;
   line-height: 1.5;
-}
-
-.consent-settings-card {
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-}
-.consent-settings-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.consent-settings-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.consent-settings-status {
-  font-size: 12px;
-  color: var(--ink-muted);
-  margin-top: 2px;
-}
-.consent-settings-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 /* Feedback Form */
@@ -1494,20 +1427,6 @@ html, body {
     border-radius: 12px;
   }
 
-  /* Consent banner sits cleanly above footer & controls */
-  .consent-banner {
-    left: 10px;
-    right: 10px;
-    width: auto;
-    bottom: calc(46px + env(safe-area-inset-bottom));
-  }
-  .consent-actions {
-    justify-content: stretch;
-  }
-  .consent-actions button {
-    flex: 1;
-  }
-
   /* Toast sits cleanly below top search & quick pills */
   .toast-banner {
     top: calc(108px + env(safe-area-inset-top));
@@ -1515,6 +1434,7 @@ html, body {
     right: 10px;
     transform: none;
     max-width: none;
+    animation: toastSlideInMobile 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .maplibregl-ctrl-top-right {
@@ -1550,6 +1470,10 @@ html, body {
     border-right: none;
     border-bottom: none;
     padding-bottom: env(safe-area-inset-bottom);
+    animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .station-popup.minimized {
+    animation: miniBarIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .stats-grid {
@@ -1563,5 +1487,210 @@ html, body {
   .modal-dialog {
     max-height: 88dvh;
     border-radius: 16px;
+    animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ==========================================================================
+   LIGHTWEIGHT MICRO-ANIMATIONS & TACTILE MOTION (GPU-ACCELERATED)
+   ========================================================================== */
+@keyframes uiFadeDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes uiFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sheetSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes miniBarIn {
+  from { opacity: 0.7; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translate(-50%, -12px) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes toastSlideInMobile {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes rowReveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hintBobDesktop {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -3px); }
+}
+
+@keyframes hintBobMobile {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes gpsLocatingPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.34); }
+  50% { box-shadow: 0 0 0 6px rgba(15, 118, 110, 0); }
+}
+
+/* Smooth initial entrance for floating chrome */
+.float-top-left {
+  animation: uiFadeDown 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.float-top-right {
+  animation: uiFadeDown 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+.app-footer,
+.float-bottom-right {
+  animation: uiFadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+/* Gentle breathing float on hint pill */
+.hint-pill {
+  animation: hintBobDesktop 3.2s ease-in-out infinite;
+}
+
+/* Smooth search elevation & dropdown reveal */
+.search-card {
+  transition: border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.search-dropdown {
+  transform-origin: top center;
+  animation: dropIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.search-item {
+  transition: background-color 0.12s ease, transform 0.12s ease;
+}
+.search-item:active {
+  transform: scale(0.99);
+}
+
+/* Crisp station popup & staggered mall rows */
+.station-popup {
+  animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.station-popup.minimized {
+  animation: miniBarIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mall-row {
+  animation: rowReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--row-i, 0) * 28ms) both;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.mall-row:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mall-row:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Mobile-specific bottom-sheet & toast motion overrides */
+@media (max-width: 680px) {
+  .float-top-right {
+    animation-name: uiFadeUp;
+  }
+  .hint-pill {
+    animation: hintBobMobile 3.2s ease-in-out infinite;
+  }
+  .toast-banner {
+    animation: toastSlideInMobile 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .station-popup {
+    animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .station-popup.minimized {
+    animation: miniBarIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .modal-dialog {
+    animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Subtle GPS locating glow */
+.pill-toggle.gps-locating {
+  border-color: var(--accent);
+  color: var(--accent);
+  animation: gpsLocatingPulse 1.3s ease-in-out infinite;
+}
+
+/* Tactile press & hover feedback on interactive buttons */
+.pill-toggle,
+.seg-btn,
+.lang-opt,
+.circle-btn,
+.popup-close,
+.btn-mini-expand,
+.hop-btn,
+.nav-link,
+.footer-link,
+.btn-primary,
+.btn-secondary,
+.icon-clear {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.pill-toggle:hover:not(:disabled),
+.circle-btn:hover {
+  transform: translateY(-1px);
+}
+
+.pill-toggle:active:not(:disabled),
+.seg-btn:active,
+.lang-opt:active,
+.circle-btn:active,
+.popup-close:active,
+.btn-mini-expand:active,
+.hop-btn:active:not(:disabled),
+.nav-link:active,
+.footer-link:active,
+.btn-primary:active:not(:disabled),
+.btn-secondary:active,
+.icon-clear:active {
+  transform: scale(0.95);
+}
+
+.stat-chip {
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.stat-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+/* Respect user OS Reduced Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

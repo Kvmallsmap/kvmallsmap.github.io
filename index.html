@@ -78,9 +78,9 @@
       <div id="search-results" class="search-dropdown hidden" role="listbox" aria-label="Keputusan carian stesen dan mall"></div>
 
       <div class="quick-row">
-        <button id="btn-walk-only" type="button" class="pill-toggle" aria-pressed="false" title="Serlahkan stesen dengan mall jarak jalan kaki ≤750m">
+        <button id="btn-walk-only" type="button" class="pill-toggle" aria-pressed="false" title="Serlahkan stesen dengan mall jarak jalan kaki ≤1km">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m10 22 2-7 3 3v4"/><path d="m7 17 3-6 2-2 4 2 2-2"/></svg>
-          <span id="walk-only-label">Jalan Kaki (≤750m)</span>
+          <span id="walk-only-label">Jalan Kaki (≤1km)</span>
         </button>
         <button id="btn-near-me" type="button" class="pill-toggle" title="Gunakan GPS peranti untuk cari stesen terdekat (koordinat kekal pada peranti)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
@@ -141,18 +141,6 @@
         <button type="button" class="footer-link" id="footer-share-btn">Kongsi</button>
       </nav>
     </footer>
-
-    <!-- Privacy-First Analytics Consent Banner (Mobile-Friendly) -->
-    <aside id="consent-banner" class="consent-banner hidden" role="region" aria-label="Tetapan persetujuan analitik">
-      <div class="consent-text">
-        <span id="consent-copy"><strong>Analitik Privasi:</strong> Kami guna Google Analytics 4 (selepas persetujuan sahaja) untuk menambah baik peta. Koordinat GPS &amp; teks carian anda <strong>tidak</strong> dihantar.</span>
-        <button type="button" class="consent-policy-link" id="consent-open-privacy">Info &amp; Privasi</button>
-      </div>
-      <div class="consent-actions">
-        <button type="button" id="btn-consent-reject" class="btn-secondary btn-sm">Tolak</button>
-        <button type="button" id="btn-consent-accept" class="btn-primary btn-sm">Terima Analitik</button>
-      </div>
-    </aside>
 
     <!-- Non-Blocking Toast Notifications (GPS, Share, Offline, PWA Updates) -->
     <div id="toast-region" class="toast-banner hidden" role="status" aria-live="polite"></div>

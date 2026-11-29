@@ -48,6 +48,10 @@ export function onLangChange(fn: (lang: Lang) => void): () => void {
   return () => listeners.delete(fn);
 }
 
+function fmtThreshold(m: number): string {
+  return m >= 1000 && m % 1000 === 0 ? `${m / 1000}km` : `${m}m`;
+}
+
 export interface Messages {
   searchPlaceholder: string;
   searchLabel: string;
@@ -78,12 +82,6 @@ export interface Messages {
   footerInfo: string;
   footerFeedback: string;
   footerShare: string;
-  consentHtml: string;
-  consentPolicyLink: string;
-  consentReject: string;
-  consentAccept: string;
-  consentSavedAccept: string;
-  consentSavedReject: string;
   walkGroupHeading: (m: number, n: number) => string;
   farGroupHeading: (m: number, n: number) => string;
   nearbyCount: (n: number) => string;
@@ -147,8 +145,8 @@ const MS: Messages = {
   groupMalls: (n) => `Mall (${n})`,
   kindStation: "Stesen",
   kindMall: "Mall",
-  walkFilter: (m) => `Jalan Kaki (≤${m}m)`,
-  walkFilterTitle: (m) => `Serlahkan stesen dengan mall jarak jalan kaki ≤${m}m`,
+  walkFilter: (m) => `Jalan Kaki (≤${fmtThreshold(m)})`,
+  walkFilterTitle: (m) => `Serlahkan stesen dengan mall jarak jalan kaki ≤${fmtThreshold(m)}`,
   nearMe: "Stesen Terdekat",
   nearMeBusy: "Mencari GPS…",
   nearMeTitle: "Gunakan GPS peranti untuk cari stesen terdekat (koordinat kekal pada peranti)",
@@ -166,20 +164,13 @@ const MS: Messages = {
   footerInfo: "Info",
   footerFeedback: "Maklum Balas",
   footerShare: "Kongsi",
-  consentHtml:
-    "<strong>Analitik Privasi:</strong> Kami guna Google Analytics 4 (selepas persetujuan sahaja) untuk menambah baik peta. Koordinat GPS &amp; teks carian anda <strong>tidak</strong> dihantar.",
-  consentPolicyLink: "Info &amp; Privasi",
-  consentReject: "Tolak",
-  consentAccept: "Terima Analitik",
-  consentSavedAccept: "Pilihan analitik disimpan (Diterima).",
-  consentSavedReject: "Analitik dimatikan. Laman berfungsi seperti biasa.",
-  walkGroupHeading: (m, n) => `Jalan Kaki (anggaran ≤${m}m) · ${n}`,
-  farGroupHeading: (m, n) => `Bas / Grab (> ${m}m) · ${n}`,
+  walkGroupHeading: (m, n) => `Jalan Kaki (anggaran ≤${fmtThreshold(m)}) · ${n}`,
+  farGroupHeading: (m, n) => `Bas / Grab (> ${fmtThreshold(m)}) · ${n}`,
   nearbyCount: (n) => `${n} mall terdekat`,
   formerly: (alias) => `dulu ${alias}`,
   lineLabel: (codes) => `Laluan ${codes}`,
   walkOnlyEmpty: (m, total) =>
-    `Tiada mall jarak jalan kaki (≤${m}m) di sini. Matikan penapis <strong>Jalan Kaki</strong> untuk melihat ${total} mall dengan bas/Grab.`,
+    `Tiada mall jarak jalan kaki (≤${fmtThreshold(m)}) di sini. Matikan penapis <strong>Jalan Kaki</strong> untuk melihat ${total} mall dengan bas/Grab.`,
   noDirectMallEmpty: "Tiada mall tersenarai terus di sini. Anggaran mall paling hampir mengikut GPS:",
   popupDisclaimer: "Anggaran jarak (OSM) · Akses pejalan kaki sebenar mungkin berbeza.",
   reportIssue: "Laporkan ralat",
@@ -243,8 +234,8 @@ const EN: Messages = {
   groupMalls: (n) => `Malls (${n})`,
   kindStation: "Station",
   kindMall: "Mall",
-  walkFilter: (m) => `Walk (≤${m}m)`,
-  walkFilterTitle: (m) => `Highlight stations with malls within ~${m}m walking distance`,
+  walkFilter: (m) => `Walk (≤${fmtThreshold(m)})`,
+  walkFilterTitle: (m) => `Highlight stations with malls within ~${fmtThreshold(m)} walking distance`,
   nearMe: "Nearest Station",
   nearMeBusy: "Locating…",
   nearMeTitle: "Use device GPS to find your nearest station (coordinates stay on your device)",
@@ -262,20 +253,13 @@ const EN: Messages = {
   footerInfo: "Info",
   footerFeedback: "Feedback",
   footerShare: "Share",
-  consentHtml:
-    "<strong>Privacy Analytics:</strong> We use Google Analytics 4 (only with your consent) to improve the map. Your GPS coordinates &amp; search text are <strong>never</strong> sent.",
-  consentPolicyLink: "Info &amp; Privacy",
-  consentReject: "Reject",
-  consentAccept: "Accept Analytics",
-  consentSavedAccept: "Analytics preference saved (Accepted).",
-  consentSavedReject: "Analytics disabled. The site works normally.",
-  walkGroupHeading: (m, n) => `Walking (est. ≤${m}m) · ${n}`,
-  farGroupHeading: (m, n) => `Bus / Grab (> ${m}m) · ${n}`,
+  walkGroupHeading: (m, n) => `Walking (est. ≤${fmtThreshold(m)}) · ${n}`,
+  farGroupHeading: (m, n) => `Bus / Grab (> ${fmtThreshold(m)}) · ${n}`,
   nearbyCount: (n) => `${n} nearby ${n === 1 ? "mall" : "malls"}`,
   formerly: (alias) => `formerly ${alias}`,
   lineLabel: (codes) => `Line ${codes}`,
   walkOnlyEmpty: (m, total) =>
-    `No malls within walking distance (≤${m}m) here. Turn off the <strong>Walk</strong> filter to view ${total} mall(s) via bus/Grab.`,
+    `No malls within walking distance (≤${fmtThreshold(m)}) here. Turn off the <strong>Walk</strong> filter to view ${total} mall(s) via bus/Grab.`,
   noDirectMallEmpty: "No directly listed malls here. Closest malls by GPS estimate:",
   popupDisclaimer: "Estimated distance (OSM) · Actual pedestrian access may vary.",
   reportIssue: "Report issue",

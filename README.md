@@ -13,18 +13,18 @@ An independent interactive Progressive Web App (PWA) that helps everyday commute
   - **Peta Rasmi (Default):** Interactive schematic view layered on the RapidKL V2 transit map with 159 aligned station hotspots, clamped zoom/pan bounds (no empty white margins), pinch-to-zoom, and double-tap zoom. Works **100% offline** after install.
   - **Peta GPS (Lazy-Loaded):** Street-level geographic map powered by MapLibre GL JS + OpenFreeMap vector tiles, dynamically loaded only when selected, featuring a collapsible station popup bar and one-tap Reset View (`⟲`) for viewing full rail and mall connector lines unobstructed.
 - **Bilingual Interface (`BM | EN`):** Instant site-wide Bahasa Melayu & English language toggle (persisted in `localStorage`).
-- **Station Popup & Access Grouping:** Click any station to view nearby malls grouped consistently by the `WALK_THRESHOLD_M = 750` threshold:
-  - **Walking (`≤750m`):** Estimated footpath distance and walking minutes.
-  - **Bus / Grab (`> 750m`):** Feeder/trunk/shuttle route codes (e.g., `Bas T804`, `GOKL`, `Shuttle`) and estimated bus/Grab travel times.
+- **Station Popup & Access Grouping:** Click any station to view nearby malls grouped consistently by the `WALK_THRESHOLD_M = 1000` (`≤1km`) threshold:
+  - **Walking (`≤1km`):** Estimated footpath distance and walking minutes.
+  - **Bus / Grab (`> 1km`):** Feeder/trunk/shuttle route codes (e.g., `Bas T804`, `GOKL`, `Shuttle`) and estimated bus/Grab travel times.
   - **Direct Google Maps Directions (`Maps ↗`):** Launches Google Maps from the station's coordinates to the selected mall using the appropriate travel mode.
   - **Prev / Next Station Hop & Minimize (`⌄`):** Navigate sequentially along any transit line or collapse the popup to inspect full map routes.
-- **Intuitive Search:** Search across 159 stations and 231 malls with spelling-variation handling (e.g., `one utama` / `1 utama`, `tesco` / `lotus's`, `klia2`), keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), single clean clear button, and helpful empty-state hints.
+- **Intuitive Search:** Search across 159 stations and 228 malls (all within `≤20km` of transit) with spelling-variation handling (e.g., `one utama` / `1 utama`, `tesco` / `lotus's`, `klia2`), keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), single clean clear button, and helpful empty-state hints.
 - **Honest GPS Nearest Station:** Finds the closest transit station locally in your browser without sending coordinates to analytics. Gracefully handles denied permissions, timeouts, and unsupported browsers without silently substituting unrelated locations.
 - **Direct Web Feedback & Share:**
   - Native Web Share API with automatic clipboard fallback and confirmation toast.
-  - Direct on-web Feedback modal (no GitHub account required) with 7 structured categories, optional contact details, pre-filled station context from station popups, hidden honeypot + cooldown anti-spam guards, and JSON POST delivery via `VITE_FEEDBACK_ENDPOINT` (with copy-report fallback if offline).
-- **Unified Info Popup:** Single **Info** dialog combining About, concise Disclaimer, and Privacy Policy + live analytics consent controls.
-- **Privacy-First Google Analytics 4 (GA4):** Consent-gated opt-in banner; zero analytics scripts loaded or events transmitted before consent.
+  - Direct on-web Feedback modal (no GitHub account required) with 7 structured categories, optional contact details, pre-filled station context from station popups, hidden honeypot + cooldown anti-spam guards, and JSON POST delivery via `VITE_FEEDBACK_ENDPOINT`.
+- **Unified Info Popup:** Single **Info** dialog combining About, concise Disclaimer, and Privacy Policy.
+- **Privacy-Safe Google Analytics 4 (GA4):** Lightweight aggregate analytics with IP anonymization and ad tracking disabled; never sends GPS coordinates, raw search queries, or PII.
 - **Offline-Capable PWA:** Versioned Service Worker with Network-First dataset updates, offline indicator, install prompt, and non-intrusive "Update available" prompt when a new version is deployed.
 
 ---
@@ -60,20 +60,20 @@ Create a `.env.local` file for local testing (gitignored), or configure reposito
 ### Google Analytics 4 Setup & Reporting
 See [`docs/GA4_ANALYTICS.md`](docs/GA4_ANALYTICS.md) for:
 - Exact GA4 setup steps for local dev and GitHub Pages.
-- The complete list of 14 tracked events and privacy-safe categorical parameters.
+- The complete list of 13 tracked events and privacy-safe categorical parameters.
 - Custom dimensions to register and how to build reports in GA4 Explore.
 
-> **Privacy Guarantees:** GA4 never loads before explicit user consent. Precise GPS coordinates, raw search queries, feedback descriptions, and contact information are **never** transmitted to GA4. Consent (`kv_malls_analytics_consent`), theme (`kv_malls_theme`), and language (`kv_malls_lang`) preferences are stored locally in `localStorage`.
+> **Privacy Guarantees:** Precise GPS coordinates, raw search queries, feedback descriptions, and contact information are **never** transmitted to GA4. Ad tracking & Google Signals are disabled, and IP anonymization is enabled. Only theme (`kv_malls_theme`) and language (`kv_malls_lang`) preferences are stored locally in `localStorage`.
 
 ---
 
 ## Dataset Coverage, Sources & Maintenance
 
-Current coverage (`public/data/klang_valley_malls_transit.json`):
+Current coverage (`public/data/klang_valley_malls_transit.json`, filtered to malls within `≤20km` of Klang Valley transit):
 - **13** rail & BRT lines
 - **159** transit stations
-- **231** shopping malls, hypermarkets & hubs
-- **358** station–mall access links
+- **228** shopping malls, hypermarkets & hubs
+- **352** station–mall access links
 
 ### Data Sources
 - RapidKL / APAD Integrated Transit Map V2 (schematic rail map background)
@@ -84,7 +84,7 @@ Current coverage (`public/data/klang_valley_malls_transit.json`):
 
 ### Updating Malls, Stations, or Thresholds
 1. **Add / Edit / Remove Malls or Links:** Edit `public/data/klang_valley_malls_transit.json` (`malls` and `station_mall_links`), update `meta.last_updated`, and keep `public/data/malls.geojson` & `public/data/stations.geojson` in sync.
-2. **Walking Distance Threshold:** Defined once in `WALK_THRESHOLD_M` (`750` meters) inside `src/types.ts` and reflected dynamically in popup labels.
+2. **Walking Distance Threshold:** Defined once in `WALK_THRESHOLD_M` (`1000` meters / `1km`) inside `src/types.ts` and reflected dynamically in popup labels.
 3. **Key Source Modules:**
    - `src/main.ts` — App orchestration, search, GPS, station popup, lazy map loading, PWA lifecycle
    - `src/i18n.ts` — Bilingual (`BM | EN`) UI dictionary & language state store

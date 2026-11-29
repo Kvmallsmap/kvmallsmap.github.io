@@ -5,10 +5,10 @@ export type MallCategory = "mall" | "hypermarket" | "attraction" | "hub";
 export type AccessBucket = "walk" | "bus" | "grab";
 
 /**
- * Walking-distance threshold (750m estimated footpath distance, ~9–10 min walk).
- * All UI filters and group headings display this exact threshold (≤750m).
+ * Walking-distance threshold (1000m / 1km estimated footpath distance, ~12–13 min walk).
+ * All UI filters and group headings display this exact threshold (≤1km).
  */
-export const WALK_THRESHOLD_M = 750;
+export const WALK_THRESHOLD_M = 1000;
 
 export interface TransitLine {
   id: string;

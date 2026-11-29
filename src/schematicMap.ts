@@ -42,6 +42,7 @@ export class RapidKLMapController {
   private vb: [number, number, number, number] = [...RAPIDKL_DEFAULT_VB];
   private callbacks: RapidKLCallbacks;
   private suppressClick = false;
+  private animRafId: number | null = null;
   private lastRenderArgs: [
     AppState,
     Map<string, StationMallLink[]>,
@@ -70,6 +71,13 @@ export class RapidKLMapController {
     this.setViewBox([...RAPIDKL_DEFAULT_VB], false);
     this.bindPanZoom();
     window.addEventListener("resize", () => this.redraw());
+  }
+
+  private cancelAnimation() {
+    if (this.animRafId !== null) {
+      cancelAnimationFrame(this.animRafId);
+      this.animRafId = null;
+    }
   }
 
   private getUnitScale(): number {
@@ -132,23 +140,64 @@ export class RapidKLMapController {
   }
 
   public setViewBox(vb: [number, number, number, number], redraw = true) {
+    this.cancelAnimation();
     this.vb = this.clampViewBox(vb);
     this.svg.setAttribute("viewBox", this.vb.map((v) => v.toFixed(1)).join(" "));
     if (redraw) this.redraw();
   }
 
-  public zoomBy(factor: number, cx?: number, cy?: number) {
+  public animateViewBox(target: [number, number, number, number], durationMs = 260) {
+    const dest = this.clampViewBox(target);
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || durationMs <= 0) {
+      this.setViewBox(dest, true);
+      return;
+    }
+    this.cancelAnimation();
+    const start: [number, number, number, number] = [...this.vb];
+    const t0 = performance.now();
+
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / durationMs);
+      // Smooth ease-out cubic
+      const e = 1 - Math.pow(1 - p, 3);
+      this.vb = [
+        start[0] + (dest[0] - start[0]) * e,
+        start[1] + (dest[1] - start[1]) * e,
+        start[2] + (dest[2] - start[2]) * e,
+        start[3] + (dest[3] - start[3]) * e,
+      ];
+      this.svg.setAttribute("viewBox", this.vb.map((v) => v.toFixed(1)).join(" "));
+      if (p < 1) {
+        this.animRafId = requestAnimationFrame(step);
+      } else {
+        this.animRafId = null;
+        this.vb = dest;
+        this.redraw();
+      }
+    };
+    this.animRafId = requestAnimationFrame(step);
+  }
+
+  public zoomBy(factor: number, cx?: number, cy?: number, animate = false) {
     const [x, y, w, h] = this.vb;
     const nw = Math.max(MIN_VB_W, Math.min(MAX_VB_W, w * factor));
     const nh = nw * (h / w);
     const mx = cx ?? x + w / 2;
     const my = cy ?? y + h / 2;
-    this.setViewBox([
+    const next: [number, number, number, number] = [
       mx - ((mx - x) / w) * nw,
       my - ((my - y) / h) * nh,
       nw,
       nh,
-    ]);
+    ];
+    if (animate) {
+      this.animateViewBox(next, 220);
+    } else {
+      this.setViewBox(next);
+    }
   }
 
   public focusStation(station: Station) {
@@ -161,7 +210,7 @@ export class RapidKLMapController {
     const isDesktop = window.innerWidth > 680;
     const ox = isDesktop ? w * 0.16 : 0;
     const oy = isDesktop ? 0 : -h * 0.16;
-    this.setViewBox([sx - w / 2 - ox, sy - h / 2 - oy, w, h]);
+    this.animateViewBox([sx - w / 2 - ox, sy - h / 2 - oy, w, h], 280);
   }
 
   private redraw() {
@@ -202,6 +251,7 @@ export class RapidKLMapController {
 
     this.svg.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      this.cancelAnimation();
       this.hideTooltip();
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
@@ -287,7 +337,7 @@ export class RapidKLMapController {
           const tapDist = Math.hypot(e.clientX - lastTapPos[0], e.clientY - lastTapPos[1]);
           if (now - lastTapTime < 300 && tapDist < 36) {
             const [sx, sy] = this.clientToSvg(e.clientX, e.clientY);
-            this.zoomBy(0.62, sx, sy);
+            this.zoomBy(0.62, sx, sy, true);
             lastTapTime = 0;
             this.suppressClick = true;
             setTimeout(() => { this.suppressClick = false; }, 40);
