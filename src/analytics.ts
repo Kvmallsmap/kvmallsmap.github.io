@@ -1,20 +1,12 @@
 /**
- * Privacy-first Google Analytics 4 (GA4) manager with explicit opt-in consent.
+ * Privacy-safe Google Analytics 4 (GA4) manager.
  *
  * Guarantees:
  * - Reads Measurement ID strictly from `import.meta.env.VITE_GA_MEASUREMENT_ID` (never hardcoded).
- * - Never injects gtag.js or transmits any network request until the user explicitly accepts analytics.
- * - Functions gracefully as a no-op if VITE_GA_MEASUREMENT_ID is unset or invalid.
- * - Prevents duplicate page views.
+ * - Initializes cleanly at startup when VITE_GA_MEASUREMENT_ID is configured; gracefully no-ops otherwise.
+ * - Disables ad storage, ad personalization, and Google Signals; enables IP anonymization.
  * - Transmits only predefined categorical parameters (never GPS coordinates, raw search text, or PII).
  */
-
-export type ConsentStatus = "accepted" | "rejected";
-
-export interface ConsentRecord {
-  status: ConsentStatus;
-  updatedAt: string;
-}
 
 export type AnalyticsEventMap = {
   mall_search: {
@@ -72,22 +64,16 @@ export type AnalyticsEventMap = {
   pwa_install: {
     outcome: "accepted" | "dismissed" | "installed";
   };
-  consent_update: {
-    status: ConsentStatus;
-    source: "banner" | "settings";
-  };
 };
 
 export type AnalyticsEventName = keyof AnalyticsEventMap;
 
-const CONSENT_STORAGE_KEY = "kv_malls_analytics_consent";
 const GA_ID_PATTERN = /^G-[A-Z0-9]{4,20}$/i;
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    [key: `ga-disable-${string}`]: boolean | undefined;
   }
 }
 
@@ -96,66 +82,18 @@ const MEASUREMENT_ID = GA_ID_PATTERN.test(RAW_GA_ID) ? RAW_GA_ID : "";
 
 let initialized = false;
 let scriptInjected = false;
-let memoryConsent: ConsentRecord | null = null;
-const consentListeners = new Set<(record: ConsentRecord | null) => void>();
 
 export function isAnalyticsConfigured(): boolean {
   return MEASUREMENT_ID.length > 0;
 }
 
-export function getStoredConsent(): ConsentRecord | null {
-  try {
-    const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (!raw) return memoryConsent;
-    const parsed = JSON.parse(raw) as Partial<ConsentRecord>;
-    if (parsed.status === "accepted" || parsed.status === "rejected") {
-      return {
-        status: parsed.status,
-        updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
-      };
-    }
-  } catch {
-    return memoryConsent;
-  }
-  return memoryConsent;
-}
-
-function saveConsent(record: ConsentRecord): void {
-  memoryConsent = record;
-  try {
-    window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(record));
-  } catch {
-    // Storage may be disabled in private browsing; keep in-memory state.
-  }
-}
-
-export function onConsentChange(listener: (record: ConsentRecord | null) => void): () => void {
-  consentListeners.add(listener);
-  return () => consentListeners.delete(listener);
-}
-
-function notifyConsentListeners(record: ConsentRecord | null): void {
-  for (const fn of consentListeners) {
-    try {
-      fn(record);
-    } catch {
-      // Isolate listener errors
-    }
-  }
-}
-
 function ensureGtagInitialized(): boolean {
   if (!MEASUREMENT_ID) return false;
-  const consent = getStoredConsent();
-  if (consent?.status !== "accepted") return false;
-
-  window[`ga-disable-${MEASUREMENT_ID}`] = false;
 
   if (!window.dataLayer) {
     window.dataLayer = [];
   }
   if (!window.gtag) {
-    // Official Google tag queue pattern (must push `arguments` object)
     window.gtag = function gtag() {
       // eslint-disable-next-line prefer-rest-params
       window.dataLayer!.push(arguments);
@@ -190,72 +128,27 @@ function ensureGtagInitialized(): boolean {
       allow_ad_personalization_signals: false,
     });
     initialized = true;
-  } else {
-    window.gtag("consent", "update", {
-      analytics_storage: "granted",
-    });
   }
 
   return true;
 }
 
 /**
- * Call once at startup. Initializes GA4 ONLY if the user has already granted consent
- * in a prior visit; otherwise stays completely dormant without injecting gtag.js.
+ * Call once at startup to initialize privacy-safe GA4 analytics automatically.
  */
-export function initAnalyticsIfConsented(): void {
-  const consent = getStoredConsent();
-  if (consent?.status === "accepted") {
-    ensureGtagInitialized();
-  } else if (MEASUREMENT_ID) {
-    window[`ga-disable-${MEASUREMENT_ID}`] = true;
-  }
-}
-
-/**
- * Update consent preference from the consent banner or Privacy settings.
- */
-export function setAnalyticsConsent(
-  status: ConsentStatus,
-  source: "banner" | "settings"
-): ConsentRecord {
-  const record: ConsentRecord = {
-    status,
-    updatedAt: new Date().toISOString(),
-  };
-  saveConsent(record);
-
-  if (status === "accepted") {
-    if (ensureGtagInitialized()) {
-      trackEvent("consent_update", { status: "accepted", source });
-    }
-  } else {
-    // User rejected or withdrew consent: immediately disable GA4 and send no further events.
-    if (MEASUREMENT_ID) {
-      window[`ga-disable-${MEASUREMENT_ID}`] = true;
-      if (initialized && typeof window.gtag === "function") {
-        window.gtag("consent", "update", {
-          analytics_storage: "denied",
-        });
-      }
-    }
-  }
-
-  notifyConsentListeners(record);
-  return record;
+export function initAnalytics(): void {
+  ensureGtagInitialized();
 }
 
 /**
  * Send a privacy-safe categorical event to GA4.
- * Silently no-ops if consent has not been accepted or VITE_GA_MEASUREMENT_ID is unset.
+ * Silently no-ops if VITE_GA_MEASUREMENT_ID is unset.
  */
 export function trackEvent<K extends AnalyticsEventName>(
   eventName: K,
   params: AnalyticsEventMap[K]
 ): void {
   if (!MEASUREMENT_ID) return;
-  const consent = getStoredConsent();
-  if (consent?.status !== "accepted") return;
   if (!ensureGtagInitialized() || typeof window.gtag !== "function") return;
 
   window.gtag("event", eventName, { ...params });

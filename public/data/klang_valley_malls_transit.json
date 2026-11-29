@@ -14,8 +14,15 @@
     "counts": {
       "lines": 13,
       "stations": 159,
-      "malls": 231,
-      "station_mall_links": 358
+      "malls": 228,
+      "links": 352,
+      "by_mode": {
+        "grab_drt": 34,
+        "feeder_bus": 127,
+        "walk": 152,
+        "trunk_bus": 34,
+        "shuttle": 5
+      }
     },
     "geocoding": {
       "stations_geocoded": 159,
@@ -4746,56 +4753,6 @@
       "address": "168 Park Mall, Jalan PS 7, Taman Prima Selayang, Batu Caves, Majlis Perbandaran Selayang, Gombak, Selangor, 68100, Malaysia",
       "geo_source": "osm_nominatim",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.248476,101.649045"
-    },
-    {
-      "id": "mall-genting-highlands-premium-outlets-gpo",
-      "name": "Genting Highlands Premium Outlets (GPO)",
-      "brand_chain": "Genting",
-      "category": "mall",
-      "district": "Genting Highlands",
-      "hd_xy": [
-        2145,
-        445
-      ],
-      "plain_xy": [
-        2496.7,
-        431.6
-      ],
-      "plain_norm": [
-        0.69897,
-        0.08459
-      ],
-      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Genting+Highlands+Premium+Outlets+(GPO)+Malaysia",
-      "lat": 3.403179,
-      "lng": 101.78301,
-      "address": "Genting Highlands Premium Outlets, Genting Sempah - Genting Highlands Highway, Gohtong Jaya, Genting Highlands, Bentong, Pahang, 69000, Malaysia",
-      "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.403179,101.78301"
-    },
-    {
-      "id": "mall-skyavenue-resorts-world-genting",
-      "name": "SkyAvenue (Resorts World Genting)",
-      "brand_chain": "Genting",
-      "category": "mall",
-      "district": "Genting Highlands",
-      "hd_xy": [
-        2305,
-        485
-      ],
-      "plain_xy": [
-        2700.9,
-        478.5
-      ],
-      "plain_norm": [
-        0.75612,
-        0.09378
-      ],
-      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=SkyAvenue+(Resorts+World+Genting)+Malaysia",
-      "lat": 3.424393,
-      "lng": 101.796114,
-      "address": "SkyAvenue Complex, Gohtong Way, Genting Highlands, Bentong, Pahang, 69000, Malaysia",
-      "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.424393,101.796114"
     },
     {
       "id": "mall-terminal-bersepadu-gombak-tbg",
@@ -9723,31 +9680,6 @@
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.719785,101.922692"
     },
     {
-      "id": "mall-regina-mall-port-dickson",
-      "name": "Regina Mall Port Dickson",
-      "brand_chain": null,
-      "category": "mall",
-      "district": "Port Dickson",
-      "hd_xy": [
-        3125,
-        3265
-      ],
-      "plain_xy": [
-        3727.2,
-        3718.6
-      ],
-      "plain_norm": [
-        1.04344,
-        0.7287
-      ],
-      "google_maps_search": "https://www.google.com/maps/search/?api=1&query=Regina+Mall+Port+Dickson+Malaysia",
-      "lat": 2.524145,
-      "lng": 101.801814,
-      "address": "Regina Mall Port Dickson, Persiaran Waterfront, PD Waterfront, Kampung Gelam, Port Dickson, Negeri Sembilan, 71000, Malaysia",
-      "geo_source": "osm_nominatim",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.524145,101.801814"
-    },
-    {
       "id": "mall-kipmall-senawang",
       "name": "KIPMall Senawang",
       "brand_chain": "KIPMall",
@@ -10456,78 +10388,6 @@
       "drive_distance_m": 8353,
       "est_grab_minutes": 14,
       "est_bus_minutes": 21
-    },
-    {
-      "id": "lnk-020",
-      "station_id": "stn-gombak",
-      "station_name": "Gombak",
-      "mall_id": "mall-genting-highlands-premium-outlets-gpo",
-      "mall_name": "Genting Highlands Premium Outlets (GPO)",
-      "access_mode": "shuttle",
-      "route_codes": [
-        "Go Genting"
-      ],
-      "notes": "Bas ekspres Go Genting",
-      "est_distance_m": 31839,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 31839,
-      "est_grab_minutes": 36,
-      "est_bus_minutes": 50
-    },
-    {
-      "id": "lnk-021",
-      "station_id": "stn-kl-sentral",
-      "station_name": "KL Sentral",
-      "mall_id": "mall-genting-highlands-premium-outlets-gpo",
-      "mall_name": "Genting Highlands Premium Outlets (GPO)",
-      "access_mode": "shuttle",
-      "route_codes": [
-        "Go Genting"
-      ],
-      "notes": "Bas ekspres Go Genting",
-      "est_distance_m": 46792,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 46792,
-      "est_grab_minutes": 57,
-      "est_bus_minutes": 77
-    },
-    {
-      "id": "lnk-022",
-      "station_id": "stn-gombak",
-      "station_name": "Gombak",
-      "mall_id": "mall-skyavenue-resorts-world-genting",
-      "mall_name": "SkyAvenue (Resorts World Genting)",
-      "access_mode": "shuttle",
-      "route_codes": [
-        "Go Genting"
-      ],
-      "notes": "Bas ekspres Go Genting + Awana SkyWay",
-      "est_distance_m": 39561,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 39561,
-      "est_grab_minutes": 49,
-      "est_bus_minutes": 67
-    },
-    {
-      "id": "lnk-023",
-      "station_id": "stn-kl-sentral",
-      "station_name": "KL Sentral",
-      "mall_id": "mall-skyavenue-resorts-world-genting",
-      "mall_name": "SkyAvenue (Resorts World Genting)",
-      "access_mode": "shuttle",
-      "route_codes": [
-        "Go Genting"
-      ],
-      "notes": "Bas ekspres Go Genting",
-      "est_distance_m": 54514,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 54514,
-      "est_grab_minutes": 70,
-      "est_bus_minutes": 93
     },
     {
       "id": "lnk-024",
@@ -13373,24 +13233,6 @@
       "est_bus_minutes": null
     },
     {
-      "id": "lnk-192",
-      "station_id": "stn-uitm-shah-alam",
-      "station_name": "UiTM Shah Alam",
-      "mall_id": "mall-setia-city-mall",
-      "mall_name": "Setia City Mall",
-      "access_mode": "trunk_bus",
-      "route_codes": [
-        "753"
-      ],
-      "notes": "Bas RapidKL 753",
-      "est_distance_m": 21745,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 21745,
-      "est_grab_minutes": 34,
-      "est_bus_minutes": 47
-    },
-    {
       "id": "lnk-193",
       "station_id": "stn-skypark-terminal",
       "station_name": "Skypark Terminal",
@@ -14342,42 +14184,6 @@
       "drive_distance_m": 2160,
       "est_grab_minutes": 5,
       "est_bus_minutes": 10
-    },
-    {
-      "id": "lnk-248",
-      "station_id": "stn-kl-sentral",
-      "station_name": "KL Sentral",
-      "mall_id": "mall-ioi-mall-puchong",
-      "mall_name": "IOI Mall Puchong",
-      "access_mode": "trunk_bus",
-      "route_codes": [
-        "600"
-      ],
-      "notes": "Bas RapidKL 600",
-      "est_distance_m": 21147,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 21147,
-      "est_grab_minutes": 33,
-      "est_bus_minutes": 46
-    },
-    {
-      "id": "lnk-249",
-      "station_id": "stn-putrajaya-sentral",
-      "station_name": "Putrajaya Sentral",
-      "mall_id": "mall-ioi-mall-puchong",
-      "mall_name": "IOI Mall Puchong",
-      "access_mode": "trunk_bus",
-      "route_codes": [
-        "506"
-      ],
-      "notes": "Bas RapidKL 506",
-      "est_distance_m": 20946,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 20946,
-      "est_grab_minutes": 28,
-      "est_bus_minutes": 41
     },
     {
       "id": "lnk-250",
@@ -15475,26 +15281,6 @@
       "est_bus_minutes": 9
     },
     {
-      "id": "lnk-313",
-      "station_id": "stn-seremban",
-      "station_name": "Seremban",
-      "mall_id": "mall-regina-mall-port-dickson",
-      "mall_name": "Regina Mall Port Dickson",
-      "access_mode": "trunk_bus",
-      "route_codes": [
-        "N30A",
-        "N30B",
-        "F300"
-      ],
-      "notes": "Bas BAS.MY N30A/N30B + F300",
-      "est_distance_m": 31487,
-      "est_walk_minutes": null,
-      "walk_distance_m": null,
-      "drive_distance_m": 31487,
-      "est_grab_minutes": 39,
-      "est_bus_minutes": 54
-    },
-    {
       "id": "lnk-314",
       "station_id": "stn-senawang",
       "station_name": "Senawang",
@@ -16251,6 +16037,40 @@
       "est_walk_minutes": null,
       "est_grab_minutes": 29,
       "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-400",
+      "station_id": "stn-pasar-klang",
+      "station_name": "Pasar Klang",
+      "mall_id": "mall-setia-city-mall",
+      "mall_name": "Setia City Mall",
+      "access_mode": "grab_drt",
+      "route_codes": [],
+      "notes": "Stesen terdekat ke Setia City Mall (~9.6 km)",
+      "est_distance_m": 9550,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 9550,
+      "est_grab_minutes": 15,
+      "est_bus_minutes": null
+    },
+    {
+      "id": "lnk-401",
+      "station_id": "stn-seksyen-7-shah-alam",
+      "station_name": "Seksyen 7 Shah Alam",
+      "mall_id": "mall-setia-city-mall",
+      "mall_name": "Setia City Mall",
+      "access_mode": "trunk_bus",
+      "route_codes": [
+        "753"
+      ],
+      "notes": "Bas RapidKL 753",
+      "est_distance_m": 10530,
+      "est_walk_minutes": null,
+      "walk_distance_m": null,
+      "drive_distance_m": 10530,
+      "est_grab_minutes": 22,
+      "est_bus_minutes": 31
     }
   ]
 }

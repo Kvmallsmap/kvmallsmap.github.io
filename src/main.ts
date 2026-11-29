@@ -4,10 +4,7 @@ import {
   bucketMallCount,
   bucketQueryLength,
   bucketResultCount,
-  getStoredConsent,
-  initAnalyticsIfConsented,
-  onConsentChange,
-  setAnalyticsConsent,
+  initAnalytics,
   trackEvent,
 } from "./analytics";
 import type { GeoFeatureCollection, GeoMapController } from "./geoMap";
@@ -84,7 +81,7 @@ function saveTheme(theme: "light" | "dark"): void {
 
 async function boot() {
   initLang();
-  initAnalyticsIfConsented();
+  initAnalytics();
 
   const initialTheme = getSavedTheme();
   document.documentElement.setAttribute("data-theme", initialTheme);
@@ -180,11 +177,6 @@ async function boot() {
   const footerInfoBtn = document.getElementById("footer-info-btn")!;
   const footerFeedbackBtn = document.getElementById("footer-feedback-btn")!;
   const footerShareBtn = document.getElementById("footer-share-btn")!;
-  const consentBanner = document.getElementById("consent-banner")!;
-  const consentCopy = document.getElementById("consent-copy")!;
-  const btnConsentAccept = document.getElementById("btn-consent-accept")!;
-  const btnConsentReject = document.getElementById("btn-consent-reject")!;
-  const btnConsentPrivacy = document.getElementById("consent-open-privacy")!;
   const modalBackdrop = document.getElementById("modal-backdrop")!;
   const modalDialog = document.getElementById("modal-dialog")!;
 
@@ -229,11 +221,6 @@ async function boot() {
     footerInfoBtn.textContent = t.footerInfo;
     footerFeedbackBtn.textContent = t.footerFeedback;
     footerShareBtn.textContent = t.footerShare;
-
-    consentCopy.innerHTML = t.consentHtml;
-    btnConsentPrivacy.innerHTML = t.consentPolicyLink;
-    btnConsentReject.textContent = t.consentReject;
-    btnConsentAccept.textContent = t.consentAccept;
   }
 
   applyStaticTranslations();
@@ -245,26 +232,6 @@ async function boot() {
       renderSearchDropdown(searchInput.value);
     }
     render();
-  });
-
-  // Consent Banner management
-  const syncConsentBanner = () => {
-    const decided = getStoredConsent() !== null;
-    consentBanner.classList.toggle("hidden", decided);
-  };
-  syncConsentBanner();
-  onConsentChange(syncConsentBanner);
-
-  btnConsentAccept.addEventListener("click", () => {
-    setAnalyticsConsent("accepted", "banner");
-    showToast({ message: msg().consentSavedAccept, tone: "success" });
-  });
-  btnConsentReject.addEventListener("click", () => {
-    setAnalyticsConsent("rejected", "banner");
-    showToast({ message: msg().consentSavedReject, tone: "info" });
-  });
-  btnConsentPrivacy.addEventListener("click", () => {
-    modals.openInfo("privacy");
   });
 
   // Single-CTA Footer actions (no duplicates in header)
@@ -472,15 +439,16 @@ async function boot() {
     return { prev: null, next: null };
   }
 
-  function renderMallRow(station: Station, link: StationMallLink, mall: Mall): string {
+  function renderMallRow(station: Station, link: StationMallLink, mall: Mall, rowIndex = 0): string {
     const t = msg();
     const cls = classifyLink(link);
     const distStr = fmtDist(cls.displayDistM ?? link.est_distance_m);
     const isHi = state.highlightMallId === mall.id;
     const gmapsDir = `https://www.google.com/maps/dir/?api=1&origin=${station.lat},${station.lng}&destination=${mall.lat},${mall.lng}&travelmode=${cls.travelMode}`;
+    const staggerIdx = Math.min(rowIndex, 6);
 
     return `
-      <div class="mall-row ${isHi ? "highlighted" : ""}" data-mall-id="${mall.id}" role="button" tabindex="0">
+      <div class="mall-row ${isHi ? "highlighted" : ""}" style="--row-i:${staggerIdx}" data-mall-id="${mall.id}" role="button" tabindex="0">
         <div class="mode-icon-box mode-icon-${cls.bucket}" title="${escHtml(cls.shortBadge)}">
           ${ICONS[cls.bucket]}
         </div>
@@ -572,6 +540,7 @@ async function boot() {
 
     popupEl.classList.remove("minimized");
 
+    let rowCounter = 0;
     let bodyHtml = "";
     if (walkLinks.length > 0) {
       bodyHtml += `
@@ -584,7 +553,7 @@ async function boot() {
             ${walkLinks
               .map((l) => {
                 const m = mallsMap.get(l.mall_id);
-                return m ? renderMallRow(s, l, m) : "";
+                return m ? renderMallRow(s, l, m, rowCounter++) : "";
               })
               .join("")}
           </div>
@@ -602,7 +571,7 @@ async function boot() {
             ${farLinks
               .map((l) => {
                 const m = mallsMap.get(l.mall_id);
-                return m ? renderMallRow(s, l, m) : "";
+                return m ? renderMallRow(s, l, m, rowCounter++) : "";
               })
               .join("")}
           </div>
@@ -782,7 +751,6 @@ async function boot() {
 
     searchTrackTimer = window.setTimeout(() => {
       searchTrackTimer = null;
-      if (getStoredConsent()?.status !== "accepted") return;
       if (sig === lastTrackedSearchSig) return;
       lastTrackedSearchSig = sig;
       if (total === 0) {
@@ -1029,6 +997,7 @@ async function boot() {
     }
 
     btnNearMe.setAttribute("disabled", "true");
+    btnNearMe.classList.add("gps-locating");
     nearMeLabel.textContent = t.nearMeBusy;
     showToast({ message: t.gpsRequesting, tone: "info", durationMs: 3500 });
 
@@ -1036,6 +1005,7 @@ async function boot() {
       (pos) => {
         const tn = msg();
         btnNearMe.removeAttribute("disabled");
+        btnNearMe.classList.remove("gps-locating");
         nearMeLabel.textContent = tn.nearMe;
 
         const lat = pos.coords.latitude;
@@ -1077,6 +1047,7 @@ async function boot() {
       (err) => {
         const tn = msg();
         btnNearMe.removeAttribute("disabled");
+        btnNearMe.classList.remove("gps-locating");
         nearMeLabel.textContent = tn.nearMe;
 
         if (err.code === err.PERMISSION_DENIED) {
@@ -1135,10 +1106,10 @@ async function boot() {
   btnRapidkl.onclick = () => void setViewMode("rapidkl");
   btnGeo.onclick = () => void setViewMode("geo");
 
-  // Map Zoom & Reset Controls
-  btnRklZoomIn.onclick = () => rklCtrl.zoomBy(0.75);
-  btnRklZoomOut.onclick = () => rklCtrl.zoomBy(1.33);
-  btnRklZoomReset.onclick = () => rklCtrl.setViewBox([...RAPIDKL_DEFAULT_VB]);
+  // Map Zoom & Reset Controls (smooth animated glide)
+  btnRklZoomIn.onclick = () => rklCtrl.zoomBy(0.75, undefined, undefined, true);
+  btnRklZoomOut.onclick = () => rklCtrl.zoomBy(1.33, undefined, undefined, true);
+  btnRklZoomReset.onclick = () => rklCtrl.animateViewBox([...RAPIDKL_DEFAULT_VB], 280);
   btnGeoZoomReset.onclick = () => geoCtrl?.resetView(true);
 
   // Theme Toggle

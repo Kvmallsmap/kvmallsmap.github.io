@@ -1,13 +1,6 @@
-import {
-  getStoredConsent,
-  isAnalyticsConfigured,
-  onConsentChange,
-  setAnalyticsConsent,
-  trackEvent,
-} from "./analytics";
+import { trackEvent } from "./analytics";
 import { getLang, onLangChange } from "./i18n";
 import { CANONICAL_URL } from "./share";
-import { showToast } from "./toast";
 import type { TransitMallsDataset } from "./types";
 
 export interface FeedbackContext {
@@ -123,12 +116,6 @@ export class ModalManager {
       }
     });
 
-    onConsentChange(() => {
-      if (this.activeKind === "info") {
-        this.renderInfoModal();
-      }
-    });
-
     onLangChange(() => {
       if (this.activeKind === "info") {
         this.renderInfoModal();
@@ -202,41 +189,6 @@ export class ModalManager {
     const mallCount = this.db.malls.length;
     const lineCount = this.db.lines.length;
     const linkCount = this.db.station_mall_links.length;
-    const consent = getStoredConsent();
-    const configured = isAnalyticsConfigured();
-
-    const statusText = isMs
-      ? consent?.status === "accepted"
-        ? "Diterima (Aktif)"
-        : consent?.status === "rejected"
-        ? "Ditolak (Dimatikan)"
-        : "Belum ditetapkan (Dimatikan)"
-      : consent?.status === "accepted"
-      ? "Accepted (Enabled)"
-      : consent?.status === "rejected"
-      ? "Rejected (Disabled)"
-      : "Not yet set (Disabled)";
-
-    const consentCard = `
-      <div class="consent-settings-card">
-        <div class="consent-settings-row">
-          <div>
-            <div class="consent-settings-title">${isMs ? "Tetapan Analitik (GA4)" : "Analytics Settings (GA4)"}</div>
-            <div class="consent-settings-status">
-              ${statusText}${!configured ? (isMs ? " · Belum dikonfigurasi" : " · Not configured") : ""}
-            </div>
-          </div>
-          <div class="consent-settings-btns">
-            <button type="button" id="privacy-accept-btn" class="btn-secondary btn-sm ${consent?.status === "accepted" ? "btn-active" : ""}">
-              ${isMs ? "Terima Analitik" : "Accept Analytics"}
-            </button>
-            <button type="button" id="privacy-reject-btn" class="btn-secondary btn-sm ${consent?.status === "rejected" ? "btn-active" : ""}">
-              ${isMs ? "Tolak / Matikan" : "Reject / Disable"}
-            </button>
-          </div>
-        </div>
-      </div>
-    `;
 
     const bodyHtml = isMs
       ? `
@@ -244,7 +196,7 @@ export class ModalManager {
           <section id="info-sec-about" class="info-section">
             <div class="info-hero-card">
               <div class="info-hero-name">Klang Valley Malls Map</div>
-              <p>Peta web komuniti bebas untuk mencari pusat beli-belah berhampiran stesen LRT, MRT, KTM, ERL, Monorel &amp; BRT di Lembah Klang beserta anggaran jarak jalan kaki (≤750m) atau bas/Grab.</p>
+              <p>Peta web komuniti bebas untuk mencari pusat beli-belah berhampiran stesen LRT, MRT, KTM, ERL, Monorel &amp; BRT di Lembah Klang beserta anggaran jarak jalan kaki (≤1km) atau bas/Grab.</p>
             </div>
             <div class="stats-grid">
               <div class="stat-chip"><strong>${lineCount}</strong><span>Laluan</span></div>
@@ -271,12 +223,11 @@ export class ModalManager {
 
           <section id="info-sec-privacy" class="info-section">
             <h3>Dasar Privasi</h3>
-            ${consentCard}
             <ul>
               <li><strong>Tiada akaun diperlukan:</strong> Kami tidak mengumpul nama, e-mel, atau nombor telefon secara automatik.</li>
-              <li><strong>Google Analytics 4:</strong> Hanya dimuatkan selepas persetujuan anda. Koordinat GPS tepat dan teks carian anda <strong>tidak pernah</strong> dihantar ke GA4.</li>
-              <li><strong>Storan pelayar:</strong> Hanya pilihan persetujuan analitik (<code>kv_malls_analytics_consent</code>), tema (<code>kv_malls_theme</code>), bahasa (<code>kv_malls_lang</code>), dan cache luar talian PWA disimpan secara tempatan.</li>
-              <li><strong>Pihak ketiga:</strong> Google Fonts (fon), OpenFreeMap (hanya apabila membuka Peta GPS), Google Maps (hanya jika klik <em>Maps ↗</em>), dan penghantar borang maklum balas (hanya jika anda menghantar maklum balas).</li>
+              <li><strong>Statistik penggunaan (GA4):</strong> Laman ini menggunakan Google Analytics 4 untuk statistik trafik umum tanpa pengesanan iklan. Koordinat GPS tepat dan teks carian anda <strong>tidak pernah</strong> dihantar ke GA4.</li>
+              <li><strong>Storan pelayar:</strong> Hanya pilihan tema (<code>kv_malls_theme</code>), bahasa (<code>kv_malls_lang</code>), dan cache luar talian PWA disimpan secara tempatan pada peranti anda.</li>
+              <li><strong>Pihak ketiga:</strong> Google Fonts (fon), OpenFreeMap (apabila membuka Peta GPS), Google Maps (jika klik <em>Maps ↗</em>), dan penghantar borang maklum balas (jika anda menghantar maklum balas).</li>
             </ul>
           </section>
         </div>
@@ -286,7 +237,7 @@ export class ModalManager {
           <section id="info-sec-about" class="info-section">
             <div class="info-hero-card">
               <div class="info-hero-name">Klang Valley Malls Map</div>
-              <p>An independent community web map for discovering shopping malls near LRT, MRT, KTM, ERL, Monorail &amp; BRT stations across the Klang Valley, with estimated walking distances (≤750m) and bus/Grab options.</p>
+              <p>An independent community web map for discovering shopping malls near LRT, MRT, KTM, ERL, Monorail &amp; BRT stations across the Klang Valley, with estimated walking distances (≤1km) and bus/Grab options.</p>
             </div>
             <div class="stats-grid">
               <div class="stat-chip"><strong>${lineCount}</strong><span>Lines</span></div>
@@ -313,12 +264,11 @@ export class ModalManager {
 
           <section id="info-sec-privacy" class="info-section">
             <h3>Privacy Policy</h3>
-            ${consentCard}
             <ul>
               <li><strong>No account required:</strong> We do not automatically collect your name, email, or phone number.</li>
-              <li><strong>Google Analytics 4:</strong> Loads only after your consent. Precise GPS coordinates and raw search queries are <strong>never</strong> sent to GA4.</li>
-              <li><strong>Local storage:</strong> Stores only your analytics consent (<code>kv_malls_analytics_consent</code>), theme (<code>kv_malls_theme</code>), language (<code>kv_malls_lang</code>), and offline PWA cache locally.</li>
-              <li><strong>Third parties:</strong> Google Fonts (typography), OpenFreeMap (only when opening GPS Map), Google Maps (only when clicking <em>Maps ↗</em>), and our form relay (only when you submit feedback).</li>
+              <li><strong>Usage analytics (GA4):</strong> This site uses Google Analytics 4 for aggregate traffic insights with ad tracking disabled. Precise GPS coordinates and raw search queries are <strong>never</strong> sent to GA4.</li>
+              <li><strong>Local storage:</strong> Stores only your theme (<code>kv_malls_theme</code>), language (<code>kv_malls_lang</code>), and offline PWA cache locally on your device.</li>
+              <li><strong>Third parties:</strong> Google Fonts (typography), OpenFreeMap (when opening GPS Map), Google Maps (when clicking <em>Maps ↗</em>), and our form relay (only when you submit feedback).</li>
             </ul>
           </section>
         </div>
@@ -336,24 +286,6 @@ export class ModalManager {
     `;
 
     this.dialog.querySelector("#modal-close-btn")?.addEventListener("click", () => this.close());
-    this.dialog.querySelector("#privacy-accept-btn")?.addEventListener("click", () => {
-      setAnalyticsConsent("accepted", "settings");
-      showToast({
-        message: isMs
-          ? "Persetujuan analitik disimpan (Diterima)."
-          : "Analytics preference saved (Accepted).",
-        tone: "success",
-      });
-    });
-    this.dialog.querySelector("#privacy-reject-btn")?.addEventListener("click", () => {
-      setAnalyticsConsent("rejected", "settings");
-      showToast({
-        message: isMs
-          ? "Analitik telah ditolak / dimatikan."
-          : "Analytics rejected / disabled.",
-        tone: "info",
-      });
-    });
   }
 
   /* ==========================================================================
