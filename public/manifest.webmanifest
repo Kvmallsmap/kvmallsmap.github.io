@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Peta Transit RapidKL — Mall Berhampiran Stesen",
-  "short_name": "Mall Transit KL",
-  "description": "Peta interaktif rasmi RapidKL untuk menyemak pusat beli-belah berhampiran stesen LRT, MRT, KTM, ERL, Monorel & BRT di Lembah Klang — boleh guna walaupun offline.",
+  "name": "Klang Valley Malls Map — Peta Mall Berhampiran Stesen Transit",
+  "short_name": "KV Malls Map",
+  "description": "Klang Valley Malls Map helps users discover shopping malls and nearby public transport stations, including estimated walking distances.",
   "lang": "ms",
   "start_url": "./",
   "scope": "./",

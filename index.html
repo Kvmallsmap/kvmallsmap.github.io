@@ -3,15 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Peta Transit RapidKL — Mall Berhampiran Stesen</title>
-  <meta name="description" content="Peta interaktif berasaskan Peta Transit Berintegrasi Lembah Klang rasmi RapidKL: klik mana-mana stesen untuk melihat pusat beli-belah terdekat beserta ikon jalan kaki (≤700m) atau bas/Grab (>700m)." />
+  <title>Klang Valley Malls Map — Peta Mall Berhampiran Stesen Transit</title>
+  <meta name="description" content="Klang Valley Malls Map helps users discover shopping malls and nearby public transport stations, including estimated walking distances." />
+  <link rel="canonical" href="https://afnanhuzaifi.github.io/klang-valley-malls-map/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Klang Valley Malls Map" />
+  <meta property="og:title" content="Klang Valley Malls Map — Shopping Malls Near Public Transport" />
+  <meta property="og:description" content="Klang Valley Malls Map helps users discover shopping malls and nearby public transport stations, including estimated walking distances." />
+  <meta property="og:url" content="https://afnanhuzaifi.github.io/klang-valley-malls-map/" />
+  <meta property="og:image" content="https://afnanhuzaifi.github.io/klang-valley-malls-map/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Klang Valley Malls Map interactive transit diagram showing 13 rail and BRT lines, 153 stations, and 231 shopping malls" />
+  <meta property="og:locale" content="ms_MY" />
+  <meta property="og:locale:alternate" content="en_MY" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Klang Valley Malls Map — Shopping Malls Near Public Transport" />
+  <meta name="twitter:description" content="Klang Valley Malls Map helps users discover shopping malls and nearby public transport stations, including estimated walking distances." />
+  <meta name="twitter:image" content="https://afnanhuzaifi.github.io/klang-valley-malls-map/og-preview.png" />
+
+  <!-- PWA & App Icons -->
   <meta name="theme-color" content="#0c2340" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Mall Transit KL" />
+  <meta name="apple-mobile-web-app-title" content="KV Malls Map" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,10 +45,10 @@
 <body>
   <div id="app" class="map-shell">
     <!-- Full-Screen Map Canvas -->
-    <main class="canvas-stage" aria-label="Peta transit interaktif RapidKL">
-      <!-- Primary View: Official RapidKL V2 Map + Pixel-Accurate Interactive Station Hotspots -->
+    <main class="canvas-stage" aria-label="Peta interaktif mall dan stesen transit Lembah Klang">
+      <!-- Primary View: Official RapidKL V2 Schematic Map + Interactive Station Hotspots -->
       <div id="rapidkl-container" class="map-surface rapidkl-surface">
-        <svg id="rapidkl-svg" class="schematic-svg rapidkl-svg" viewBox="80 680 3420 3740" preserveAspectRatio="xMidYMid meet">
+        <svg id="rapidkl-svg" class="schematic-svg rapidkl-svg" viewBox="80 680 3420 3740" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Peta skim transit Lembah Klang dengan stesen interaktif">
           <image href="./maps/rapidkl-v2.webp" x="0" y="0" width="3572" height="5103" preserveAspectRatio="none" />
           <g id="rkl-dim"></g>
           <g id="rkl-stations"></g>
@@ -30,60 +56,112 @@
         </svg>
       </div>
 
-      <!-- Optional Secondary View: Real GPS Street Map (MapLibre GL) -->
-      <div id="geo-container" class="map-surface hidden"></div>
+      <!-- Lazy-Loaded Secondary View: Real GPS Street Map (MapLibre GL) -->
+      <div id="geo-container" class="map-surface hidden">
+        <div id="geo-loading" class="geo-loading hidden" role="status" aria-live="polite">
+          Memuatkan Peta GPS…
+        </div>
+      </div>
     </main>
 
-    <!-- Floating Top-Left Search Bar (Clean, Single-Row) -->
+    <!-- Floating Top-Left Search Bar & Quick Filters -->
     <header class="float-top-left" role="banner">
-      <h1 class="sr-only">Peta Mall Berhampiran Stesen Transit Lembah Klang (RapidKL)</h1>
+      <h1 class="sr-only">Klang Valley Malls Map — Peta Mall Berhampiran Stesen Transit Lembah Klang</h1>
       <div class="search-card">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <label for="search-input" class="sr-only">Cari stesen transit atau pusat beli-belah</label>
         <input id="search-input" type="search" autocomplete="off"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results"
           placeholder="Cari stesen atau mall (cth. AEON, Ombak KLCC, 1 Utama)..." />
-        <button id="btn-clear-search" class="icon-clear hidden" aria-label="Padam carian">✕</button>
+        <button id="btn-clear-search" type="button" class="icon-clear hidden" aria-label="Padam carian">✕</button>
       </div>
-      <div id="search-results" class="search-dropdown hidden" role="listbox"></div>
+      <div id="search-results" class="search-dropdown hidden" role="listbox" aria-label="Keputusan carian stesen dan mall"></div>
 
       <div class="quick-row">
-        <button id="btn-walk-only" class="pill-toggle" aria-pressed="false" title="Serlahkan stesen yang ada mall jarak jalan kaki sekitar 700m">
+        <button id="btn-walk-only" type="button" class="pill-toggle" aria-pressed="false" title="Serlahkan stesen yang mempunyai mall dalam anggaran jarak jalan kaki ≤750m">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m10 22 2-7 3 3v4"/><path d="m7 17 3-6 2-2 4 2 2-2"/></svg>
-          <span>Jalan Kaki (≤700m)</span>
+          <span>Jalan Kaki (≤750m)</span>
         </button>
-        <button id="btn-near-me" class="pill-toggle" title="Cari stesen transit terdekat dari lokasi GPS anda">
+        <button id="btn-near-me" type="button" class="pill-toggle" title="Gunakan GPS peranti untuk mencari stesen transit paling hampir (koordinat tidak dihantar ke analitik)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
-          <span>Stesen Terdekat</span>
+          <span id="near-me-label">Stesen Terdekat</span>
         </button>
-        <button id="btn-install-pwa" class="pill-toggle hidden" title="Pasang sebagai aplikasi ke skrin utama (boleh guna offline)">
+        <button id="btn-install-pwa" type="button" class="pill-toggle hidden" title="Pasang sebagai aplikasi ke skrin utama (Peta Rasmi berfungsi luar talian)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Pasang App</span>
         </button>
+        <span id="offline-badge" class="offline-badge hidden" role="status" aria-live="polite">
+          Luar talian · Peta Rasmi sedia
+        </span>
       </div>
     </header>
 
-    <!-- Floating Top-Right Minimal Controls -->
+    <!-- Floating Controls: Map Mode + Quick Share, Feedback & Theme -->
     <div class="float-top-right">
       <div class="segmented" role="tablist" aria-label="Mod Peta">
-        <button id="view-rapidkl" class="seg-btn active" role="tab" aria-selected="true">Peta Rasmi</button>
-        <button id="view-geo" class="seg-btn" role="tab" aria-selected="false">Peta GPS</button>
+        <button id="view-rapidkl" type="button" class="seg-btn active" role="tab" aria-selected="true">Peta Rasmi</button>
+        <button id="view-geo" type="button" class="seg-btn" role="tab" aria-selected="false">Peta GPS</button>
       </div>
-      <button id="btn-theme" class="circle-btn" title="Tukar tema cerah / gelap" aria-label="Tukar tema">◐</button>
+      <div class="utility-btns">
+        <button id="btn-share" type="button" class="circle-btn" title="Kongsi laman web ini / Share" aria-label="Kongsi laman web">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+        <button id="btn-feedback" type="button" class="circle-btn" title="Hantar maklum balas atau laporkan ralat / Feedback" aria-label="Maklum balas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button id="btn-theme" type="button" class="circle-btn" title="Tukar tema cerah / gelap" aria-label="Tukar tema cerah atau gelap">◐</button>
+      </div>
     </div>
 
     <!-- RapidKL Map Zoom Mini-Controls -->
-    <div id="rkl-controls" class="float-bottom-right">
-      <button id="rkl-zoom-in" class="circle-btn" aria-label="Zum masuk">+</button>
-      <button id="rkl-zoom-out" class="circle-btn" aria-label="Zum keluar">−</button>
-      <button id="rkl-zoom-reset" class="circle-btn text-sm" aria-label="Set semula zum">⟲</button>
+    <div id="rkl-controls" class="float-bottom-right" role="group" aria-label="Kawalan zum peta">
+      <button id="rkl-zoom-in" type="button" class="circle-btn" aria-label="Zum masuk">+</button>
+      <button id="rkl-zoom-out" type="button" class="circle-btn" aria-label="Zum keluar">−</button>
+      <button id="rkl-zoom-reset" type="button" class="circle-btn text-sm" aria-label="Set semula zum">⟲</button>
     </div>
 
     <!-- Subtle Hint Pill (Hidden once user selects a station) -->
     <div id="hint-pill" class="hint-pill">
-      Tekan mana-mana <strong>stesen pada peta RapidKL</strong> untuk lihat mall terdekat
+      Tekan mana-mana <strong>stesen pada peta</strong> untuk lihat mall terdekat
     </div>
 
-    <!-- Station Popup Card (Appears cleanly when a station is clicked) -->
+    <!-- Station Popup Card (Appears cleanly when a station is selected) -->
     <section id="station-popup" class="station-popup hidden" aria-live="polite" aria-label="Info mall terdekat di stesen"></section>
+
+    <!-- Compact Accessible Footer -->
+    <footer class="app-footer" role="contentinfo" aria-label="Pautan maklumat dan tindakan">
+      <nav class="footer-nav" aria-label="Pautan kaki laman">
+        <button type="button" class="footer-link" data-open-info="about">Tentang</button>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link" data-open-info="disclaimer">Penafian</button>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link" data-open-info="privacy">Privasi</button>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link" id="footer-feedback-btn">Maklum Balas</button>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link" id="footer-share-btn">Kongsi</button>
+      </nav>
+    </footer>
+
+    <!-- Privacy-First Analytics Consent Banner (Mobile-Friendly) -->
+    <aside id="consent-banner" class="consent-banner hidden" role="region" aria-label="Tetapan persetujuan analitik">
+      <div class="consent-text">
+        <strong>Analitik Privasi:</strong> Kami menggunakan Google Analytics 4 (hanya selepas persetujuan anda) untuk memahami stesen &amp; mall popular. Koordinat GPS tepat dan teks carian anda <strong>tidak</strong> dihantar.
+        <button type="button" class="consent-policy-link" id="consent-open-privacy">Dasar Privasi</button>
+      </div>
+      <div class="consent-actions">
+        <button type="button" id="btn-consent-reject" class="btn-secondary btn-sm">Tolak</button>
+        <button type="button" id="btn-consent-accept" class="btn-primary btn-sm">Terima Analitik</button>
+      </div>
+    </aside>
+
+    <!-- Non-Blocking Toast Notifications (GPS, Share, Offline, PWA Updates) -->
+    <div id="toast-region" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Accessible Modal Backdrop & Dialog (Feedback / About / Disclaimer / Privacy) -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-heading"></div>
+    </div>
 
     <!-- Lightweight Hover Tooltip -->
     <div id="map-tooltip" class="map-tooltip hidden" role="tooltip"></div>

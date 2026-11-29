@@ -5,9 +5,10 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 /**
- * Zero-dependency Vite plugin that stamps dist/sw.js with the exact list of
- * built hashed assets, official RapidKL HD map, and transit JSON datasets so
- * the PWA boots and works 100% offline (even underground in MRT tunnels).
+ * Zero-dependency Vite plugin that stamps dist/sw.js with the core app shell,
+ * official RapidKL HD map, and primary transit dataset for instant offline boot,
+ * while keeping heavy lazy-loaded chunks (MapLibre GL for Peta GPS) cached
+ * on-demand in runtime cache so initial PWA install stays fast and lightweight.
  */
 function pwaOfflinePlugin(): Plugin {
   return {
@@ -16,27 +17,27 @@ function pwaOfflinePlugin(): Plugin {
     closeBundle() {
       const distDir = path.resolve(import.meta.dirname, "dist");
       const swPath = path.join(distDir, "sw.js");
-      if (!fs.existsSync(swPath)) return;
+      const indexPath = path.join(distDir, "index.html");
+      if (!fs.existsSync(swPath) || !fs.existsSync(indexPath)) return;
 
       const urls = new Set<string>([
         "./",
         "./index.html",
         "./manifest.webmanifest",
+        "./favicon.svg",
         "./maps/rapidkl-v2.webp",
         "./data/klang_valley_malls_transit.json",
-        "./data/transit_lines.geojson",
         "./icons/icon-192.png",
         "./icons/icon-512.png",
         "./icons/apple-touch-icon.png",
       ]);
 
-      const assetsDir = path.join(distDir, "assets");
-      if (fs.existsSync(assetsDir)) {
-        for (const f of fs.readdirSync(assetsDir)) {
-          if (f.endsWith(".js") || f.endsWith(".mjs") || f.endsWith(".css")) {
-            urls.add(`./assets/${f}`);
-          }
-        }
+      // Precache only the entry JS/CSS referenced directly by index.html (not lazy MapLibre chunks)
+      const indexHtml = fs.readFileSync(indexPath, "utf8");
+      const assetRefs = indexHtml.match(/(?:href|src)="(\.\/assets\/[^"]+)"/g) ?? [];
+      for (const ref of assetRefs) {
+        const match = ref.match(/"(\.\/assets\/[^"]+)"/);
+        if (match?.[1]) urls.add(match[1]);
       }
 
       const sortedUrls = Array.from(urls).sort();
@@ -45,6 +46,7 @@ function pwaOfflinePlugin(): Plugin {
       const hash = crypto
         .createHash("sha256")
         .update(sortedUrls.join("|"))
+        .update(indexHtml)
         .update(dataBytes)
         .digest("hex")
         .slice(0, 10);
