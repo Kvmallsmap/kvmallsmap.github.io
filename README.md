@@ -10,15 +10,15 @@ An independent interactive Progressive Web App (PWA) that helps everyday commute
 ## Features
 
 - **Dual Map Modes:**
-  - **Peta Rasmi (Default):** Interactive schematic view layered on the RapidKL V2 transit map with 159 aligned station hotspots, clamped zoom/pan bounds (no empty white margins), pinch-to-zoom, and double-tap zoom. Works **100% offline** after install.
-  - **Peta GPS (Lazy-Loaded):** Street-level geographic map powered by MapLibre GL JS + OpenFreeMap vector tiles, dynamically loaded only when selected, featuring a collapsible station popup bar and one-tap Reset View (`⟲`) for viewing full rail and mall connector lines unobstructed.
+  - **Peta Transit (Default):** Interactive schematic view layered on the RapidKL V2 transit map with all 213 aligned station hotspots (including stations without nearby malls), clamped zoom/pan bounds, pinch-to-zoom, and double-tap zoom. Works **100% offline** after install.
+  - **Peta GPS (Lazy-Loaded):** Street-level geographic map powered by MapLibre GL JS + OpenFreeMap vector tiles, dynamically loaded only when selected, with unified bottom-right `+`/`−`/`⟲` controls and a drag-to-minimize station sheet for viewing full rail and mall connector lines unobstructed.
 - **Bilingual Interface (`BM | EN`):** Instant site-wide Bahasa Melayu & English language toggle (persisted in `localStorage`).
 - **Station Popup & Access Grouping:** Click any station to view nearby malls grouped consistently by the `WALK_THRESHOLD_M = 1000` (`≤1km`) threshold:
   - **Walking (`≤1km`):** Estimated footpath distance and walking minutes.
   - **Bus / Grab (`> 1km`):** Feeder/trunk/shuttle route codes (e.g., `Bas T804`, `GOKL`, `Shuttle`) and estimated bus/Grab travel times.
   - **Direct Google Maps Directions (`Maps ↗`):** Launches Google Maps from the station's coordinates to the selected mall using the appropriate travel mode.
-  - **Prev / Next Station Hop & Minimize (`⌄`):** Navigate sequentially along any transit line or collapse the popup to inspect full map routes.
-- **Intuitive Search:** Search across 159 stations and 228 malls (all within `≤20km` of transit) with spelling-variation handling (e.g., `one utama` / `1 utama`, `tesco` / `lotus's`, `klia2`), keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), single clean clear button, and helpful empty-state hints.
+  - **Smart Interchange Hop & Drag Handle:** Tap any line badge on an interchange station (e.g., LRT `5` vs MRT `12`) to switch Prev/Next navigation direction, and drag the centered top handle bar down/up to minimize or expand the popup.
+- **Intuitive Search:** Search across all 213 stations and 228 malls (all within `≤20km` of transit) with spelling-variation handling (e.g., `one utama` / `1 utama`, `tesco` / `lotus's`, `klia2`), keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), single clean clear button, and helpful empty-state hints.
 - **Honest GPS Nearest Station:** Finds the closest transit station locally in your browser without sending coordinates to analytics. Gracefully handles denied permissions, timeouts, and unsupported browsers without silently substituting unrelated locations.
 - **Direct Web Feedback & Share:**
   - Native Web Share API with automatic clipboard fallback and confirmation toast.
@@ -71,7 +71,7 @@ See [`docs/GA4_ANALYTICS.md`](docs/GA4_ANALYTICS.md) for:
 
 Current coverage (`public/data/klang_valley_malls_transit.json`, filtered to malls within `≤20km` of Klang Valley transit):
 - **13** rail & BRT lines
-- **159** transit stations
+- **213** transit stations (100% of RapidKL V2 Transit Map)
 - **228** shopping malls, hypermarkets & hubs
 - **352** station–mall access links
 

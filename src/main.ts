@@ -136,6 +136,7 @@ async function boot() {
     theme: initialTheme,
     walkOnly: false,
     selectedStationId: null,
+    activeLineCode: null,
     highlightMallId: null,
     popupMinimized: false,
     userLoc: null,
@@ -147,8 +148,6 @@ async function boot() {
   const canvasStage = document.querySelector<HTMLElement>(".canvas-stage")!;
   const rapidklContainer = document.getElementById("rapidkl-container")!;
   const rapidklSvg = document.getElementById("rapidkl-svg") as unknown as SVGSVGElement;
-  const rklControls = document.getElementById("rkl-controls")!;
-  const geoControls = document.getElementById("geo-controls")!;
   const geoContainer = document.getElementById("geo-container")!;
   const geoLoadingEl = document.getElementById("geo-loading")!;
   const tooltipEl = document.getElementById("map-tooltip")!;
@@ -170,10 +169,9 @@ async function boot() {
   const btnLangMs = document.getElementById("lang-ms")!;
   const btnLangEn = document.getElementById("lang-en")!;
   const btnTheme = document.getElementById("btn-theme")!;
-  const btnRklZoomIn = document.getElementById("rkl-zoom-in")!;
-  const btnRklZoomOut = document.getElementById("rkl-zoom-out")!;
-  const btnRklZoomReset = document.getElementById("rkl-zoom-reset")!;
-  const btnGeoZoomReset = document.getElementById("geo-zoom-reset")!;
+  const btnMapZoomIn = document.getElementById("map-zoom-in")!;
+  const btnMapZoomOut = document.getElementById("map-zoom-out")!;
+  const btnMapZoomReset = document.getElementById("map-zoom-reset")!;
   const footerInfoBtn = document.getElementById("footer-info-btn")!;
   const footerFeedbackBtn = document.getElementById("footer-feedback-btn")!;
   const footerShareBtn = document.getElementById("footer-share-btn")!;
@@ -210,11 +208,10 @@ async function boot() {
 
     btnTheme.title = t.themeTitle;
     btnTheme.setAttribute("aria-label", t.themeTitle);
-    btnRklZoomIn.setAttribute("aria-label", t.zoomIn);
-    btnRklZoomOut.setAttribute("aria-label", t.zoomOut);
-    btnRklZoomReset.setAttribute("aria-label", t.zoomReset);
-    btnGeoZoomReset.title = t.zoomReset;
-    btnGeoZoomReset.setAttribute("aria-label", t.zoomReset);
+    btnMapZoomIn.setAttribute("aria-label", t.zoomIn);
+    btnMapZoomOut.setAttribute("aria-label", t.zoomOut);
+    btnMapZoomReset.title = t.zoomReset;
+    btnMapZoomReset.setAttribute("aria-label", t.zoomReset);
 
     hintPill.innerHTML = t.hintHtml;
 
@@ -333,6 +330,7 @@ async function boot() {
     }
 
     state.selectedStationId = stationId;
+    state.activeLineCode = resolveActiveLine(s, source === "hop");
     state.highlightMallId = highlightMallId;
     state.popupMinimized = false;
     hintPill.classList.add("hidden");
@@ -340,7 +338,7 @@ async function boot() {
 
     trackEvent("station_select", {
       station_id: s.id,
-      primary_line: s.line_codes[0] || "unknown",
+      primary_line: state.activeLineCode || s.line_codes[0] || "unknown",
       mall_count_bucket: bucketMallCount(stnLinks.length),
       source,
     });
@@ -369,15 +367,122 @@ async function boot() {
     }
   }
 
-  function togglePopupMinimized() {
+  function resolveActiveLine(station: Station, preferCurrent: boolean): string {
+    if (preferCurrent && state.activeLineCode && station.line_codes.includes(state.activeLineCode)) {
+      return state.activeLineCode;
+    }
+    if (state.activeLineCode && station.line_codes.includes(state.activeLineCode)) {
+      return state.activeLineCode;
+    }
+    for (const c of station.line_codes) {
+      if (LINE_SEQS[c]?.includes(station.name)) return c;
+    }
+    return station.line_codes[0] || "";
+  }
+
+  function setPopupMinimized(nextMinimized: boolean) {
     if (!state.selectedStationId) return;
-    state.popupMinimized = !state.popupMinimized;
+    popupEl.style.transform = "";
+    popupEl.classList.remove("is-dragging");
+    if (state.popupMinimized === nextMinimized) return;
+    state.popupMinimized = nextMinimized;
     render();
     if (state.viewMode === "geo" && geoCtrl) {
       const s = stationsMap.get(state.selectedStationId);
       if (s) {
         geoCtrl.fitStationAndMalls(s, getConnectedMallsForStation(s.id), state.popupMinimized);
       }
+    }
+  }
+
+  function bindPopupDragGesture(surface: HTMLElement | null, isHandleEl: boolean) {
+    if (!surface) return;
+    let pointerId: number | null = null;
+    let startY = 0;
+    let startTime = 0;
+    let lastDy = 0;
+    let dragged = false;
+
+    const resetVisual = () => {
+      popupEl.classList.remove("is-dragging");
+      popupEl.style.transform = "";
+    };
+
+    surface.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      // Don't hijack taps on interactive buttons inside header (close, line badge switcher)
+      if (!isHandleEl && (e.target as Element).closest("button, a")) return;
+      pointerId = e.pointerId;
+      startY = e.clientY;
+      startTime = performance.now();
+      lastDy = 0;
+      dragged = false;
+      try {
+        surface.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore capture failures
+      }
+    });
+
+    surface.addEventListener("pointermove", (e) => {
+      if (pointerId !== e.pointerId) return;
+      const dy = e.clientY - startY;
+      lastDy = dy;
+      if (Math.abs(dy) > 6) {
+        dragged = true;
+        popupEl.classList.add("is-dragging");
+      }
+      if (!dragged) return;
+
+      if (!state.popupMinimized) {
+        // Expanded: drag down follows pointer smoothly; slight rubber resistance upward
+        const clamped = dy >= 0 ? Math.min(dy, 190) : Math.max(-16, dy * 0.22);
+        popupEl.style.transform = `translateY(${clamped.toFixed(1)}px)`;
+      } else {
+        // Minimized: drag up lifts smoothly; slight rubber resistance downward
+        const clamped = dy <= 0 ? Math.max(dy, -96) : Math.min(16, dy * 0.22);
+        popupEl.style.transform = `translateY(${clamped.toFixed(1)}px)`;
+      }
+    });
+
+    const finishDrag = (e: PointerEvent, cancelled: boolean) => {
+      if (pointerId !== e.pointerId) return;
+      pointerId = null;
+      const dt = Math.max(16, performance.now() - startTime);
+      const velocity = lastDy / dt; // px/ms
+      const wasDragged = dragged;
+      resetVisual();
+      if (cancelled) return;
+
+      if (!wasDragged) {
+        // Quick tap on the drag handle (or minimized bar) toggles smoothly
+        if (isHandleEl || state.popupMinimized) {
+          setPopupMinimized(!state.popupMinimized);
+        }
+        return;
+      }
+
+      if (!state.popupMinimized) {
+        if (lastDy > 42 || (velocity > 0.42 && lastDy > 16)) {
+          setPopupMinimized(true);
+        }
+      } else {
+        if (lastDy < -28 || (velocity < -0.38 && lastDy < -12)) {
+          setPopupMinimized(false);
+        }
+      }
+    };
+
+    surface.addEventListener("pointerup", (e) => finishDrag(e, false));
+    surface.addEventListener("pointercancel", (e) => finishDrag(e, true));
+
+    if (isHandleEl) {
+      surface.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setPopupMinimized(!state.popupMinimized);
+        }
+      });
     }
   }
 
@@ -417,8 +522,11 @@ async function boot() {
     hideAllTooltips();
     if (!state.selectedStationId) return;
     state.selectedStationId = null;
+    state.activeLineCode = null;
     state.highlightMallId = null;
     state.popupMinimized = false;
+    popupEl.style.transform = "";
+    popupEl.classList.remove("is-dragging");
     render();
     // On Peta GPS, always reset persistent MapLibre padding (and smoothly show full rail lines when closed via ✕)
     if (state.viewMode === "geo" && geoCtrl) {
@@ -426,17 +534,25 @@ async function boot() {
     }
   }
 
-  function getAdjacentStations(station: Station): { prev: Station | null; next: Station | null } {
-    for (const code of station.line_codes) {
+  function getAdjacentStations(
+    station: Station,
+    preferredLineCode?: string | null
+  ): { lineCode: string; prev: Station | null; next: Station | null } {
+    const orderedCodes =
+      preferredLineCode && station.line_codes.includes(preferredLineCode)
+        ? [preferredLineCode, ...station.line_codes.filter((c) => c !== preferredLineCode)]
+        : station.line_codes;
+
+    for (const code of orderedCodes) {
       const seq = LINE_SEQS[code];
       if (!seq) continue;
       const idx = seq.indexOf(station.name);
       if (idx === -1) continue;
       const prev = idx > 0 ? stationByName.get(seq[idx - 1]) || null : null;
       const next = idx < seq.length - 1 ? stationByName.get(seq[idx + 1]) || null : null;
-      if (prev || next) return { prev, next };
+      if (prev || next) return { lineCode: code, prev, next };
     }
-    return { prev: null, next: null };
+    return { lineCode: station.line_codes[0] || "", prev: null, next: null };
   }
 
   function renderMallRow(station: Station, link: StationMallLink, mall: Mall, rowIndex = 0): string {
@@ -473,7 +589,8 @@ async function boot() {
     if (!state.selectedStationId) {
       document.body.classList.remove("has-station-popup");
       popupEl.classList.add("hidden");
-      popupEl.classList.remove("minimized");
+      popupEl.classList.remove("minimized", "is-dragging");
+      popupEl.style.transform = "";
       popupEl.removeAttribute("data-station-id");
       popupEl.innerHTML = "";
       return;
@@ -492,16 +609,24 @@ async function boot() {
     const walkLinks = allLinks.filter((l) => classifyLink(l).bucket === "walk");
     const farLinks = state.walkOnly ? [] : allLinks.filter((l) => classifyLink(l).bucket !== "walk");
     const totalShown = walkLinks.length + farLinks.length;
+    const isInterchange = s.line_codes.length > 1;
+    const activeLine = resolveActiveLine(s, true);
+    state.activeLineCode = activeLine;
 
-    const lineBadges = s.line_codes
-      .map((c) => {
-        const bg = lineColorMap.get(c) || "#475569";
-        const fg = c === "12" ? "#111827" : "#ffffff";
-        const ln = lineByCode.get(c);
-        const lineName = ln ? (isEn ? ln.name_en : ln.name_ms) : t.lineLabel(c);
-        return `<span class="line-badge" style="background:${bg};color:${fg}" title="${escHtml(lineName)}">${c}</span>`;
-      })
-      .join("");
+    const renderLineBadges = (interactive: boolean) =>
+      s.line_codes
+        .map((c) => {
+          const bg = lineColorMap.get(c) || "#475569";
+          const fg = c === "12" ? "#111827" : "#ffffff";
+          const ln = lineByCode.get(c);
+          const lineName = ln ? (isEn ? ln.name_en : ln.name_ms) : t.lineLabel(c);
+          if (interactive && isInterchange) {
+            const isAct = c === activeLine;
+            return `<button type="button" class="line-badge line-badge-btn ${isAct ? "active" : ""}" data-line-code="${c}" aria-pressed="${isAct}" style="background:${bg};color:${fg}" title="${escHtml(t.switchLineAria(lineName))}">${c}</button>`;
+          }
+          return `<span class="line-badge" style="background:${bg};color:${fg}" title="${escHtml(lineName)}">${c}</span>`;
+        })
+        .join("");
 
     const isGpsMatched =
       state.userLoc !== null && state.gpsMatchedStationId === s.id && state.gpsDistanceM !== null;
@@ -516,24 +641,32 @@ async function boot() {
       .filter(Boolean)
       .join("");
 
-    // Compact minimized bar — lets users view full map & connector lines unobstructed!
+    const dragHandleHtml = `
+      <div id="popup-drag-handle" class="popup-drag-zone" role="button" tabindex="0" aria-label="${escHtml(state.popupMinimized ? t.expandPopup : t.minimizePopup)}" title="${escHtml(state.popupMinimized ? t.expandPopup : t.minimizePopup)}">
+        <span class="popup-drag-pill" aria-hidden="true"></span>
+      </div>
+    `;
+
+    // Compact minimized bar — drag handle up or tap to expand!
     if (state.popupMinimized) {
       popupEl.classList.add("minimized");
       popupEl.classList.remove("hidden");
       popupEl.dataset.stationId = s.id;
       popupEl.innerHTML = `
+        ${dragHandleHtml}
         <div class="popup-min-bar">
           <div class="popup-min-left">
-            <div class="popup-badges popup-badges-inline">${lineBadges}</div>
+            <div class="popup-badges popup-badges-inline">${renderLineBadges(false)}</div>
             <strong class="popup-min-name">${escHtml(s.name)}</strong>
+            <span class="popup-min-count">${escHtml(t.miniCountLabel(totalShown))}</span>
           </div>
           <div class="popup-head-actions">
-            <button id="popup-toggle-min" type="button" class="btn-mini-expand" aria-label="${escHtml(t.expandPopup)}">${escHtml(t.showMallsBtn(totalShown))}</button>
             <button id="popup-close" type="button" class="popup-close" aria-label="${escHtml(t.closePopup)}">✕</button>
           </div>
         </div>
       `;
-      popupEl.querySelector("#popup-toggle-min")?.addEventListener("click", togglePopupMinimized);
+      bindPopupDragGesture(popupEl.querySelector("#popup-drag-handle"), true);
+      bindPopupDragGesture(popupEl.querySelector(".popup-min-bar"), false);
       popupEl.querySelector("#popup-close")?.addEventListener("click", () => clearSelection(true));
       return;
     }
@@ -579,48 +712,11 @@ async function boot() {
     }
 
     if (!walkLinks.length && !farLinks.length) {
-      const nearestMalls = db.malls
-        .map((m) => ({ m, d: Math.round(haversineM(s.lat, s.lng, m.lat, m.lng) * 1.32) }))
-        .sort((a, b) => a.d - b.d)
-        .slice(0, 2);
-      bodyHtml = `
-        <div class="popup-empty-note">
-          ${
-            state.walkOnly && allLinks.length > 0
-              ? t.walkOnlyEmpty(WALK_THRESHOLD_M, allLinks.length)
-              : escHtml(t.noDirectMallEmpty)
-          }
-        </div>
-        ${
-          !state.walkOnly
-            ? `<div class="mall-stack">
-                ${nearestMalls
-                  .map(({ m, d }) =>
-                    renderMallRow(
-                      s,
-                      {
-                        id: `gps-${m.id}`,
-                        station_id: s.id,
-                        station_name: s.name,
-                        mall_id: m.id,
-                        mall_name: m.name,
-                        access_mode: d <= WALK_THRESHOLD_M ? "walk" : "grab_drt",
-                        route_codes: [],
-                        notes: "",
-                        est_distance_m: d,
-                        walk_distance_m: d <= 2000 ? d : null,
-                        drive_distance_m: d,
-                        est_walk_minutes: d <= WALK_THRESHOLD_M ? Math.max(1, Math.round(d / 78)) : null,
-                        est_grab_minutes: Math.max(3, Math.round(d / 420)),
-                      },
-                      m
-                    )
-                  )
-                  .join("")}
-              </div>`
-            : ""
-        }
-      `;
+      if (state.walkOnly && allLinks.length > 0) {
+        bodyHtml = `<div class="popup-empty-note">${t.walkOnlyEmpty(WALK_THRESHOLD_M, allLinks.length)}</div>`;
+      } else {
+        bodyHtml = `<div class="popup-empty-card">${escHtml(t.noDirectMallEmpty)}</div>`;
+      }
     }
 
     bodyHtml += `
@@ -630,36 +726,54 @@ async function boot() {
       </div>
     `;
 
-    const { prev, next } = getAdjacentStations(s);
+    const adj = getAdjacentStations(s, activeLine);
+    const activeLnObj = lineByCode.get(adj.lineCode);
+    const activeLnLabel = activeLnObj
+      ? isEn
+        ? activeLnObj.name_en
+        : activeLnObj.name_ms
+      : t.lineLabel(adj.lineCode);
+    const activeLnColor = lineColorMap.get(adj.lineCode) || "#475569";
+
     const subLine =
       totalShown > 0
         ? `${t.nearbyCount(totalShown)}${s.alias_2025 ? ` · ${t.formerly(s.alias_2025)}` : ""}`
         : s.alias_2025
-        ? t.formerly(s.alias_2025)
+        ? `${t.formerly(s.alias_2025)} · ${t.lineLabel(s.line_codes.join(", "))}`
         : t.lineLabel(s.line_codes.join(", "));
 
     const prevStationId = popupEl.dataset.stationId;
     popupEl.dataset.stationId = s.id;
     popupEl.innerHTML = `
+      ${dragHandleHtml}
       <div class="popup-head">
         <div style="min-width:0;">
-          <div class="popup-badges">${lineBadges}${facilityBadges}</div>
+          <div class="popup-badges">${renderLineBadges(true)}${facilityBadges}</div>
           <h2 class="popup-title">${escHtml(s.name)}</h2>
           <p class="popup-sub">${escHtml(subLine)}</p>
         </div>
         <div class="popup-head-actions">
-          <button id="popup-toggle-min" type="button" class="popup-close" title="${escHtml(t.minimizePopup)}" aria-label="${escHtml(t.minimizePopup)}">⌄</button>
           <button id="popup-close" type="button" class="popup-close" title="${escHtml(t.closePopup)}" aria-label="${escHtml(t.closePopup)}">✕</button>
         </div>
       </div>
       <div class="popup-body">${bodyHtml}</div>
       <div class="popup-foot">
-        <button type="button" class="hop-btn" id="hop-prev" ${prev ? `data-stn-id="${prev.id}"` : "disabled"} title="${prev ? escHtml(t.hopPrevTitle(prev.name)) : ""}">
-          ← ${prev ? escHtml(prev.name) : escHtml(t.hopEnd)}
-        </button>
-        <button type="button" class="hop-btn" id="hop-next" ${next ? `data-stn-id="${next.id}"` : "disabled"} title="${next ? escHtml(t.hopNextTitle(next.name)) : ""}">
-          ${next ? escHtml(next.name) : escHtml(t.hopEnd)} →
-        </button>
+        ${
+          isInterchange
+            ? `<div class="hop-line-row" title="${escHtml(t.switchLineHint)}">
+                 <span class="hop-line-dot" style="background:${activeLnColor}"></span>
+                 <span class="hop-line-text">${escHtml(activeLnLabel)}</span>
+               </div>`
+            : ""
+        }
+        <div class="hop-btns-row">
+          <button type="button" class="hop-btn" id="hop-prev" ${adj.prev ? `data-stn-id="${adj.prev.id}"` : "disabled"} title="${adj.prev ? escHtml(t.hopPrevTitle(adj.prev.name)) : ""}">
+            ← ${adj.prev ? escHtml(adj.prev.name) : escHtml(t.hopEnd)}
+          </button>
+          <button type="button" class="hop-btn" id="hop-next" ${adj.next ? `data-stn-id="${adj.next.id}"` : "disabled"} title="${adj.next ? escHtml(t.hopNextTitle(adj.next.name)) : ""}">
+            ${adj.next ? escHtml(adj.next.name) : escHtml(t.hopEnd)} →
+          </button>
+        </div>
       </div>
     `;
     popupEl.classList.remove("hidden");
@@ -668,8 +782,19 @@ async function boot() {
       bodyEl.scrollTop = 0;
     }
 
-    popupEl.querySelector("#popup-toggle-min")?.addEventListener("click", togglePopupMinimized);
+    bindPopupDragGesture(popupEl.querySelector("#popup-drag-handle"), true);
+    bindPopupDragGesture(popupEl.querySelector(".popup-head"), false);
     popupEl.querySelector("#popup-close")?.addEventListener("click", () => clearSelection(true));
+    popupEl.querySelectorAll<HTMLButtonElement>(".line-badge-btn[data-line-code]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const code = btn.dataset.lineCode;
+        if (code && code !== state.activeLineCode) {
+          state.activeLineCode = code;
+          renderPopup();
+        }
+      });
+    });
     popupEl.querySelector("#popup-report-btn")?.addEventListener("click", () => {
       modals.openFeedback({
         source: "popup",
@@ -1065,7 +1190,7 @@ async function boot() {
     );
   };
 
-  // View Switcher (Peta Rasmi <-> Lazy-Loaded Peta GPS)
+  // View Switcher (Peta Transit <-> Lazy-Loaded Peta GPS)
   const setViewMode = async (mode: "rapidkl" | "geo") => {
     if (state.viewMode === mode && (mode === "rapidkl" || geoCtrl)) return;
     hideAllTooltips();
@@ -1075,8 +1200,6 @@ async function boot() {
     btnGeo.classList.toggle("active", mode === "geo");
     btnGeo.setAttribute("aria-selected", String(mode === "geo"));
     rapidklContainer.classList.toggle("hidden", mode !== "rapidkl");
-    rklControls.classList.toggle("hidden", mode !== "rapidkl");
-    geoControls.classList.toggle("hidden", mode !== "geo");
     geoContainer.classList.toggle("hidden", mode !== "geo");
 
     trackEvent("map_view_change", { view_mode: mode });
@@ -1106,11 +1229,28 @@ async function boot() {
   btnRapidkl.onclick = () => void setViewMode("rapidkl");
   btnGeo.onclick = () => void setViewMode("geo");
 
-  // Map Zoom & Reset Controls (smooth animated glide)
-  btnRklZoomIn.onclick = () => rklCtrl.zoomBy(0.75, undefined, undefined, true);
-  btnRklZoomOut.onclick = () => rklCtrl.zoomBy(1.33, undefined, undefined, true);
-  btnRklZoomReset.onclick = () => rklCtrl.animateViewBox([...RAPIDKL_DEFAULT_VB], 280);
-  btnGeoZoomReset.onclick = () => geoCtrl?.resetView(true);
+  // Unified Map Zoom & Refresh Controls (exact same position on BOTH Peta Transit & Peta GPS)
+  btnMapZoomIn.onclick = () => {
+    if (state.viewMode === "rapidkl") {
+      rklCtrl.zoomBy(0.75, undefined, undefined, true);
+    } else {
+      geoCtrl?.zoomIn();
+    }
+  };
+  btnMapZoomOut.onclick = () => {
+    if (state.viewMode === "rapidkl") {
+      rklCtrl.zoomBy(1.33, undefined, undefined, true);
+    } else {
+      geoCtrl?.zoomOut();
+    }
+  };
+  btnMapZoomReset.onclick = () => {
+    if (state.viewMode === "rapidkl") {
+      rklCtrl.animateViewBox([...RAPIDKL_DEFAULT_VB], 280);
+    } else {
+      geoCtrl?.resetView(true);
+    }
+  };
 
   // Theme Toggle
   btnTheme.onclick = () => {

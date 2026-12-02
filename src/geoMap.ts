@@ -73,7 +73,6 @@ export class GeoMapController {
       maxZoom: 18,
     });
 
-    this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     this.map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
 
     this.map.on("style.load", () => {
@@ -259,7 +258,7 @@ export class GeoMapController {
       },
     });
 
-    // All 153 stations (clickable dots)
+    // All 213 stations (clickable dots, including 0-mall stations)
     this.map.addLayer({
       id: "stations-layer",
       type: "circle",
@@ -270,13 +269,13 @@ export class GeoMapController {
           ["linear"],
           ["zoom"],
           9,
-          ["case", ["get", "selected"], 7.5, ["case", ["get", "has_malls"], 4, 2.8]],
+          ["case", ["get", "selected"], 7.5, ["case", ["get", "has_malls"], 4.2, 3.4]],
           13,
           [
             "case",
             ["get", "selected"],
             9.5,
-            ["case", ["get", "interchange"], 6.6, ["case", ["get", "has_malls"], 5.2, 3.8]],
+            ["case", ["get", "interchange"], 6.6, ["case", ["get", "has_malls"], 5.4, 4.4]],
           ],
         ],
         "circle-color": this.currentTheme === "dark" ? "#161d26" : "#ffffff",
@@ -375,6 +374,14 @@ export class GeoMapController {
 
   public resize() {
     this.map.resize();
+  }
+
+  public zoomIn() {
+    this.map.zoomIn({ duration: 220 });
+  }
+
+  public zoomOut() {
+    this.map.zoomOut({ duration: 220 });
   }
 
   public resetView(zoomOut = true) {
