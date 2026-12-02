@@ -91,7 +91,7 @@
           <span id="install-pwa-label">Pasang App</span>
         </button>
         <span id="offline-badge" class="offline-badge hidden" role="status" aria-live="polite">
-          Luar talian · Peta Rasmi sedia
+          Luar talian · Peta Transit sedia
         </span>
       </div>
     </header>
@@ -99,7 +99,7 @@
     <!-- Floating Controls: Map Mode + Language Switcher (BM | EN) + Theme (zero duplicate CTAs) -->
     <div class="float-top-right">
       <div class="segmented" role="tablist" aria-label="Mod Peta / Map Mode">
-        <button id="view-rapidkl" type="button" class="seg-btn active" role="tab" aria-selected="true">Peta Rasmi</button>
+        <button id="view-rapidkl" type="button" class="seg-btn active" role="tab" aria-selected="true">Peta Transit</button>
         <button id="view-geo" type="button" class="seg-btn" role="tab" aria-selected="false">Peta GPS</button>
       </div>
       <div class="utility-btns">
@@ -111,16 +111,11 @@
       </div>
     </div>
 
-    <!-- RapidKL Map Zoom Mini-Controls -->
-    <div id="rkl-controls" class="float-bottom-right" role="group" aria-label="Kawalan zum peta">
-      <button id="rkl-zoom-in" type="button" class="circle-btn" aria-label="Zum masuk">+</button>
-      <button id="rkl-zoom-out" type="button" class="circle-btn" aria-label="Zum keluar">−</button>
-      <button id="rkl-zoom-reset" type="button" class="circle-btn text-sm" aria-label="Set semula paparan peta">⟲</button>
-    </div>
-
-    <!-- GPS Map Full-Network Reset Button -->
-    <div id="geo-controls" class="float-bottom-right geo-reset-wrap hidden" role="group" aria-label="Set semula paparan Peta GPS">
-      <button id="geo-zoom-reset" type="button" class="circle-btn text-sm" title="Set semula paparan peta penuh" aria-label="Set semula paparan peta">⟲</button>
+    <!-- Unified Zoom & Refresh Mini-Controls (Exact same position on BOTH Peta Transit & Peta GPS) -->
+    <div id="map-controls" class="float-bottom-right" role="group" aria-label="Kawalan zum peta">
+      <button id="map-zoom-in" type="button" class="circle-btn" aria-label="Zum masuk">+</button>
+      <button id="map-zoom-out" type="button" class="circle-btn" aria-label="Zum keluar">−</button>
+      <button id="map-zoom-reset" type="button" class="circle-btn text-sm" aria-label="Set semula paparan peta">⟲</button>
     </div>
 
     <!-- Subtle Hint Pill (Hidden once user selects a station) -->

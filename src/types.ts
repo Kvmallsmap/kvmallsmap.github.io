@@ -93,6 +93,7 @@ export interface AppState {
   theme: "light" | "dark";
   walkOnly: boolean;
   selectedStationId: string | null;
+  activeLineCode: string | null;
   highlightMallId: string | null;
   popupMinimized: boolean;
   /** Actual GPS location from navigator.geolocation — never fabricated. */
@@ -209,19 +210,19 @@ export function classifyLink(link: StationMallLink): AccessClassification {
   };
 }
 
-/** Ordered station names per transit line (shared by Schematic view & Prev/Next station hop). */
+/** Ordered station names per transit line (complete 213-station RapidKL V2 network). */
 export const LINE_SEQS: Record<string, string[]> = {
-  "1": ["Batu Caves","Taman Wahyu","Kampung Batu","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Mid Valley","Bandar Tasik Selatan","Serdang","Kajang","UKM","Bangi","Nilai","Seremban","Senawang","Pulau Sebang"],
-  "2": ["Rawang","Kuang","Sungai Buloh","Segambut","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Abdullah Hukum","Pantai Dalam","Petaling","Setia Jaya","Subang Jaya","Batu Tiga","Shah Alam","Padang Jawa","Klang","Teluk Gadong"],
-  "3": ["Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Miharja","Maluri","Pandan Jaya","Pandan Indah","Cempaka","Cahaya","Ampang"],
-  "4": ["Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Salak Selatan","Bandar Tasik Selatan","Sungai Besi","Bukit Jalil","Sri Petaling","Awan Besar","Muhibbah","Alam Sutera","Kinrara BK 5","IOI Puchong Jaya","Pusat Bandar Puchong","Bandar Puteri","Puchong Perdana","Putra Heights"],
-  "5": ["Gombak","Taman Melati","Wangsa Maju","Sri Rampai","Setiawangsa","Jelatek","Dato' Keramat","Damai","Ampang Park","KLCC","Dang Wangi","Masjid Jamek","Pasar Seni","KL Sentral","Bangsar","Abdullah Hukum","Kerinchi","Universiti","Taman Jaya","Asia Jaya","Taman Paramount","Taman Bahagia","Kelana Jaya","Lembah Subang","Ara Damansara","Glenmarie","Subang Jaya","SS 15","SS 18","USJ 7","Wawasan","USJ 21","Alam Megah","Putra Heights"],
+  "1": ["Batu Caves","Taman Wahyu","Kampung Batu","Batu Kentonmen","Sentul (KTM)","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Mid Valley","Seputeh","Salak Selatan (KTM)","Bandar Tasik Selatan","Serdang","Kajang","Kajang 2","UKM","Bangi","Batang Benar","Nilai","Labu","Tiroi","Seremban","Senawang","Sungai Gadut","Rembau","Pulau Sebang"],
+  "2": ["Tanjung Malim","Kuala Kubu Bharu","Rasa","Batang Kali","Serendah","Rawang","Kuang","Sungai Buloh","Kepong Sentral","Kepong","Segambut","Putra","Bank Negara","Kuala Lumpur","KL Sentral","Abdullah Hukum","Angkasapuri","Pantai Dalam","Petaling","Jalan Templer","Kampung Dato Harun","Seri Setia","Setia Jaya","Subang Jaya","Batu Tiga","Shah Alam","Padang Jawa","Bukit Badak","Klang","Teluk Pulai","Teluk Gadong","Kampung Raja Uda","Jalan Kastam","Pelabuhan Klang"],
+  "3": ["Sentul Timur","Sentul","Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Chan Sow Lin","Miharja","Maluri","Pandan Jaya","Pandan Indah","Cempaka","Cahaya","Ampang"],
+  "4": ["Sentul Timur","Sentul","Titiwangsa","PWTC","Sultan Ismail","Bandaraya","Masjid Jamek","Plaza Rakyat","Hang Tuah","Pudu","Chan Sow Lin","Cheras","Salak Selatan","Bandar Tun Razak","Bandar Tasik Selatan","Sungai Besi","Bukit Jalil","Sri Petaling","Awan Besar","Muhibbah","Alam Sutera","Kinrara BK 5","IOI Puchong Jaya","Pusat Bandar Puchong","Taman Perindustrian Puchong","Bandar Puteri","Puchong Perdana","Puchong Prima","Putra Heights"],
+  "5": ["Gombak","Taman Melati","Wangsa Maju","Sri Rampai","Setiawangsa","Jelatek","Dato' Keramat","Damai","Ampang Park","KLCC","Kampung Baru","Dang Wangi","Masjid Jamek","Pasar Seni","KL Sentral","Bangsar","Abdullah Hukum","Kerinchi","Universiti","Taman Jaya","Asia Jaya","Taman Paramount","Taman Bahagia","Kelana Jaya","Lembah Subang","Ara Damansara","Glenmarie","Subang Jaya","SS 15","SS 18","USJ 7","Taipan","Wawasan","USJ 21","Alam Megah","Subang Alam","Putra Heights"],
   "6": ["KL Sentral","KLIA T1","KLIA T2"],
   "7": ["KL Sentral","Bandar Tasik Selatan","Putrajaya Sentral","Salak Tinggi","KLIA T1","KLIA T2"],
-  "8": ["Titiwangsa","Chow Kit","Medan Tuanku","Bukit Nanas","Raja Chulan","Bukit Bintang","Imbi","Hang Tuah","KL Sentral"],
-  "9": ["Kwasa Sentral","Kota Damansara","Surian","Mutiara Damansara","Bandar Utama","Taman Tun Dr Ismail","Phileo Damansara","Pusat Bandar Damansara","Semantan","Muzium Negara","Pasar Seni","Merdeka","Bukit Bintang","Tun Razak Exchange (TRX)","Cochrane","Maluri","Taman Midah","Taman Mutiara","Taman Connaught","Taman Suntex","Bandar Tun Hussein Onn","Batu 11 Cheras","Sungai Jernih","Stadium Kajang","Kajang"],
+  "8": ["KL Sentral","Tun Sambanthan","Maharajalela","Hang Tuah","Imbi","Bukit Bintang","Raja Chulan","Bukit Nanas","Medan Tuanku","Chow Kit","Titiwangsa"],
+  "9": ["Kwasa Damansara","Kwasa Sentral","Kota Damansara","Surian","Mutiara Damansara","Bandar Utama","Taman Tun Dr Ismail","Phileo Damansara","Pusat Bandar Damansara","Semantan","Muzium Negara","Pasar Seni","Merdeka","Bukit Bintang","Tun Razak Exchange (TRX)","Cochrane","Maluri","Taman Pertama","Taman Midah","Taman Mutiara","Taman Connaught","Taman Suntex","Sri Raya","Bandar Tun Hussein Onn","Batu 11 Cheras","Bukit Dukung","Sungai Jernih","Stadium Kajang","Kajang"],
   "10": ["KL Sentral","Subang Jaya","Skypark Terminal"],
-  "11": ["Bandar Utama","Kayu Ara","BU 11 (Bandar Utama 11)","Subang","Glenmarie 2","Kerjaya","Stadium Shah Alam","Dato' Menteri","UiTM Shah Alam","Seksyen 7 Shah Alam","Bandar Baru Klang","Pasar Klang","Jalan Meru","Jambatan Kota","Klang Jaya","Bandar Bukit Tinggi","Johan Setia"],
-  "12": ["Sungai Buloh","Sri Damansara Sentral","Sri Damansara Timur","Metro Prima","Kepong Baru","Jinjang","Sri Delima","Kampung Batu","Kentonmen","Jalan Ipoh","Titiwangsa","Hospital Kuala Lumpur","Ampang Park","Persiaran KLCC","Conlay","Tun Razak Exchange (TRX)","Kuchai","Taman Naga Emas","Sungai Besi","Serdang Raya Selatan","Serdang Jaya","UPM","Taman Equine","Putra Permai","Cyberjaya Utara","Cyberjaya City Centre","Putrajaya Sentral"],
-  "B1": ["Setia Jaya","Sunway Lagoon","SunMed","South Quay - USJ 1","USJ 7"],
+  "11": ["Bandar Utama","Kayu Ara","BU 11 (Bandar Utama 11)","Damansara Idaman","Subang","Glenmarie 2","Kerjaya","Stadium Shah Alam","Dato' Menteri","UiTM Shah Alam","Seksyen 7 Shah Alam","Bandar Baru Klang","Pasar Klang","Jalan Meru","Jambatan Kota","Taman Selatan","Seri Andalas","Klang Jaya","Bandar Bukit Tinggi","Johan Setia"],
+  "12": ["Kwasa Damansara","Kampung Selamat","Sungai Buloh","Damansara Damai","Sri Damansara Barat","Sri Damansara Sentral","Sri Damansara Timur","Metro Prima","Kepong Baru","Jinjang","Sri Delima","Kampung Batu","Kentonmen","Jalan Ipoh","Sentul Barat","Titiwangsa","Hospital Kuala Lumpur","Raja Uda","Ampang Park","Persiaran KLCC","Conlay","Tun Razak Exchange (TRX)","Chan Sow Lin","Kuchai","Taman Naga Emas","Sungai Besi","Serdang Raya Utara","Serdang Raya Selatan","Serdang Jaya","UPM","Taman Equine","Putra Permai","16 Sierra","Cyberjaya Utara","Cyberjaya City Centre","Putrajaya Sentral"],
+  "B1": ["Setia Jaya","Mentari","Sunway Lagoon","SunMed","SunU-Monash","South Quay - USJ 1","USJ 7"],
 };

@@ -422,7 +422,7 @@ export class RapidKLMapController {
       );
     }
 
-    // 153 pixel-accurate interactive station hotspots aligned dead-center on Official RapidKL V2 badges
+    // All 213 pixel-accurate interactive station hotspots aligned dead-center on Official RapidKL V2 badges
     for (const s of this.db.stations) {
       const [x, y] = s.plain_xy;
       const sLinks = linksByStation.get(s.id) || [];
@@ -437,7 +437,7 @@ export class RapidKLMapController {
       const hitR = Math.max(24, 15 * u);
       g.appendChild(svgEl("circle", { cx: x, cy: y, r: hitR, fill: "transparent" }));
 
-      // Hover / active ring (subtle on idle so official RapidKL graphics stay 100% pure & crisp!)
+      // Hover / active ring for ALL stations (including 0-mall stations)
       const badgeR = Math.max(17, 7.5 * u);
       if (state.walkOnly && isWalkable && !isSel) {
         g.appendChild(
@@ -450,7 +450,7 @@ export class RapidKLMapController {
             "stroke-width": Math.max(4, 2.2 * u),
           })
         );
-      } else if (!isSel && sLinks.length > 0) {
+      } else if (!isSel) {
         g.appendChild(
           svgEl("circle", {
             class: "rkl-hover-ring",

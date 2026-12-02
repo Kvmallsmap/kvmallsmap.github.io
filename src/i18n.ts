@@ -94,7 +94,9 @@ export interface Messages {
   minimizePopup: string;
   expandPopup: string;
   closePopup: string;
-  showMallsBtn: (n: number) => string;
+  miniCountLabel: (n: number) => string;
+  switchLineAria: (lineName: string) => string;
+  switchLineHint: string;
   hopEnd: string;
   hopPrevTitle: (name: string) => string;
   hopNextTitle: (name: string) => string;
@@ -152,8 +154,8 @@ const MS: Messages = {
   nearMeTitle: "Gunakan GPS peranti untuk cari stesen terdekat (koordinat kekal pada peranti)",
   installApp: "Pasang App",
   installAppTitle: "Pasang sebagai aplikasi ke skrin utama (boleh guna luar talian)",
-  offlineBadge: "Luar talian · Peta Rasmi sedia",
-  tabTransitMap: "Peta Rasmi",
+  offlineBadge: "Luar talian · Peta Transit sedia",
+  tabTransitMap: "Peta Transit",
   tabGpsMap: "Peta GPS",
   geoLoading: "Memuatkan Peta GPS…",
   themeTitle: "Tukar tema cerah / gelap",
@@ -166,18 +168,20 @@ const MS: Messages = {
   footerShare: "Kongsi",
   walkGroupHeading: (m, n) => `Jalan Kaki (anggaran ≤${fmtThreshold(m)}) · ${n}`,
   farGroupHeading: (m, n) => `Bas / Grab (> ${fmtThreshold(m)}) · ${n}`,
-  nearbyCount: (n) => `${n} mall terdekat`,
+  nearbyCount: (n) => (n > 0 ? `${n} mall terdekat` : "Tiada mall berhampiran"),
   formerly: (alias) => `dulu ${alias}`,
   lineLabel: (codes) => `Laluan ${codes}`,
   walkOnlyEmpty: (m, total) =>
     `Tiada mall jarak jalan kaki (≤${fmtThreshold(m)}) di sini. Matikan penapis <strong>Jalan Kaki</strong> untuk melihat ${total} mall dengan bas/Grab.`,
-  noDirectMallEmpty: "Tiada mall tersenarai terus di sini. Anggaran mall paling hampir mengikut GPS:",
+  noDirectMallEmpty: "Tiada mall berhampiran dengan stesen ini.",
   popupDisclaimer: "Anggaran jarak (OSM) · Akses pejalan kaki sebenar mungkin berbeza.",
   reportIssue: "Laporkan ralat",
-  minimizePopup: "Kecilkan tetingkap untuk lihat peta penuh",
-  expandPopup: "Buka senarai mall",
+  minimizePopup: "Tarik ke bawah untuk kecilkan tetingkap",
+  expandPopup: "Tarik ke atas untuk buka senarai mall",
   closePopup: "Tutup",
-  showMallsBtn: (n) => (n > 0 ? `Lihat ${n} mall ↑` : "Buka ↑"),
+  miniCountLabel: (n) => (n > 0 ? `${n} mall` : "0 mall"),
+  switchLineAria: (lineName) => `Tukar arah navigasi ke ${lineName}`,
+  switchLineHint: "Tekan nombor laluan di atas untuk tukar arah tren",
   hopEnd: "Tamat",
   hopPrevTitle: (name) => `Sebelum: ${name}`,
   hopNextTitle: (name) => `Seterusnya: ${name}`,
@@ -185,7 +189,7 @@ const MS: Messages = {
   dirLinkTitle: (station, mall) => `Buka arah Google Maps dari ${station} ke ${mall}`,
   tooltipSummary: (total, walk) =>
     `${total} mall terdekat${walk > 0 ? ` (${walk} jalan kaki)` : ""}`,
-  tooltipNoMalls: "Tiada mall tersenarai",
+  tooltipNoMalls: "Tiada mall berhampiran",
   gpsUnsupported:
     "Pelayar ini tidak menyokong GPS. Sila guna carian atau tekan mana-mana stesen pada peta.",
   gpsRequesting: "Meminta kebenaran lokasi untuk mencari stesen terdekat…",
@@ -196,12 +200,12 @@ const MS: Messages = {
   gpsTimeout: "Permintaan GPS tamat masa. Cuba semula atau pilih stesen secara manual.",
   gpsUnavailable: "Lokasi GPS tidak dapat dikesan buat masa ini. Sila pilih stesen secara manual.",
   geoOfflineWarn:
-    "Anda sedang luar talian. Jubin jalan Peta GPS perlukan internet — Peta Rasmi boleh diguna luar talian.",
+    "Anda sedang luar talian. Jubin jalan Peta GPS perlukan internet — Peta Transit boleh diguna luar talian.",
   geoLoadError:
-    "Peta GPS tidak dapat dimuatkan (mungkin luar talian). Peta Rasmi masih berfungsi penuh.",
+    "Peta GPS tidak dapat dimuatkan (mungkin luar talian). Peta Transit masih berfungsi penuh.",
   dataLoadError: "Gagal memuatkan data peta. Sila semak sambungan internet dan muat semula.",
   reloadBtn: "Muat semula",
-  offlineToast: "Tiada sambungan internet. Peta Rasmi & senarai mall masih berfungsi luar talian.",
+  offlineToast: "Tiada sambungan internet. Peta Transit & senarai mall masih berfungsi luar talian.",
   onlineToast: "Sambungan internet pulih semula.",
   pwaUpdateToast: "Versi baharu Klang Valley Malls Map tersedia.",
   pwaUpdateBtn: "Kemas kini",
@@ -255,18 +259,20 @@ const EN: Messages = {
   footerShare: "Share",
   walkGroupHeading: (m, n) => `Walking (est. ≤${fmtThreshold(m)}) · ${n}`,
   farGroupHeading: (m, n) => `Bus / Grab (> ${fmtThreshold(m)}) · ${n}`,
-  nearbyCount: (n) => `${n} nearby ${n === 1 ? "mall" : "malls"}`,
+  nearbyCount: (n) => (n > 0 ? `${n} nearby ${n === 1 ? "mall" : "malls"}` : "No nearby malls"),
   formerly: (alias) => `formerly ${alias}`,
   lineLabel: (codes) => `Line ${codes}`,
   walkOnlyEmpty: (m, total) =>
     `No malls within walking distance (≤${fmtThreshold(m)}) here. Turn off the <strong>Walk</strong> filter to view ${total} mall(s) via bus/Grab.`,
-  noDirectMallEmpty: "No directly listed malls here. Closest malls by GPS estimate:",
+  noDirectMallEmpty: "No malls near this station.",
   popupDisclaimer: "Estimated distance (OSM) · Actual pedestrian access may vary.",
   reportIssue: "Report issue",
-  minimizePopup: "Minimize popup to view full map",
-  expandPopup: "Expand mall list",
+  minimizePopup: "Drag down to minimize popup",
+  expandPopup: "Drag up to expand mall list",
   closePopup: "Close",
-  showMallsBtn: (n) => (n > 0 ? `Show ${n} ${n === 1 ? "mall" : "malls"} ↑` : "Expand ↑"),
+  miniCountLabel: (n) => (n > 0 ? `${n} ${n === 1 ? "mall" : "malls"}` : "0 malls"),
+  switchLineAria: (lineName) => `Switch station navigation to ${lineName}`,
+  switchLineHint: "Tap a line badge above to switch rail lines",
   hopEnd: "End",
   hopPrevTitle: (name) => `Previous: ${name}`,
   hopNextTitle: (name) => `Next: ${name}`,
@@ -274,7 +280,7 @@ const EN: Messages = {
   dirLinkTitle: (station, mall) => `Open Google Maps directions from ${station} to ${mall}`,
   tooltipSummary: (total, walk) =>
     `${total} nearby ${total === 1 ? "mall" : "malls"}${walk > 0 ? ` (${walk} walkable)` : ""}`,
-  tooltipNoMalls: "No malls listed",
+  tooltipNoMalls: "No nearby malls",
   gpsUnsupported:
     "This browser does not support GPS. Please use search or tap any station on the map.",
   gpsRequesting: "Requesting location permission to find your nearest station…",

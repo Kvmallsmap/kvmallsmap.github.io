@@ -43,7 +43,7 @@ Implemented in `src/analytics.ts`:
 | `search_no_result` | Debounced search returning 0 matches | `query_length_bucket`, `has_digits` |
 | `mall_select` | User selects a mall (search, popup, or map) | `mall_id`, `district`, `access_bucket`, `source` |
 | `station_select` | User selects a transit station | `station_id`, `primary_line`, `mall_count_bucket`, `source` |
-| `map_view_change` | User switches between `Peta Rasmi` and `Peta GPS` | `view_mode` (`rapidkl` \| `geo`) |
+| `map_view_change` | User switches between `Peta Transit` and `Peta GPS` | `view_mode` (`rapidkl` \| `geo`) |
 | `gps_request` | User clicks `Stesen Terdekat` | `trigger` (`button`) |
 | `gps_result` | Geolocation succeeds or fails | `status` (`success` \| `denied` \| `unavailable` \| `timeout` \| `unsupported`), `distance_bucket` (coarse range only, never coordinates) |
 | `walk_filter_toggle` | User toggles `Jalan Kaki (≤1km)` | `enabled` (`on` \| `off`) |

@@ -13,7 +13,7 @@
     ],
     "counts": {
       "lines": 13,
-      "stations": 159,
+      "stations": 213,
       "malls": 228,
       "links": 352,
       "by_mode": {
@@ -45,7 +45,7 @@
       "osm_building_pins_verified": 46,
       "osm_station_pins_verified": 15
     },
-    "last_updated": "2026-11-29",
+    "last_updated": "2026-12-02",
     "data_sources": [
       "RapidKL / APAD Integrated Transit Map V2 (schematic rail map background)",
       "Transit Map Malls Edition 2025 HD (initial station-mall curation)",
@@ -2330,12 +2330,12 @@
         2975
       ],
       "plain_xy": [
-        694.0,
-        3296.5
+        688.0,
+        3416.0
       ],
       "plain_norm": [
-        0.19429,
-        0.64599
+        0.19261,
+        0.66941
       ],
       "lat": 3.075972,
       "lng": 101.585983,
@@ -2356,12 +2356,12 @@
         3055
       ],
       "plain_xy": [
-        694.0,
-        3383.0
+        697.0,
+        3473.0
       ],
       "plain_norm": [
-        0.19429,
-        0.66294
+        0.19513,
+        0.68058
       ],
       "lat": 3.067182,
       "lng": 101.585945,
@@ -4350,6 +4350,1415 @@
       ],
       "lat": 2.93978,
       "lng": 101.78762,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-tanjung-malim",
+      "name": "Tanjung Malim",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        408,
+        782
+      ],
+      "plain_xy": [
+        452.0,
+        866.0
+      ],
+      "plain_norm": [
+        0.12654,
+        0.1697
+      ],
+      "lat": 3.685142,
+      "lng": 101.518165,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-kuala-kubu-bharu",
+      "name": "Kuala Kubu Bharu",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        309,
+        847
+      ],
+      "plain_xy": [
+        342.0,
+        938.0
+      ],
+      "plain_norm": [
+        0.09574,
+        0.18381
+      ],
+      "lat": 3.553215,
+      "lng": 101.639591,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-rasa",
+      "name": "Rasa",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        309,
+        924
+      ],
+      "plain_xy": [
+        342.0,
+        1023.0
+      ],
+      "plain_norm": [
+        0.09574,
+        0.20047
+      ],
+      "lat": 3.500586,
+      "lng": 101.634113,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-batang-kali",
+      "name": "Batang Kali",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        309,
+        997
+      ],
+      "plain_xy": [
+        342.0,
+        1104.0
+      ],
+      "plain_norm": [
+        0.09574,
+        0.21634
+      ],
+      "lat": 3.46838,
+      "lng": 101.637759,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-serendah",
+      "name": "Serendah",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        309,
+        1082
+      ],
+      "plain_xy": [
+        342.0,
+        1198.0
+      ],
+      "plain_norm": [
+        0.09574,
+        0.23476
+      ],
+      "lat": 3.376172,
+      "lng": 101.614532,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-kepong-sentral",
+      "name": "Kepong Sentral",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1123,
+        852
+      ],
+      "plain_xy": [
+        1244.0,
+        944.0
+      ],
+      "plain_norm": [
+        0.34826,
+        0.18499
+      ],
+      "lat": 3.208653,
+      "lng": 101.62849,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-kepong",
+      "name": "Kepong",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1226,
+        1158
+      ],
+      "plain_xy": [
+        1358.0,
+        1282.0
+      ],
+      "plain_norm": [
+        0.38018,
+        0.25122
+      ],
+      "lat": 3.202996,
+      "lng": 101.637381,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-sri-damansara-barat",
+      "name": "Sri Damansara Barat",
+      "alias_2025": null,
+      "line_codes": [
+        "12"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        837,
+        1007
+      ],
+      "plain_xy": [
+        927.0,
+        1115.0
+      ],
+      "plain_norm": [
+        0.25952,
+        0.2185
+      ],
+      "lat": 3.198197,
+      "lng": 101.608302,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-damansara-damai",
+      "name": "Damansara Damai",
+      "alias_2025": null,
+      "line_codes": [
+        "12"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        837,
+        1103
+      ],
+      "plain_xy": [
+        927.0,
+        1222.0
+      ],
+      "plain_norm": [
+        0.25952,
+        0.23947
+      ],
+      "lat": 3.199892,
+      "lng": 101.592623,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-kampung-selamat",
+      "name": "Kampung Selamat",
+      "alias_2025": null,
+      "line_codes": [
+        "12"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        840,
+        1384
+      ],
+      "plain_xy": [
+        930.0,
+        1533.0
+      ],
+      "plain_norm": [
+        0.26036,
+        0.30041
+      ],
+      "lat": 3.197266,
+      "lng": 101.578499,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-kwasa-damansara",
+      "name": "Kwasa Damansara",
+      "alias_2025": null,
+      "line_codes": [
+        "9",
+        "12"
+      ],
+      "is_interchange": true,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        838,
+        1475
+      ],
+      "plain_xy": [
+        928.0,
+        1633.5
+      ],
+      "plain_norm": [
+        0.2598,
+        0.32011
+      ],
+      "lat": 3.17624,
+      "lng": 101.5721,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-sentul-barat",
+      "name": "Sentul Barat",
+      "alias_2025": null,
+      "line_codes": [
+        "12"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        1559,
+        1331
+      ],
+      "plain_xy": [
+        1726.0,
+        1474.0
+      ],
+      "plain_norm": [
+        0.4832,
+        0.28885
+      ],
+      "lat": 3.179369,
+      "lng": 101.684742,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-batu-kentonmen",
+      "name": "Batu Kentonmen",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1611,
+        1212
+      ],
+      "plain_xy": [
+        1784.0,
+        1342.0
+      ],
+      "plain_norm": [
+        0.49944,
+        0.26298
+      ],
+      "lat": 3.198485,
+      "lng": 101.681138,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-sentul-ktm",
+      "name": "Sentul (KTM)",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1611,
+        1316
+      ],
+      "plain_xy": [
+        1784.0,
+        1457.0
+      ],
+      "plain_norm": [
+        0.49944,
+        0.28552
+      ],
+      "lat": 3.183581,
+      "lng": 101.688802,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-damansara-idaman",
+      "name": "Damansara Idaman",
+      "alias_2025": null,
+      "line_codes": [
+        "11"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        603,
+        2183
+      ],
+      "plain_xy": [
+        668.0,
+        2418.0
+      ],
+      "plain_norm": [
+        0.18701,
+        0.47384
+      ],
+      "lat": 3.122778,
+      "lng": 101.594167,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-sentul-timur",
+      "name": "Sentul Timur",
+      "alias_2025": null,
+      "line_codes": [
+        "3",
+        "4"
+      ],
+      "is_interchange": true,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1831,
+        1112
+      ],
+      "plain_xy": [
+        2028.0,
+        1231.0
+      ],
+      "plain_norm": [
+        0.56775,
+        0.24123
+      ],
+      "lat": 3.185897,
+      "lng": 101.695217,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-sentul",
+      "name": "Sentul",
+      "alias_2025": null,
+      "line_codes": [
+        "3",
+        "4"
+      ],
+      "is_interchange": true,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1836,
+        1187
+      ],
+      "plain_xy": [
+        2033.0,
+        1314.0
+      ],
+      "plain_norm": [
+        0.56915,
+        0.2575
+      ],
+      "lat": 3.178484,
+      "lng": 101.695542,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-raja-uda",
+      "name": "Raja Uda",
+      "alias_2025": null,
+      "line_codes": [
+        "12"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2241,
+        1376
+      ],
+      "plain_xy": [
+        2482.0,
+        1524.0
+      ],
+      "plain_norm": [
+        0.69485,
+        0.29865
+      ],
+      "lat": 3.16794,
+      "lng": 101.71017,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-kampung-baru",
+      "name": "Kampung Baru",
+      "alias_2025": null,
+      "line_codes": [
+        "5"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2291,
+        1512
+      ],
+      "plain_xy": [
+        2537.0,
+        1674.0
+      ],
+      "plain_norm": [
+        0.71025,
+        0.32804
+      ],
+      "lat": 3.161386,
+      "lng": 101.706608,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-taman-pertama",
+      "name": "Taman Pertama",
+      "alias_2025": null,
+      "line_codes": [
+        "9"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2928,
+        1843
+      ],
+      "plain_xy": [
+        3243.0,
+        2041.0
+      ],
+      "plain_norm": [
+        0.90789,
+        0.39996
+      ],
+      "lat": 3.112547,
+      "lng": 101.729371,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-chan-sow-lin",
+      "name": "Chan Sow Lin",
+      "alias_2025": null,
+      "line_codes": [
+        "3",
+        "4",
+        "12"
+      ],
+      "is_interchange": true,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2602,
+        1943
+      ],
+      "plain_xy": [
+        2881.0,
+        2152.0
+      ],
+      "plain_norm": [
+        0.80655,
+        0.42171
+      ],
+      "lat": 3.12824,
+      "lng": 101.71613,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-cheras",
+      "name": "Cheras",
+      "alias_2025": null,
+      "line_codes": [
+        "4"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2686,
+        2047
+      ],
+      "plain_xy": [
+        2975.0,
+        2267.0
+      ],
+      "plain_norm": [
+        0.83287,
+        0.44425
+      ],
+      "lat": 3.112609,
+      "lng": 101.714178,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-maharajalela",
+      "name": "Maharajalela",
+      "alias_2025": "Merdeka 118",
+      "line_codes": [
+        "8"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2092,
+        2110
+      ],
+      "plain_xy": [
+        2317.0,
+        2337.0
+      ],
+      "plain_norm": [
+        0.64866,
+        0.45797
+      ],
+      "lat": 3.138743,
+      "lng": 101.699268,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-tun-sambanthan",
+      "name": "Tun Sambanthan",
+      "alias_2025": null,
+      "line_codes": [
+        "8"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2004,
+        2220
+      ],
+      "plain_xy": [
+        2219.0,
+        2458.0
+      ],
+      "plain_norm": [
+        0.62122,
+        0.48168
+      ],
+      "lat": 3.13132,
+      "lng": 101.69085,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-bandar-tun-razak",
+      "name": "Bandar Tun Razak",
+      "alias_2025": null,
+      "line_codes": [
+        "4"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2602,
+        2279
+      ],
+      "plain_xy": [
+        2882.0,
+        2524.0
+      ],
+      "plain_norm": [
+        0.80683,
+        0.49461
+      ],
+      "lat": 3.089576,
+      "lng": 101.712466,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-angkasapuri",
+      "name": "Angkasapuri",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        1598,
+        2702
+      ],
+      "plain_xy": [
+        1770.0,
+        2992.0
+      ],
+      "plain_norm": [
+        0.49552,
+        0.58632
+      ],
+      "lat": 3.113212,
+      "lng": 101.673367,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-jalan-templer",
+      "name": "Jalan Templer",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1271,
+        2846
+      ],
+      "plain_xy": [
+        1408.0,
+        3152.0
+      ],
+      "plain_norm": [
+        0.39418,
+        0.61768
+      ],
+      "lat": 3.084013,
+      "lng": 101.656402,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-kampung-dato-harun",
+      "name": "Kampung Dato Harun",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1114,
+        2854
+      ],
+      "plain_xy": [
+        1234.0,
+        3161.0
+      ],
+      "plain_norm": [
+        0.34546,
+        0.61944
+      ],
+      "lat": 3.084828,
+      "lng": 101.632339,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-seri-setia",
+      "name": "Seri Setia",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        957,
+        2854
+      ],
+      "plain_xy": [
+        1060.0,
+        3161.0
+      ],
+      "plain_norm": [
+        0.29675,
+        0.61944
+      ],
+      "lat": 3.083373,
+      "lng": 101.61143,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-mentari",
+      "name": "Mentari",
+      "alias_2025": null,
+      "line_codes": [
+        "B1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        1015,
+        3068
+      ],
+      "plain_xy": [
+        1132.0,
+        3391.0
+      ],
+      "plain_norm": [
+        0.31691,
+        0.66451
+      ],
+      "lat": 3.0761,
+      "lng": 101.6101,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-sunu-monash",
+      "name": "SunU-Monash",
+      "alias_2025": null,
+      "line_codes": [
+        "B1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1222,
+        3272
+      ],
+      "plain_xy": [
+        1353.0,
+        3623.0
+      ],
+      "plain_norm": [
+        0.37878,
+        0.70997
+      ],
+      "lat": 3.0654,
+      "lng": 101.6016,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-bukit-badak",
+      "name": "Bukit Badak",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        439,
+        3133
+      ],
+      "plain_xy": [
+        486.0,
+        3469.0
+      ],
+      "plain_norm": [
+        0.13606,
+        0.6798
+      ],
+      "lat": 3.036147,
+      "lng": 101.470176,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-teluk-pulai",
+      "name": "Teluk Pulai",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        341,
+        3307
+      ],
+      "plain_xy": [
+        378.0,
+        3662.0
+      ],
+      "plain_norm": [
+        0.10582,
+        0.71762
+      ],
+      "lat": 3.04089,
+      "lng": 101.432153,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-kampung-raja-uda",
+      "name": "Kampung Raja Uda",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        330,
+        3490
+      ],
+      "plain_xy": [
+        365.0,
+        3865.0
+      ],
+      "plain_norm": [
+        0.10218,
+        0.7574
+      ],
+      "lat": 3.020253,
+      "lng": 101.41023,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-jalan-kastam",
+      "name": "Jalan Kastam",
+      "alias_2025": null,
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        330,
+        3566
+      ],
+      "plain_xy": [
+        365.0,
+        3949.0
+      ],
+      "plain_norm": [
+        0.10218,
+        0.77386
+      ],
+      "lat": 3.013128,
+      "lng": 101.402599,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-pelabuhan-klang",
+      "name": "Pelabuhan Klang",
+      "alias_2025": "Port Klang",
+      "line_codes": [
+        "2"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        339,
+        3641
+      ],
+      "plain_xy": [
+        375.0,
+        4032.0
+      ],
+      "plain_norm": [
+        0.10498,
+        0.79012
+      ],
+      "lat": 2.999323,
+      "lng": 101.39179,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-taman-selatan",
+      "name": "Taman Selatan",
+      "alias_2025": null,
+      "line_codes": [
+        "11"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        647,
+        3327
+      ],
+      "plain_xy": [
+        716.0,
+        3684.0
+      ],
+      "plain_norm": [
+        0.20045,
+        0.72193
+      ],
+      "lat": 3.026667,
+      "lng": 101.442222,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-seri-andalas",
+      "name": "Seri Andalas",
+      "alias_2025": null,
+      "line_codes": [
+        "11"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        656,
+        3415
+      ],
+      "plain_xy": [
+        727.0,
+        3782.0
+      ],
+      "plain_norm": [
+        0.20353,
+        0.74113
+      ],
+      "lat": 3.015833,
+      "lng": 101.440556,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-taipan",
+      "name": "Taipan",
+      "alias_2025": null,
+      "line_codes": [
+        "5"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        714,
+        3450
+      ],
+      "plain_xy": [
+        791.0,
+        3821.0
+      ],
+      "plain_norm": [
+        0.22144,
+        0.74878
+      ],
+      "lat": 3.04815,
+      "lng": 101.590233,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-subang-alam",
+      "name": "Subang Alam",
+      "alias_2025": null,
+      "line_codes": [
+        "5"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        940,
+        3738
+      ],
+      "plain_xy": [
+        1041.0,
+        4139.0
+      ],
+      "plain_norm": [
+        0.29143,
+        0.81109
+      ],
+      "lat": 3.009421,
+      "lng": 101.572281,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-puchong-prima",
+      "name": "Puchong Prima",
+      "alias_2025": null,
+      "line_codes": [
+        "4"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        1223,
+        3730
+      ],
+      "plain_xy": [
+        1354.0,
+        4131.0
+      ],
+      "plain_norm": [
+        0.37906,
+        0.80952
+      ],
+      "lat": 2.999808,
+      "lng": 101.596692,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-taman-perindustrian-puchong",
+      "name": "Taman Perindustrian Puchong",
+      "alias_2025": null,
+      "line_codes": [
+        "4"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        1471,
+        3520
+      ],
+      "plain_xy": [
+        1629.0,
+        3898.0
+      ],
+      "plain_norm": [
+        0.45605,
+        0.76386
+      ],
+      "lat": 3.022814,
+      "lng": 101.613514,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-seputeh",
+      "name": "Seputeh",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        1880,
+        2359
+      ],
+      "plain_xy": [
+        2082.0,
+        2612.0
+      ],
+      "plain_norm": [
+        0.58287,
+        0.51186
+      ],
+      "lat": 3.113612,
+      "lng": 101.681474,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-salak-selatan-ktm",
+      "name": "Salak Selatan (KTM)",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2425,
+        2373
+      ],
+      "plain_xy": [
+        2672.0,
+        2617.0
+      ],
+      "plain_norm": [
+        0.74804,
+        0.51284
+      ],
+      "lat": 3.098413,
+      "lng": 101.705055,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-sri-raya",
+      "name": "Sri Raya",
+      "alias_2025": null,
+      "line_codes": [
+        "9"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2929,
+        2300
+      ],
+      "plain_xy": [
+        3244.0,
+        2547.0
+      ],
+      "plain_norm": [
+        0.90817,
+        0.49912
+      ],
+      "lat": 3.062273,
+      "lng": 101.772899,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-bukit-dukung",
+      "name": "Bukit Dukung",
+      "alias_2025": null,
+      "line_codes": [
+        "9"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2928,
+        2544
+      ],
+      "plain_xy": [
+        3243.0,
+        2817.0
+      ],
+      "plain_norm": [
+        0.90789,
+        0.55203
+      ],
+      "lat": 3.026413,
+      "lng": 101.771072,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-serdang-raya-utara",
+      "name": "Serdang Raya Utara",
+      "alias_2025": null,
+      "line_codes": [
+        "12"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2350,
+        2914
+      ],
+      "plain_xy": [
+        2602.0,
+        3227.0
+      ],
+      "plain_norm": [
+        0.72844,
+        0.63237
+      ],
+      "lat": 3.041674,
+      "lng": 101.704928,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-16-sierra",
+      "name": "16 Sierra",
+      "alias_2025": null,
+      "line_codes": [
+        "12"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2351,
+        3309
+      ],
+      "plain_xy": [
+        2604.0,
+        3664.0
+      ],
+      "plain_norm": [
+        0.729,
+        0.71801
+      ],
+      "lat": 2.964974,
+      "lng": 101.654812,
+      "geo_source": "GTFS_RapidKL"
+    },
+    {
+      "id": "stn-kajang-2",
+      "name": "Kajang 2",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": false,
+      "is_airport": false,
+      "hd_xy": [
+        2668,
+        2845
+      ],
+      "plain_xy": [
+        2955.0,
+        3151.0
+      ],
+      "plain_norm": [
+        0.82727,
+        0.61748
+      ],
+      "lat": 2.96264,
+      "lng": 101.79207,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-batang-benar",
+      "name": "Batang Benar",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2667,
+        3046
+      ],
+      "plain_xy": [
+        2954.0,
+        3373.0
+      ],
+      "plain_norm": [
+        0.82699,
+        0.66098
+      ],
+      "lat": 2.829904,
+      "lng": 101.826655,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-labu",
+      "name": "Labu",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2667,
+        3168
+      ],
+      "plain_xy": [
+        2954.0,
+        3508.0
+      ],
+      "plain_norm": [
+        0.82699,
+        0.68744
+      ],
+      "lat": 2.754501,
+      "lng": 101.826656,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-tiroi",
+      "name": "Tiroi",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2667,
+        3215
+      ],
+      "plain_xy": [
+        2954.0,
+        3560.0
+      ],
+      "plain_norm": [
+        0.82699,
+        0.69763
+      ],
+      "lat": 2.741459,
+      "lng": 101.871914,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-sungai-gadut",
+      "name": "Sungai Gadut",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2667,
+        3402
+      ],
+      "plain_xy": [
+        2954.0,
+        3767.0
+      ],
+      "plain_norm": [
+        0.82699,
+        0.73819
+      ],
+      "lat": 2.660898,
+      "lng": 101.996158,
+      "geo_source": "GTFS_KTMB"
+    },
+    {
+      "id": "stn-rembau",
+      "name": "Rembau",
+      "alias_2025": null,
+      "line_codes": [
+        "1"
+      ],
+      "is_interchange": false,
+      "has_park_and_ride": true,
+      "is_airport": false,
+      "hd_xy": [
+        2677,
+        3464
+      ],
+      "plain_xy": [
+        2965.0,
+        3836.0
+      ],
+      "plain_norm": [
+        0.83007,
+        0.75171
+      ],
+      "lat": 2.593055,
+      "lng": 102.094653,
       "geo_source": "GTFS_KTMB"
     }
   ],
