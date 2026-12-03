@@ -120,10 +120,19 @@ export class RapidKLMapController {
       w = h / ratio;
     }
 
-    const minX = MAP_MIN_X;
-    const maxX = Math.max(minX, MAP_MAX_X - w);
-    const minY = MAP_MIN_Y;
-    const maxY = Math.max(minY, MAP_MAX_Y - h);
+    // Allow safe over-pan padding when zoomed in so edge stations (Putrajaya, Seremban, Klang, Gombak)
+    // can always center cleanly beside the desktop popup or above the mobile bottom sheet.
+    const isDesktop = typeof window !== "undefined" && window.innerWidth > 680;
+    const zoomFrac = Math.max(0, Math.min(1, (MAX_VB_W - w) / (MAX_VB_W - MIN_VB_W)));
+    const padLeft = isDesktop ? Math.round(w * 0.36 * zoomFrac) : Math.round(160 * zoomFrac);
+    const padRight = Math.round(160 * zoomFrac);
+    const padTop = Math.round(220 * zoomFrac);
+    const padBottom = isDesktop ? Math.round(160 * zoomFrac) : Math.round(h * 0.48 * zoomFrac);
+
+    const minX = MAP_MIN_X - padLeft;
+    const maxX = Math.max(minX, MAP_MAX_X + padRight - w);
+    const minY = MAP_MIN_Y - padTop;
+    const maxY = Math.max(minY, MAP_MAX_Y + padBottom - h);
 
     if (w >= MAP_MAX_X - MAP_MIN_X) {
       x = (MAP_MIN_X + MAP_MAX_X - w) / 2;
@@ -204,14 +213,38 @@ export class RapidKLMapController {
   public focusStation(station: Station) {
     const [sx, sy] = station.plain_xy;
     const r = this.svg.getBoundingClientRect();
-    const aspect = Math.max(r.width || 900, 320) / Math.max(r.height || 700, 320);
-    const w = Math.min(this.vb[2], 1450);
-    const h = w / aspect;
-    // Shift slightly right on desktop (away from top-left popup), or slightly up on mobile (away from bottom sheet)
+    const rw = Math.max(r.width || 900, 320);
+    const rh = Math.max(r.height || 700, 320);
+    const aspect = rw / rh;
     const isDesktop = window.innerWidth > 680;
-    const ox = isDesktop ? w * 0.16 : 0;
-    const oy = isDesktop ? 0 : -h * 0.16;
-    this.animateViewBox([sx - w / 2 - ox, sy - h / 2 - oy, w, h], 280);
+
+    // On portrait mobile, cap height to ~1650 SVG px so stations zoom in comfortably and never freeze against map edges
+    const maxFocusW = isDesktop ? 1350 : Math.max(620, Math.min(1050, Math.round(1650 * aspect)));
+    const w = Math.min(this.vb[2], maxFocusW);
+    const h = w / aspect;
+
+    // Dynamically center station in the open visible map strip (right of desktop popup, or above mobile sheet)
+    const popupEl = document.getElementById("station-popup");
+    const popRect =
+      popupEl && !popupEl.classList.contains("hidden") ? popupEl.getBoundingClientRect() : null;
+
+    let targetScreenXFrac = 0.5;
+    let targetScreenYFrac = 0.5;
+
+    if (isDesktop) {
+      const openLeft = popRect && popRect.width > 0 ? popRect.right : 410;
+      const openMidX = openLeft + Math.max(120, rw - openLeft - 56) / 2;
+      targetScreenXFrac = Math.max(0.54, Math.min(0.72, (openMidX - r.left) / rw));
+    } else {
+      const openTop = 108;
+      const openBottom = popRect && popRect.height > 0 ? Math.max(openTop + 120, popRect.top) : rh * 0.55;
+      const openMidY = (openTop + openBottom) / 2;
+      targetScreenYFrac = Math.max(0.22, Math.min(0.42, (openMidY - r.top) / rh));
+    }
+
+    const vx = sx - targetScreenXFrac * w;
+    const vy = sy - targetScreenYFrac * h;
+    this.animateViewBox([vx, vy, w, h], 260);
   }
 
   private redraw() {
@@ -451,7 +484,11 @@ export class RapidKLMapController {
       const walkCnt = sLinks.filter((l) => classifyLink(l).bucket === "walk").length;
       const isSel = s.id === selId;
       const isWalkable = walkableStationIds.has(s.id);
-      const col = lineColorMap.get(s.line_codes[0]) || "#e11d48";
+      const activeCode =
+        isSel && state.activeLineCode && s.line_codes.includes(state.activeLineCode)
+          ? state.activeLineCode
+          : s.line_codes[0];
+      const col = lineColorMap.get(activeCode) || "#e11d48";
 
       const g = svgEl("g", { class: "node-hit rkl-hotspot" });
 

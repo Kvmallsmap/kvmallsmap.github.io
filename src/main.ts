@@ -7,6 +7,7 @@ import {
   initAnalytics,
   trackEvent,
 } from "./analytics";
+import { hasUnreadChangelog } from "./changelog";
 import type { GeoFeatureCollection, GeoMapController } from "./geoMap";
 import { getLang, initLang, msg, onLangChange, setLang } from "./i18n";
 import { ModalManager } from "./modals";
@@ -173,12 +174,20 @@ async function boot() {
   const btnMapZoomOut = document.getElementById("map-zoom-out")!;
   const btnMapZoomReset = document.getElementById("map-zoom-reset")!;
   const footerInfoBtn = document.getElementById("footer-info-btn")!;
+  const footerWhatsNewBtn = document.getElementById("footer-whatsnew-btn")!;
+  const footerWhatsNewLabel = document.getElementById("footer-whatsnew-label")!;
+  const whatsNewDot = document.getElementById("whatsnew-dot")!;
   const footerFeedbackBtn = document.getElementById("footer-feedback-btn")!;
   const footerShareBtn = document.getElementById("footer-share-btn")!;
   const modalBackdrop = document.getElementById("modal-backdrop")!;
   const modalDialog = document.getElementById("modal-dialog")!;
 
   const modals = new ModalManager(modalBackdrop, modalDialog, db);
+
+  function syncWhatsNewDot() {
+    whatsNewDot.classList.toggle("hidden", !hasUnreadChangelog());
+  }
+  syncWhatsNewDot();
 
   function applyStaticTranslations() {
     const t = msg();
@@ -216,6 +225,7 @@ async function boot() {
     hintPill.innerHTML = t.hintHtml;
 
     footerInfoBtn.textContent = t.footerInfo;
+    footerWhatsNewLabel.textContent = t.footerWhatsNew;
     footerFeedbackBtn.textContent = t.footerFeedback;
     footerShareBtn.textContent = t.footerShare;
   }
@@ -233,6 +243,10 @@ async function boot() {
 
   // Single-CTA Footer actions (no duplicates in header)
   footerInfoBtn.addEventListener("click", () => modals.openInfo());
+  footerWhatsNewBtn.addEventListener("click", () => {
+    modals.openWhatsNew();
+    syncWhatsNewDot();
+  });
   footerShareBtn.addEventListener("click", () => void shareWebsite());
   footerFeedbackBtn.addEventListener("click", () => {
     const sel = state.selectedStationId ? stationsMap.get(state.selectedStationId) : undefined;
@@ -340,7 +354,11 @@ async function boot() {
     state.highlightMallId = highlightMallId;
     state.popupMinimized = false;
     hintPill.classList.add("hidden");
-    closeSearchDropdown();
+    if ((source === "hop" || source === "map") && searchInput.value) {
+      resetSearch();
+    } else {
+      closeSearchDropdown();
+    }
 
     trackEvent("station_select", {
       station_id: s.id,
@@ -391,8 +409,11 @@ async function boot() {
     return station.line_codes[0] || "";
   }
 
+  let suppressClearUntil = 0;
+
   function setPopupMinimized(nextMinimized: boolean) {
     if (!state.selectedStationId) return;
+    suppressClearUntil = performance.now() + 420;
     popupEl.style.transform = "";
     popupEl.classList.remove("is-dragging");
     if (state.popupMinimized === nextMinimized) return;
@@ -466,8 +487,10 @@ async function boot() {
       if (cancelled) return;
 
       if (!wasDragged) {
-        // Quick tap on the drag handle (or minimized bar) toggles smoothly
+        // Quick tap on the drag handle (or minimized bar) toggles smoothly without leaking synthetic click to map
         if (isHandleEl || state.popupMinimized) {
+          e.preventDefault();
+          e.stopPropagation();
           setPopupMinimized(!state.popupMinimized);
         }
         return;
@@ -486,6 +509,11 @@ async function boot() {
 
     surface.addEventListener("pointerup", (e) => finishDrag(e, false));
     surface.addEventListener("pointercancel", (e) => finishDrag(e, true));
+    surface.addEventListener("click", (e) => {
+      if (isHandleEl || state.popupMinimized) {
+        e.stopPropagation();
+      }
+    });
 
     if (isHandleEl) {
       surface.addEventListener("keydown", (e) => {
@@ -530,6 +558,8 @@ async function boot() {
   }
 
   function clearSelection(resetGeoCamera = true) {
+    // Ignore delayed synthetic touch clicks that leak onto the map canvas right after minimizing/expanding the sheet
+    if (!resetGeoCamera && performance.now() < suppressClearUntil) return;
     hideAllTooltips();
     if (!state.selectedStationId) return;
     state.selectedStationId = null;
@@ -806,7 +836,7 @@ async function boot() {
         const code = btn.dataset.lineCode;
         if (code && code !== state.activeLineCode) {
           state.activeLineCode = code;
-          renderPopup();
+          render();
         }
       });
     });

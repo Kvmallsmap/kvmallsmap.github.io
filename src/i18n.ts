@@ -80,8 +80,12 @@ export interface Messages {
   zoomReset: string;
   hintHtml: string;
   footerInfo: string;
+  footerWhatsNew: string;
   footerFeedback: string;
   footerShare: string;
+  whatsNewTitle: string;
+  whatsNewSubtitle: string;
+  whatsNewLatestBadge: string;
   walkGroupHeading: (m: number, n: number) => string;
   farGroupHeading: (m: number, n: number) => string;
   nearbyCount: (n: number) => string;
@@ -128,10 +132,11 @@ export interface Messages {
   walkSubNote: (extra: string) => string;
   walkOrBus: (bus: string) => string;
   walkMapLabel: (dist: string, min: number) => string;
-  grabSubNote: (min: number) => string;
-  grabOrWalkSubNote: (grabMin: number, walkMin: number) => string;
-  busSubNote: (busMin: number, grabMin: number) => string;
+  carSubNote: (min: number) => string;
+  carOrWalkSubNote: (carMin: number, walkMin: number) => string;
+  busSubNote: (busMin: number, carMin: number) => string;
   busWord: string;
+  carWord: string;
   closeNotif: string;
 }
 
@@ -164,15 +169,19 @@ const MS: Messages = {
   zoomReset: "Set semula paparan peta",
   hintHtml: "Tekan mana-mana <strong>stesen pada peta</strong> untuk lihat mall terdekat",
   footerInfo: "Info",
+  footerWhatsNew: "Terkini",
   footerFeedback: "Maklum Balas",
   footerShare: "Kongsi",
+  whatsNewTitle: "Kemas Kini Terkini",
+  whatsNewSubtitle: "Rekod penambahbaikan dan pembetulan terkini Klang Valley Malls Map.",
+  whatsNewLatestBadge: "Terbaharu",
   walkGroupHeading: (m, n) => `Jalan Kaki (anggaran ≤${fmtThreshold(m)}) · ${n}`,
-  farGroupHeading: (m, n) => `Bas / Grab (> ${fmtThreshold(m)}) · ${n}`,
+  farGroupHeading: (m, n) => `Bas / Kereta (> ${fmtThreshold(m)}) · ${n}`,
   nearbyCount: (n) => (n > 0 ? `${n} mall terdekat` : "Tiada mall berhampiran"),
   formerly: (alias) => `dulu ${alias}`,
   lineLabel: (codes) => `Laluan ${codes}`,
   walkOnlyEmpty: (m, total) =>
-    `Tiada mall jarak jalan kaki (≤${fmtThreshold(m)}) di sini. Matikan penapis <strong>Jalan Kaki</strong> untuk melihat ${total} mall dengan bas/Grab.`,
+    `Tiada mall jarak jalan kaki (≤${fmtThreshold(m)}) di sini. Matikan penapis <strong>Jalan Kaki</strong> untuk melihat ${total} mall dengan bas/kereta.`,
   noDirectMallEmpty: "Tiada mall berhampiran dengan stesen ini.",
   popupDisclaimer: "Anggaran jarak (OSM) · Akses pejalan kaki sebenar mungkin berbeza.",
   reportIssue: "Laporkan ralat",
@@ -219,10 +228,11 @@ const MS: Messages = {
   walkSubNote: (extra) => `Jalan kaki${extra}`,
   walkOrBus: (bus) => ` · atau ${bus}`,
   walkMapLabel: (dist, min) => `Jalan ${dist} · ~${min} min`,
-  grabSubNote: (min) => `~${min} min Grab`,
-  grabOrWalkSubNote: (grabMin, walkMin) => `~${grabMin} min Grab · atau ~${walkMin} min jalan`,
-  busSubNote: (busMin, grabMin) => `~${busMin} min bas · ~${grabMin} min Grab`,
+  carSubNote: (min) => `~${min} min kereta`,
+  carOrWalkSubNote: (carMin, walkMin) => `~${carMin} min kereta · atau ~${walkMin} min jalan`,
+  busSubNote: (busMin, carMin) => `~${busMin} min bas · ~${carMin} min kereta`,
   busWord: "Bas",
+  carWord: "Kereta",
   closeNotif: "Tutup notifikasi",
 };
 
@@ -255,15 +265,19 @@ const EN: Messages = {
   zoomReset: "Reset map view",
   hintHtml: "Tap any <strong>station on the map</strong> to view nearby malls",
   footerInfo: "Info",
+  footerWhatsNew: "What's New",
   footerFeedback: "Feedback",
   footerShare: "Share",
+  whatsNewTitle: "What's New",
+  whatsNewSubtitle: "Recent improvements and bug fixes for Klang Valley Malls Map.",
+  whatsNewLatestBadge: "Latest",
   walkGroupHeading: (m, n) => `Walking (est. ≤${fmtThreshold(m)}) · ${n}`,
-  farGroupHeading: (m, n) => `Bus / Grab (> ${fmtThreshold(m)}) · ${n}`,
+  farGroupHeading: (m, n) => `Bus / Car (> ${fmtThreshold(m)}) · ${n}`,
   nearbyCount: (n) => (n > 0 ? `${n} nearby ${n === 1 ? "mall" : "malls"}` : "No nearby malls"),
   formerly: (alias) => `formerly ${alias}`,
   lineLabel: (codes) => `Line ${codes}`,
   walkOnlyEmpty: (m, total) =>
-    `No malls within walking distance (≤${fmtThreshold(m)}) here. Turn off the <strong>Walk</strong> filter to view ${total} mall(s) via bus/Grab.`,
+    `No malls within walking distance (≤${fmtThreshold(m)}) here. Turn off the <strong>Walk</strong> filter to view ${total} mall(s) via bus/car.`,
   noDirectMallEmpty: "No malls near this station.",
   popupDisclaimer: "Estimated distance (OSM) · Actual pedestrian access may vary.",
   reportIssue: "Report issue",
@@ -310,10 +324,11 @@ const EN: Messages = {
   walkSubNote: (extra) => `Walk${extra}`,
   walkOrBus: (bus) => ` · or ${bus}`,
   walkMapLabel: (dist, min) => `Walk ${dist} · ~${min} min`,
-  grabSubNote: (min) => `~${min} min Grab`,
-  grabOrWalkSubNote: (grabMin, walkMin) => `~${grabMin} min Grab · or ~${walkMin} min walk`,
-  busSubNote: (busMin, grabMin) => `~${busMin} min bus · ~${grabMin} min Grab`,
+  carSubNote: (min) => `~${min} min by car`,
+  carOrWalkSubNote: (carMin, walkMin) => `~${carMin} min by car · or ~${walkMin} min walk`,
+  busSubNote: (busMin, carMin) => `~${busMin} min bus · ~${carMin} min by car`,
   busWord: "Bus",
+  carWord: "Car",
   closeNotif: "Close notification",
 };
 

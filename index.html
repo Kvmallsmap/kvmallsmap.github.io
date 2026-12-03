@@ -126,10 +126,15 @@
     <!-- Station Popup Card (Supports Expand / Minimize / Close) -->
     <section id="station-popup" class="station-popup hidden" aria-live="polite" aria-label="Info mall terdekat"></section>
 
-    <!-- Minimalist Single-CTA Footer (No duplicate buttons; 1 unified Info popup) -->
+    <!-- Minimalist Single-CTA Footer (No duplicate buttons) -->
     <footer class="app-footer" role="contentinfo" aria-label="Pautan maklumat dan tindakan">
       <nav class="footer-nav" aria-label="Pautan kaki laman">
         <button type="button" class="footer-link" id="footer-info-btn">Info</button>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link footer-link-new" id="footer-whatsnew-btn">
+          <span id="footer-whatsnew-label">Terkini</span>
+          <span id="whatsnew-dot" class="whatsnew-dot hidden" aria-hidden="true"></span>
+        </button>
         <span class="footer-sep" aria-hidden="true">·</span>
         <button type="button" class="footer-link" id="footer-feedback-btn">Maklum Balas</button>
         <span class="footer-sep" aria-hidden="true">·</span>

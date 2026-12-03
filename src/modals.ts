@@ -1,5 +1,6 @@
 import { trackEvent } from "./analytics";
-import { getLang, onLangChange } from "./i18n";
+import { CHANGELOG, markChangelogSeen } from "./changelog";
+import { getLang, msg, onLangChange } from "./i18n";
 import { CANONICAL_URL } from "./share";
 import type { TransitMallsDataset } from "./types";
 
@@ -78,7 +79,7 @@ export class ModalManager {
   private dialog: HTMLElement;
   private db: TransitMallsDataset;
   private lastFocused: HTMLElement | null = null;
-  private activeKind: "info" | "feedback" | null = null;
+  private activeKind: "info" | "feedback" | "whatsnew" | null = null;
   private feedbackContext: FeedbackContext | null = null;
   private lastSubmitSignature = "";
   private lastSubmitTime = 0;
@@ -121,6 +122,8 @@ export class ModalManager {
         this.renderInfoModal();
       } else if (this.activeKind === "feedback") {
         this.renderFeedbackModal();
+      } else if (this.activeKind === "whatsnew") {
+        this.renderWhatsNewModal();
       }
     });
   }
@@ -157,6 +160,18 @@ export class ModalManager {
     }
   }
 
+  /** Opens the bilingual Terkini / What's New release history dialog and clears unread badge. */
+  public openWhatsNew(): void {
+    if (!this.isOpen()) {
+      this.lastFocused = document.activeElement as HTMLElement | null;
+    }
+    markChangelogSeen();
+    this.activeKind = "whatsnew";
+    this.backdrop.classList.remove("hidden");
+    this.renderWhatsNewModal();
+    this.focusInitial();
+  }
+
   public openFeedback(ctx: FeedbackContext): void {
     if (!this.isOpen()) {
       this.lastFocused = document.activeElement as HTMLElement | null;
@@ -179,6 +194,51 @@ export class ModalManager {
   }
 
   /* ==========================================================================
+     TERKINI / WHAT'S NEW CHANGELOG MODAL
+     ========================================================================== */
+
+  private renderWhatsNewModal(): void {
+    const isMs = getLang() === "ms";
+    const t = msg();
+
+    const releasesHtml = CHANGELOG.map((rel, idx) => {
+      const title = isMs ? rel.titleMs : rel.titleEn;
+      const items = isMs ? rel.itemsMs : rel.itemsEn;
+      return `
+        <article class="changelog-card ${idx === 0 ? "changelog-card-latest" : ""}">
+          <div class="changelog-meta">
+            <div class="changelog-badges">
+              <span class="changelog-ver">v${escHtml(rel.version)}</span>
+              ${idx === 0 ? `<span class="changelog-latest">${escHtml(t.whatsNewLatestBadge)}</span>` : ""}
+            </div>
+            <time class="changelog-date" datetime="${escHtml(rel.date)}">${escHtml(rel.date)}</time>
+          </div>
+          <h3 class="changelog-title">${escHtml(title)}</h3>
+          <ul class="changelog-list">
+            ${items.map((item) => `<li>${escHtml(item)}</li>`).join("")}
+          </ul>
+        </article>
+      `;
+    }).join("");
+
+    this.dialog.setAttribute("aria-labelledby", "modal-heading");
+    this.dialog.innerHTML = `
+      <div class="modal-head">
+        <div class="modal-head-top">
+          <h2 id="modal-heading" class="modal-title">${escHtml(t.whatsNewTitle)}</h2>
+          <button type="button" class="popup-close" id="modal-close-btn" aria-label="${isMs ? "Tutup tetingkap" : "Close dialog"}">✕</button>
+        </div>
+        <p class="modal-subtitle">${escHtml(t.whatsNewSubtitle)}</p>
+      </div>
+      <div class="modal-body">
+        <div class="changelog-stack">${releasesHtml}</div>
+      </div>
+    `;
+
+    this.dialog.querySelector("#modal-close-btn")?.addEventListener("click", () => this.close());
+  }
+
+  /* ==========================================================================
      SINGLE UNIFIED INFO MODAL (ABOUT + CONCISE DISCLAIMER + PRIVACY)
      ========================================================================== */
 
@@ -196,7 +256,7 @@ export class ModalManager {
           <section id="info-sec-about" class="info-section">
             <div class="info-hero-card">
               <div class="info-hero-name">Klang Valley Malls Map</div>
-              <p>Peta web komuniti bebas untuk mencari pusat beli-belah berhampiran stesen LRT, MRT, KTM, ERL, Monorel &amp; BRT di Lembah Klang beserta anggaran jarak jalan kaki (≤1km) atau bas/Grab.</p>
+              <p>Peta web komuniti bebas untuk mencari pusat beli-belah berhampiran stesen LRT, MRT, KTM, ERL, Monorel &amp; BRT di Lembah Klang beserta anggaran jarak jalan kaki (≤1km) atau bas/kereta.</p>
             </div>
             <div class="stats-grid">
               <div class="stat-chip"><strong>${lineCount}</strong><span>Laluan</span></div>
@@ -226,7 +286,7 @@ export class ModalManager {
             <ul>
               <li><strong>Tiada akaun diperlukan:</strong> Kami tidak mengumpul nama, e-mel, atau nombor telefon secara automatik.</li>
               <li><strong>Statistik penggunaan (GA4):</strong> Laman ini menggunakan Google Analytics 4 untuk statistik trafik umum tanpa pengesanan iklan. Koordinat GPS tepat dan teks carian anda <strong>tidak pernah</strong> dihantar ke GA4.</li>
-              <li><strong>Storan pelayar:</strong> Hanya pilihan tema (<code>kv_malls_theme</code>), bahasa (<code>kv_malls_lang</code>), dan cache luar talian PWA disimpan secara tempatan pada peranti anda.</li>
+              <li><strong>Storan pelayar:</strong> Hanya pilihan tema (<code>kv_malls_theme</code>), bahasa (<code>kv_malls_lang</code>), versi Terkini yang telah dibaca (<code>kv_malls_seen_version</code>), dan cache luar talian PWA disimpan secara tempatan pada peranti anda.</li>
               <li><strong>Pihak ketiga:</strong> Google Fonts (fon), OpenFreeMap (apabila membuka Peta GPS), Google Maps (jika klik <em>Maps ↗</em>), dan penghantar borang maklum balas (jika anda menghantar maklum balas).</li>
             </ul>
           </section>
@@ -237,7 +297,7 @@ export class ModalManager {
           <section id="info-sec-about" class="info-section">
             <div class="info-hero-card">
               <div class="info-hero-name">Klang Valley Malls Map</div>
-              <p>An independent community web map for discovering shopping malls near LRT, MRT, KTM, ERL, Monorail &amp; BRT stations across the Klang Valley, with estimated walking distances (≤1km) and bus/Grab options.</p>
+              <p>An independent community web map for discovering shopping malls near LRT, MRT, KTM, ERL, Monorail &amp; BRT stations across the Klang Valley, with estimated walking distances (≤1km) and bus/car options.</p>
             </div>
             <div class="stats-grid">
               <div class="stat-chip"><strong>${lineCount}</strong><span>Lines</span></div>
@@ -267,7 +327,7 @@ export class ModalManager {
             <ul>
               <li><strong>No account required:</strong> We do not automatically collect your name, email, or phone number.</li>
               <li><strong>Usage analytics (GA4):</strong> This site uses Google Analytics 4 for aggregate traffic insights with ad tracking disabled. Precise GPS coordinates and raw search queries are <strong>never</strong> sent to GA4.</li>
-              <li><strong>Local storage:</strong> Stores only your theme (<code>kv_malls_theme</code>), language (<code>kv_malls_lang</code>), and offline PWA cache locally on your device.</li>
+              <li><strong>Local storage:</strong> Stores only your theme (<code>kv_malls_theme</code>), language (<code>kv_malls_lang</code>), read What's New version (<code>kv_malls_seen_version</code>), and offline PWA cache locally on your device.</li>
               <li><strong>Third parties:</strong> Google Fonts (typography), OpenFreeMap (when opening GPS Map), Google Maps (when clicking <em>Maps ↗</em>), and our form relay (only when you submit feedback).</li>
             </ul>
           </section>

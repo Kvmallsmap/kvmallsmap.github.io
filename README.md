@@ -1,6 +1,6 @@
 # Klang Valley Malls Map
 
-An independent interactive Progressive Web App (PWA) that helps everyday commuters discover shopping malls and nearby public transport stations (**LRT, MRT, KTM Komuter, ERL, Monorail & BRT**) across the Klang Valley, including estimated walking distances (`≤750m`) and bus/Grab alternatives.
+An independent interactive Progressive Web App (PWA) that helps everyday commuters discover shopping malls and nearby public transport stations (**LRT, MRT, KTM Komuter, ERL, Monorail & BRT**) across the Klang Valley, including estimated walking distances (`≤1km`) and bus/car alternatives.
 
 - **Live Website:** https://kvmallsmap.github.io/
 - **Status:** Independent community project (not officially affiliated with Rapid KL, Prasarana, MRT Corp, KTMB, ERL, or shopping mall operators).
@@ -11,17 +11,18 @@ An independent interactive Progressive Web App (PWA) that helps everyday commute
 
 - **Dual Map Modes:**
   - **Peta Transit (Default):** Interactive schematic view layered on the RapidKL V2 transit map with all 213 aligned station hotspots (including stations without nearby malls), clamped zoom/pan bounds, pinch-to-zoom, and double-tap zoom. Works **100% offline** after install.
-  - **Peta GPS (Lazy-Loaded):** Street-level geographic map powered by MapLibre GL JS + OpenFreeMap vector tiles, dynamically loaded only when selected, with unified bottom-right `+`/`−`/`⟲` controls and a drag-to-minimize station sheet for viewing full rail and mall connector lines unobstructed.
+  - **Peta GPS (Lazy-Loaded):** Street-level geographic map powered by MapLibre GL JS + OpenFreeMap vector tiles, dynamically loaded only when selected, with exact curved rail tracks, interchange connectors, unified bottom-right `+`/`−`/`⟲` controls, and a drag-to-minimize station sheet.
 - **Bilingual Interface (`BM | EN`):** Instant site-wide Bahasa Melayu & English language toggle (persisted in `localStorage`).
 - **Station Popup & Access Grouping:** Click any station to view nearby malls grouped consistently by the `WALK_THRESHOLD_M = 1000` (`≤1km`) threshold:
   - **Walking (`≤1km`):** Estimated footpath distance and walking minutes.
-  - **Bus / Grab (`> 1km`):** Feeder/trunk/shuttle route codes (e.g., `Bas T804`, `GOKL`, `Shuttle`) and estimated bus/Grab travel times.
+  - **Bus / Car (`> 1km`):** Feeder/trunk/shuttle route codes (e.g., `Bas T804`, `GOKL`, `Shuttle`) and estimated bus/car travel times.
   - **Direct Google Maps Directions (`Maps ↗`):** Launches Google Maps from the station's coordinates to the selected mall using the appropriate travel mode.
   - **Smart Interchange Hop & Drag Handle:** Tap any line badge on an interchange station (e.g., LRT `5` vs MRT `12`) to switch Prev/Next navigation direction, and drag the centered top handle bar down/up to minimize or expand the popup.
 - **Intuitive Search:** Search across all 213 stations and 228 malls (all within `≤20km` of transit) with spelling-variation handling (e.g., `one utama` / `1 utama`, `tesco` / `lotus's`, `klia2`), keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), single clean clear button, and helpful empty-state hints.
 - **Honest GPS Nearest Station:** Finds the closest transit station locally in your browser without sending coordinates to analytics. Gracefully handles denied permissions, timeouts, and unsupported browsers without silently substituting unrelated locations.
-- **Direct Web Feedback & Share:**
+- **Direct Web Feedback, What's New & Share:**
   - Native Web Share API with automatic clipboard fallback and confirmation toast.
+  - **Terkini / What's New** changelog modal with unread indicator dot for release updates.
   - Direct on-web Feedback modal (no GitHub account required) with 7 structured categories, optional contact details, pre-filled station context from station popups, hidden honeypot + cooldown anti-spam guards, and JSON POST delivery via `VITE_FEEDBACK_ENDPOINT`.
 - **Unified Info Popup:** Single **Info** dialog combining About, concise Disclaimer, and Privacy Policy.
 - **Privacy-Safe Google Analytics 4 (GA4):** Lightweight aggregate analytics with IP anonymization and ad tracking disabled; never sends GPS coordinates, raw search queries, or PII.
