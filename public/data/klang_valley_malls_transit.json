@@ -45,7 +45,7 @@
       "osm_building_pins_verified": 46,
       "osm_station_pins_verified": 15
     },
-    "last_updated": "2026-12-02",
+    "last_updated": "2026-12-03",
     "data_sources": [
       "RapidKL / APAD Integrated Transit Map V2 (schematic rail map background)",
       "Transit Map Malls Edition 2025 HD (initial station-mall curation)",
@@ -2651,9 +2651,9 @@
         0.1028,
         0.51282
       ],
-      "lat": 3.1319,
-      "lng": 101.5515,
-      "geo_source": "official_verified"
+      "lat": 3.134533,
+      "lng": 101.555274,
+      "geo_source": "osm_ktm_stop"
     },
     {
       "id": "stn-subang",
@@ -3171,9 +3171,9 @@
         0.80599,
         0.48031
       ],
-      "lat": 3.100307,
-      "lng": 101.705617,
-      "geo_source": "GTFS_RapidKL"
+      "lat": 3.10207,
+      "lng": 101.70632,
+      "geo_source": "osm_lrt_stop"
     },
     {
       "id": "stn-bandar-tasik-selatan",
@@ -3774,9 +3774,9 @@
         0.77212,
         0.80443
       ],
-      "lat": 2.7546,
-      "lng": 101.7037,
-      "geo_source": "official_verified"
+      "lat": 2.75455,
+      "lng": 101.704527,
+      "geo_source": "osm_erl_stop"
     },
     {
       "id": "stn-klia-t2",
@@ -3801,9 +3801,9 @@
         0.70568,
         0.82257
       ],
-      "lat": 2.7434,
-      "lng": 101.686,
-      "geo_source": "official_verified"
+      "lat": 2.74448,
+      "lng": 101.685208,
+      "geo_source": "osm_erl_stop"
     },
     {
       "id": "stn-taman-midah",
@@ -4713,9 +4713,9 @@
         0.49944,
         0.28552
       ],
-      "lat": 3.183581,
-      "lng": 101.688802,
-      "geo_source": "GTFS_KTMB"
+      "lat": 3.18229,
+      "lng": 101.68875,
+      "geo_source": "osm_ktm_stop"
     },
     {
       "id": "stn-damansara-idaman",
@@ -5107,9 +5107,9 @@
         0.29675,
         0.61944
       ],
-      "lat": 3.083373,
-      "lng": 101.61143,
-      "geo_source": "GTFS_KTMB"
+      "lat": 3.084496,
+      "lng": 101.621907,
+      "geo_source": "osm_ktm_stop"
     },
     {
       "id": "stn-mentari",
