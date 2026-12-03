@@ -4,13 +4,31 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
+function computeDataVersion(baseDir: string): string {
+  const hash = crypto.createHash("sha256");
+  for (const rel of [
+    "data/klang_valley_malls_transit.json",
+    "data/transit_lines.geojson",
+  ]) {
+    const p = path.join(baseDir, rel);
+    if (fs.existsSync(p)) {
+      hash.update(fs.readFileSync(p));
+    }
+  }
+  return hash.digest("hex").slice(0, 10);
+}
+
+const PUBLIC_DATA_VERSION = computeDataVersion(
+  path.resolve(import.meta.dirname, "public")
+);
+
 /**
  * Zero-dependency Vite plugin that stamps dist/sw.js with the core app shell,
- * official RapidKL HD map, and primary transit dataset for instant offline boot,
+ * official RapidKL HD map, and versioned transit datasets for instant offline boot,
  * while keeping heavy lazy-loaded chunks (MapLibre GL for Peta GPS) cached
  * on-demand in runtime cache so initial PWA install stays fast and lightweight.
  */
-function pwaOfflinePlugin(): Plugin {
+function pwaOfflinePlugin(dataVersion: string): Plugin {
   return {
     name: "kv-malls-pwa-offline",
     apply: "build",
@@ -26,7 +44,8 @@ function pwaOfflinePlugin(): Plugin {
         "./manifest.webmanifest",
         "./favicon.svg",
         "./maps/rapidkl-v2.webp",
-        "./data/klang_valley_malls_transit.json",
+        `./data/klang_valley_malls_transit.json?v=${dataVersion}`,
+        `./data/transit_lines.geojson?v=${dataVersion}`,
         "./icons/icon-192.png",
         "./icons/icon-512.png",
         "./icons/apple-touch-icon.png",
@@ -41,13 +60,11 @@ function pwaOfflinePlugin(): Plugin {
       }
 
       const sortedUrls = Array.from(urls).sort();
-      const dataJsonPath = path.join(distDir, "data", "klang_valley_malls_transit.json");
-      const dataBytes = fs.existsSync(dataJsonPath) ? fs.readFileSync(dataJsonPath) : Buffer.alloc(0);
       const hash = crypto
         .createHash("sha256")
         .update(sortedUrls.join("|"))
         .update(indexHtml)
-        .update(dataBytes)
+        .update(dataVersion)
         .digest("hex")
         .slice(0, 10);
 
@@ -63,5 +80,8 @@ function pwaOfflinePlugin(): Plugin {
 
 export default defineConfig({
   base: "./",
-  plugins: [pwaOfflinePlugin()],
+  define: {
+    __DATA_VERSION__: JSON.stringify(PUBLIC_DATA_VERSION),
+  },
+  plugins: [pwaOfflinePlugin(PUBLIC_DATA_VERSION)],
 });

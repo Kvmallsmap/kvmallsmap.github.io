@@ -53,11 +53,13 @@ export class GeoMapController {
     container: HTMLElement,
     db: TransitMallsDataset,
     linesGeo: GeoFeatureCollection,
-    callbacks: GeoCallbacks
+    callbacks: GeoCallbacks,
+    initialTheme: "light" | "dark" = "light"
   ) {
     this.db = db;
     this.linesGeo = linesGeo;
     this.callbacks = callbacks;
+    this.currentTheme = initialTheme;
     this.popup = new maplibregl.Popup({
       closeButton: false,
       closeOnClick: false,
@@ -66,14 +68,14 @@ export class GeoMapController {
 
     this.map = new maplibregl.Map({
       container,
-      style: BASEMAP_LIGHT,
+      style: initialTheme === "dark" ? BASEMAP_DARK : BASEMAP_LIGHT,
       center: DEFAULT_CENTER,
       zoom: DEFAULT_ZOOM,
       minZoom: 8.2,
       maxZoom: 18,
+      // Map credits (MapLibre, OpenFreeMap, OpenMapTiles, OpenStreetMap ODbL) are consolidated cleanly in the Info modal
+      attributionControl: false,
     });
-
-    this.map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
 
     this.map.on("style.load", () => {
       this.installLayers();
@@ -95,19 +97,46 @@ export class GeoMapController {
 
     this.map.on("click", (e) => {
       this.popup.remove();
-      const hits = this.map.queryRenderedFeatures(e.point, {
+      // Generous 28x28px touch box around tap point with nearest-center tie-breaker
+      const pad = 14;
+      const bbox: [maplibregl.PointLike, maplibregl.PointLike] = [
+        [e.point.x - pad, e.point.y - pad],
+        [e.point.x + pad, e.point.y + pad],
+      ];
+      const hits = this.map.queryRenderedFeatures(bbox, {
         layers: ["active-malls-layer", "stations-layer"],
       });
       if (!hits.length) {
         this.callbacks.onClear();
         return;
       }
-      const top = hits[0];
-      const props = top.properties || {};
-      if (top.layer.id === "active-malls-layer" && props.id) {
-        this.callbacks.onHighlightMall(String(props.id));
-      } else if (top.layer.id === "stations-layer" && props.id) {
-        this.callbacks.onSelectStation(String(props.id));
+
+      const pickNearest = (layerId: string) => {
+        let bestId: string | null = null;
+        let bestDist = Infinity;
+        for (const f of hits) {
+          if (f.layer.id !== layerId || f.geometry.type !== "Point") continue;
+          const id = f.properties?.id ? String(f.properties.id) : null;
+          if (!id) continue;
+          const [lng, lat] = f.geometry.coordinates as [number, number];
+          const p = this.map.project([lng, lat]);
+          const d = Math.hypot(p.x - e.point.x, p.y - e.point.y);
+          if (d < bestDist) {
+            bestDist = d;
+            bestId = id;
+          }
+        }
+        return bestId ? { id: bestId, dist: bestDist } : null;
+      };
+
+      const nearMall = pickNearest("active-malls-layer");
+      const nearStn = pickNearest("stations-layer");
+      if (nearMall && (!nearStn || nearMall.dist <= nearStn.dist + 2)) {
+        this.callbacks.onHighlightMall(nearMall.id);
+      } else if (nearStn) {
+        this.callbacks.onSelectStation(nearStn.id);
+      } else {
+        this.callbacks.onClear();
       }
     });
 

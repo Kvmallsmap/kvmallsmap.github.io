@@ -184,7 +184,7 @@ export class ModalManager {
 
   private renderInfoModal(): void {
     const isMs = getLang() === "ms";
-    const lastUpdated = this.db.meta.last_updated || "2026-11-29";
+    const lastUpdated = this.db.meta.last_updated || "2026-12-03";
     const stationCount = this.db.stations.length;
     const mallCount = this.db.malls.length;
     const lineCount = this.db.lines.length;
@@ -204,7 +204,7 @@ export class ModalManager {
               <div class="stat-chip"><strong>${mallCount}</strong><span>Mall</span></div>
               <div class="stat-chip"><strong>${linkCount}</strong><span>Sambungan</span></div>
             </div>
-            <p class="meta-note">Sumber: Peta Transit RapidKL V2, OpenStreetMap, RapidKL/KTMB GTFS &amp; penghalaan Valhalla · Kemas kini terakhir: <strong>${escHtml(lastUpdated)}</strong>.</p>
+            <p class="meta-note">Sumber &amp; Kredit: Peta Transit RapidKL V2, MapLibre GL JS, OpenFreeMap, © OpenMapTiles, © penyumbang OpenStreetMap (ODbL), RapidKL/KTMB GTFS &amp; penghalaan Valhalla · Kemas kini terakhir: <strong>${escHtml(lastUpdated)}</strong>.</p>
           </section>
 
           <hr class="info-divider" />
@@ -245,7 +245,7 @@ export class ModalManager {
               <div class="stat-chip"><strong>${mallCount}</strong><span>Malls</span></div>
               <div class="stat-chip"><strong>${linkCount}</strong><span>Links</span></div>
             </div>
-            <p class="meta-note">Sources: RapidKL V2 Transit Map, OpenStreetMap, RapidKL/KTMB GTFS &amp; Valhalla routing · Last updated: <strong>${escHtml(lastUpdated)}</strong>.</p>
+            <p class="meta-note">Sources &amp; Credits: RapidKL V2 Transit Map, MapLibre GL JS, OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors (ODbL), RapidKL/KTMB GTFS &amp; Valhalla routing · Last updated: <strong>${escHtml(lastUpdated)}</strong>.</p>
           </section>
 
           <hr class="info-divider" />

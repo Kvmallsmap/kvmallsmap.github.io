@@ -29,6 +29,7 @@ function svgEl(tag: string, attrs: Record<string, string | number> = {}) {
 export interface RapidKLCallbacks {
   onSelectStation: (stationId: string) => void;
   onClear: () => void;
+  isPopupMinimized?: () => boolean;
 }
 
 export class RapidKLMapController {
@@ -301,8 +302,8 @@ export class RapidKLMapController {
           if (!this.svg.hasPointerCapture(e.pointerId)) {
             try { this.svg.setPointerCapture(e.pointerId); } catch { /* ignore */ }
           }
-          // When user actively pans away to browse another station, dismiss previous station dialog
-          if (!dismissedOnDrag && distPx > 32) {
+          // When user actively pans away to browse another station, dismiss expanded popup (keep minimized bar!)
+          if (!dismissedOnDrag && distPx > 32 && !this.callbacks.isPopupMinimized?.()) {
             dismissedOnDrag = true;
             this.callbacks.onClear();
           }
@@ -356,9 +357,17 @@ export class RapidKLMapController {
     this.svg.addEventListener("gesturestart", (e) => e.preventDefault());
     this.svg.addEventListener("gesturechange", (e) => e.preventDefault());
 
-    this.svg.addEventListener("click", () => {
+    this.svg.addEventListener("click", (e) => {
       this.hideTooltip();
-      if (!this.suppressClick && !moved) this.callbacks.onClear();
+      if (this.suppressClick || moved) return;
+      // Generous nearest-center fallback so tapping slightly off a small badge picks the closest station
+      const [sx, sy] = this.clientToSvg(e.clientX, e.clientY);
+      const nearest = this.findNearestStation(sx, sy, Math.max(26, 17 * this.getUnitScale()));
+      if (nearest) {
+        this.callbacks.onSelectStation(nearest.id);
+      } else {
+        this.callbacks.onClear();
+      }
     });
 
     this.svg.addEventListener(
@@ -372,6 +381,19 @@ export class RapidKLMapController {
       },
       { passive: false }
     );
+  }
+
+  private findNearestStation(sx: number, sy: number, maxDistSvg: number): Station | null {
+    let best: Station | null = null;
+    let bestDist = maxDistSvg;
+    for (const s of this.db.stations) {
+      const d = Math.hypot(s.plain_xy[0] - sx, s.plain_xy[1] - sy);
+      if (d <= bestDist) {
+        bestDist = d;
+        best = s;
+      }
+    }
+    return best;
   }
 
   public hideTooltip() {
@@ -433,8 +455,9 @@ export class RapidKLMapController {
 
       const g = svgEl("g", { class: "node-hit rkl-hotspot" });
 
-      // Generous invisible touch/click target (always easy to tap even zoomed out)
-      const hitR = Math.max(24, 15 * u);
+      // Capped hit circle prevents zoomed-out downtown badges from stealing clicks from neighbors;
+      // SVG-level nearest-center lookup handles wider finger taps seamlessly.
+      const hitR = Math.min(34, Math.max(20, 10 * u));
       g.appendChild(svgEl("circle", { cx: x, cy: y, r: hitR, fill: "transparent" }));
 
       // Hover / active ring for ALL stations (including 0-mall stations)
@@ -512,7 +535,10 @@ export class RapidKLMapController {
         e.stopPropagation();
         this.hideTooltip();
         if (this.suppressClick) return;
-        this.callbacks.onSelectStation(s.id);
+        // Tie-break overlapping dense downtown stations by picking exact closest station center
+        const [sx, sy] = this.clientToSvg(e.clientX, e.clientY);
+        const nearest = this.findNearestStation(sx, sy, Math.max(34, 17 * this.getUnitScale()));
+        this.callbacks.onSelectStation(nearest ? nearest.id : s.id);
       });
 
       (isSel ? this.gActive : this.gStations).appendChild(g);

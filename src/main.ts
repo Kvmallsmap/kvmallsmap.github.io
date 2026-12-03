@@ -88,7 +88,7 @@ async function boot() {
 
   let db: TransitMallsDataset;
   try {
-    const dbRes = await fetch("./data/klang_valley_malls_transit.json");
+    const dbRes = await fetch(`./data/klang_valley_malls_transit.json?v=${__DATA_VERSION__}`);
     if (!dbRes.ok) throw new Error(`HTTP ${dbRes.status}`);
     db = (await dbRes.json()) as TransitMallsDataset;
   } catch {
@@ -256,17 +256,22 @@ async function boot() {
       try {
         const [{ GeoMapController: GeoCtor }, linesRes] = await Promise.all([
           import("./geoMap"),
-          fetch("./data/transit_lines.geojson"),
+          fetch(`./data/transit_lines.geojson?v=${__DATA_VERSION__}`),
         ]);
         if (!linesRes.ok) throw new Error(`HTTP ${linesRes.status}`);
         const linesGeo: GeoFeatureCollection = await linesRes.json();
 
-        geoCtrl = new GeoCtor(geoContainer, db, linesGeo, {
-          onSelectStation: (id) => selectStation(id, null, true, "map"),
-          onHighlightMall: (id) => highlightMall(id, "map"),
-          onClear: () => clearSelection(false),
-        });
-        if (state.theme === "dark") geoCtrl.setTheme("dark", render);
+        geoCtrl = new GeoCtor(
+          geoContainer,
+          db,
+          linesGeo,
+          {
+            onSelectStation: (id) => selectStation(id, null, true, "map"),
+            onHighlightMall: (id) => highlightMall(id, "map"),
+            onClear: () => clearSelection(false),
+          },
+          state.theme
+        );
         return geoCtrl;
       } catch {
         showToast({
@@ -287,6 +292,7 @@ async function boot() {
   const rklCtrl = new RapidKLMapController(rapidklSvg, tooltipEl, canvasStage, db, {
     onSelectStation: (id) => selectStation(id, null, true, "map"),
     onClear: () => clearSelection(false),
+    isPopupMinimized: () => state.popupMinimized,
   });
 
   function hideAllTooltips() {
@@ -367,6 +373,11 @@ async function boot() {
     }
   }
 
+  function seqNameForLine(stationName: string, lineCode: string): string {
+    if (stationName === "Glenmarie" && lineCode === "11") return "Glenmarie 2";
+    return stationName;
+  }
+
   function resolveActiveLine(station: Station, preferCurrent: boolean): string {
     if (preferCurrent && state.activeLineCode && station.line_codes.includes(state.activeLineCode)) {
       return state.activeLineCode;
@@ -375,7 +386,7 @@ async function boot() {
       return state.activeLineCode;
     }
     for (const c of station.line_codes) {
-      if (LINE_SEQS[c]?.includes(station.name)) return c;
+      if (LINE_SEQS[c]?.includes(seqNameForLine(station.name, c))) return c;
     }
     return station.line_codes[0] || "";
   }
@@ -546,7 +557,7 @@ async function boot() {
     for (const code of orderedCodes) {
       const seq = LINE_SEQS[code];
       if (!seq) continue;
-      const idx = seq.indexOf(station.name);
+      const idx = seq.indexOf(seqNameForLine(station.name, code));
       if (idx === -1) continue;
       const prev = idx > 0 ? stationByName.get(seq[idx - 1]) || null : null;
       const next = idx < seq.length - 1 ? stationByName.get(seq[idx + 1]) || null : null;
@@ -610,7 +621,8 @@ async function boot() {
     const farLinks = state.walkOnly ? [] : allLinks.filter((l) => classifyLink(l).bucket !== "walk");
     const totalShown = walkLinks.length + farLinks.length;
     const isInterchange = s.line_codes.length > 1;
-    const activeLine = resolveActiveLine(s, true);
+    const adj = getAdjacentStations(s, resolveActiveLine(s, true));
+    const activeLine = adj.lineCode;
     state.activeLineCode = activeLine;
 
     const renderLineBadges = (interactive: boolean) =>
@@ -726,7 +738,6 @@ async function boot() {
       </div>
     `;
 
-    const adj = getAdjacentStations(s, activeLine);
     const activeLnObj = lineByCode.get(adj.lineCode);
     const activeLnLabel = activeLnObj
       ? isEn
@@ -743,6 +754,10 @@ async function boot() {
         : t.lineLabel(s.line_codes.join(", "));
 
     const prevStationId = popupEl.dataset.stationId;
+    const isSameStation = prevStationId === s.id;
+    const prevBodyEl = popupEl.querySelector<HTMLElement>(".popup-body");
+    const prevScrollTop = isSameStation && prevBodyEl ? prevBodyEl.scrollTop : 0;
+
     popupEl.dataset.stationId = s.id;
     popupEl.innerHTML = `
       ${dragHandleHtml}
@@ -756,7 +771,7 @@ async function boot() {
           <button id="popup-close" type="button" class="popup-close" title="${escHtml(t.closePopup)}" aria-label="${escHtml(t.closePopup)}">✕</button>
         </div>
       </div>
-      <div class="popup-body">${bodyHtml}</div>
+      <div class="popup-body${isSameStation ? " no-row-anim" : ""}">${bodyHtml}</div>
       <div class="popup-foot">
         ${
           isInterchange
@@ -778,8 +793,8 @@ async function boot() {
     `;
     popupEl.classList.remove("hidden");
     const bodyEl = popupEl.querySelector<HTMLElement>(".popup-body");
-    if (bodyEl && prevStationId !== s.id) {
-      bodyEl.scrollTop = 0;
+    if (bodyEl) {
+      bodyEl.scrollTop = prevScrollTop;
     }
 
     bindPopupDragGesture(popupEl.querySelector("#popup-drag-handle"), true);
@@ -1292,9 +1307,10 @@ function initPwa() {
   initConnectivityStatus();
 
   if ("serviceWorker" in navigator && import.meta.env.PROD) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
     let refreshing = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (refreshing) return;
+      if (!hadController || refreshing) return;
       refreshing = true;
       window.location.reload();
     });
@@ -1314,20 +1330,17 @@ function initPwa() {
 
     window.addEventListener("load", () => {
       navigator.serviceWorker
-        .register("./sw.js", { scope: "./" })
+        .register("./sw.js", { scope: "./", updateViaCache: "none" })
         .then((reg) => {
-          if (reg.waiting && navigator.serviceWorker.controller) {
+          if (reg.waiting && hadController) {
             promptSwUpdate(reg.waiting);
           }
           reg.addEventListener("updatefound", () => {
             const installing = reg.installing;
             if (!installing) return;
             installing.addEventListener("statechange", () => {
-              if (
-                installing.state === "installed" &&
-                navigator.serviceWorker.controller
-              ) {
-                promptSwUpdate(installing);
+              if (installing.state === "installed" && hadController) {
+                installing.postMessage({ type: "SKIP_WAITING" });
               }
             });
           });

@@ -1,16 +1,20 @@
 /* Offline-capable Service Worker for Klang Valley Malls Map PWA
  * - During `vite build`, vite.config.ts stamps the versioned precache name & core asset URLs.
- * - Uses Network-First for transit JSON/GeoJSON datasets so updates are never stuck stale.
- * - Waits for explicit SKIP_WAITING message from the page so users see an update prompt cleanly.
+ * - Uses Network-First with HTTP cache revalidation (`cache: "no-cache"`) for HTML and
+ *   transit JSON/GeoJSON datasets so returning users never mix new JS with stale data.
+ * - Activates immediately via skipWaiting() + clients.claim() and purges old caches.
  * - Explicitly bypasses analytics and external API endpoints.
  */
 const CACHE_NAME = "__PWA_CACHE_NAME__";
 const PRECACHE_URLS = [/* __PWA_PRECACHE_URLS__ */];
-const RUNTIME_CACHE = "kv-malls-runtime-v2";
+const RUNTIME_CACHE = "kv-malls-runtime-v3";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -53,10 +57,10 @@ self.addEventListener("fetch", (event) => {
   // Never intercept or cache analytics / tracking endpoints
   if (isBypassHost(url.hostname)) return;
 
-  // 1. Navigation requests: Network-first, fallback to cached ./index.html offline
+  // 1. Navigation requests: Network-first (revalidating HTTP cache), fallback to cached ./index.html offline
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           if (res && res.ok) {
             const clone = res.clone();
@@ -69,13 +73,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 2. Same-origin JSON / GeoJSON datasets: Network-first with offline cache fallback
+  // 2. Same-origin JSON / GeoJSON datasets: Network-first (revalidating HTTP cache) with offline cache fallback
   if (
     url.origin === self.location.origin &&
     (url.pathname.endsWith(".json") || url.pathname.endsWith(".geojson"))
   ) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           if (res && res.ok) {
             const clone = res.clone();
