@@ -140,19 +140,19 @@ export function classifyLink(link: StationMallLink): AccessClassification {
   const t = msg();
   const walkDist = link.walk_distance_m ?? link.est_distance_m ?? 9999;
   const driveDist = link.drive_distance_m ?? link.est_distance_m ?? 9999;
-  const grabMin = link.est_grab_minutes ?? Math.max(3, Math.round(driveDist / 420));
-  const busMin = link.est_bus_minutes ?? Math.max(grabMin + 3, Math.round(grabMin * 1.4 + 2));
+  const carMin = link.est_grab_minutes ?? Math.max(3, Math.round(driveDist / 420));
+  const busMin = link.est_bus_minutes ?? Math.max(carMin + 3, Math.round(carMin * 1.4 + 2));
 
   if (link.access_mode === "grab_drt") {
     const hasDrt = link.route_codes.some((c) => c.toUpperCase().includes("DRT"));
-    const badge = hasDrt ? "Grab / DRT" : "Grab";
+    const badge = hasDrt ? `${t.carWord} / DRT` : t.carWord;
     return {
       bucket: "grab",
       color: BUCKET_COLOR.grab,
       dash: "5,3",
       shortBadge: badge,
-      subNote: t.grabSubNote(grabMin),
-      mapLabel: `${badge} · ~${grabMin} min`,
+      subNote: t.carSubNote(carMin),
+      mapLabel: `${badge} · ~${carMin} min`,
       displayDistM: driveDist,
       travelMode: "driving",
     };
@@ -190,7 +190,7 @@ export function classifyLink(link: StationMallLink): AccessClassification {
       color: BUCKET_COLOR.bus,
       dash: "5,3",
       shortBadge: badge,
-      subNote: t.busSubNote(busMin, grabMin),
+      subNote: t.busSubNote(busMin, carMin),
       mapLabel: `${badge} · ~${busMin} min`,
       displayDistM: driveDist,
       travelMode: "transit",
@@ -202,9 +202,9 @@ export function classifyLink(link: StationMallLink): AccessClassification {
     bucket: "grab",
     color: BUCKET_COLOR.grab,
     dash: "4,3",
-    shortBadge: "Grab",
-    subNote: walkDist <= 1050 ? t.grabOrWalkSubNote(grabMin, walkMin) : t.grabSubNote(grabMin),
-    mapLabel: `Grab · ~${grabMin} min`,
+    shortBadge: t.carWord,
+    subNote: walkDist <= 1050 ? t.carOrWalkSubNote(carMin, walkMin) : t.carSubNote(carMin),
+    mapLabel: `${t.carWord} · ~${carMin} min`,
     displayDistM: driveDist,
     travelMode: "driving",
   };
